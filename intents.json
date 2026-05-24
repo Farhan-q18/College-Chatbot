@@ -27,9 +27,8 @@
           "Admission in Btech"
         ],
         "responses": [
-  "Admissions for B.Tech programs are currently open. You can check complete details, eligibility criteria, and application process here: https://www.heritageit.edu/PDF/BTech_2025_2026.pdf",
-  "For admission-related queries, please refer to the official brochure: https://www.heritageit.edu/PDF/BTech_2025_2026.pdf or contact the college at 9830201234 / (033) 6627 0623."
-]
+        "For admission-related queries, please refer to the official brochure: https://www.heritageit.edu/PDF/BTech_2025_2026.pdf or contact the college at 9830201234 / (033) 6627 0623."
+        ]
       },
       {
         "tag": "courses",
@@ -252,6 +251,51 @@
   "The college strictly follows anti-ragging regulations as per government norms. Ragging is strictly prohibited, and strict disciplinary action is taken against offenders.",
   "You can review the official anti-ragging policy here: https://www.heritageit.edu/PDF/AntiRaggingWarning.pdf"
 ]
+    },
+    {
+      "tag":"holiday_list",
+        "patterns":[
+          "Holiday List",
+          "Holiday List",
+          "Holiday",
+          "holiday routine",
+          "give me holiday list for this session",
+          "give me holiday calendar",
+          "college holidays",
+          "academic holiday list",
+          "official holiday calendar",
+          "semester holidays",
+          "holiday schedule"
+
+        ],
+       "responses": [
+        "You can download the official holiday list here: https://www.heritageit.edu/PDF/HIT_HolidayList2026.pdf"
+        ]
+    },
+      {
+      
+        "tag": "academic_calendar",
+        "patterns": [
+          "Academic Calendar 2026",
+          "Academic calendar",
+          "College academic calendar",
+          "Academic schedule",
+          "Semester calendar",
+          "Session calendar",
+          "Academic planner",
+          "2026 academic calendar",
+          "College calendar",
+          "Academic events schedule",
+          "Semester dates",
+          "Important academic dates",
+          "College academic schedule",
+          "University calendar",
+          "Show academic calendar"
+        ],
+        "responses": [
+           "You can view the official Academic Calendar 2026 here: https://www.heritageit.edu/PDF/AcademicCalendar_2025-2026.pdf"
+        ]
+
     },
     {
         
