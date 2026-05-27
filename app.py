@@ -1,6 +1,27 @@
 from flask import Flask, request, jsonify, render_template, send_file
 from model import predict_intent, get_response
+from rapidfuzz import process
 
+all_patterns = [
+    "admission",
+    "fees",
+    "fee structure",
+    "academic calendar",
+    "holiday list",
+    "notices",
+    "student portal",
+    "exam routine",
+    "class routine",
+    "courses",
+    "anti ragging"
+]
+
+def correct_typo(user_input):
+    match = process.extractOne(user_input, all_patterns)
+    if match and match[1] > 70:
+        return match[0]
+    return user_input
+    
 app = Flask(__name__)
 
 # 🏠 Home route (loads UI)
@@ -19,6 +40,9 @@ def get_fee_pdf():
 @app.route("/chat", methods=["POST"])
 def chat():
     user_input = request.json["message"]
+
+# TYPO FIX
+    user_input = correct_typo(user_input)
 
     tag, confidence = predict_intent(user_input)
 
