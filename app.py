@@ -6,7 +6,7 @@ import json
 import os
 
 # LOAD INTENTS
-with open("intents.json", "r") as file:
+with open("intents.json", "r", encoding="utf-8") as file:
     intents = json.load(file)
 
 # EXTRACT ALL PATTERNS

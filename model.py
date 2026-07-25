@@ -4,7 +4,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
 # Load intents
-with open("intents.json") as file:
+with open("intents.json", encoding="utf-8") as file:
     data = json.load(file)
 
 texts = []

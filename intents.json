@@ -1,316 +1,391 @@
 {
-    "intents": [
-      {
-        "tag": "admission",
-        "patterns": [
-          "How to take admission",
-          "Admission process",
-          "Is admission open",
-          "How can I apply",
-          "Procedure for admission",
-          "How to get admission in this college",
-          "Admission details",
-          "Steps for admission",
-          "How to join this college",
-          "Eligibility for admission",
-          "Admission criteria",
-          "When does admission start",
-          "Is admission going on",
-          "How to apply for BTech",
-          "Admission form details",
-          "How to enroll in college",
-          "Admission requirements",
-          "What is the admission process for BTech",
-          "Can I apply now",
-          "Admission information",
-          "Btech admission",
-          "Admission in Btech"
-        ],
-        "responses": [
+  "intents": [
+    {
+      "tag": "admission",
+      "scope": "global",
+      "patterns": [
+        "How to take admission",
+        "Admission process",
+        "Is admission open",
+        "How can I apply",
+        "Procedure for admission",
+        "How to get admission in this college",
+        "Admission details",
+        "Steps for admission",
+        "How to join this college",
+        "Eligibility for admission",
+        "Admission criteria",
+        "When does admission start",
+        "Is admission going on",
+        "How to apply for BTech",
+        "Admission form details",
+        "How to enroll in college",
+        "Admission requirements",
+        "What is the admission process for BTech",
+        "Can I apply now",
+        "Admission information",
+        "Btech admission",
+        "Admission in Btech"
+      ],
+      "responses": [
         "For admission-related queries, please refer to the official brochure: https://www.heritageit.edu/PDF/BTech_2025_2026.pdf or contact the college at 9830201234 / (033) 6627 0623."
-        ]
-      },
-      {
-        "tag": "courses",
-        "patterns": [
-          "What courses are offered",
-          "Available branches",
-          "CSE course details",
-          "Which courses are available",
-          "Programs offered by college",
-          "List of courses",
-          "What branches are there",
-          "Engineering branches available",
-          "Courses in this college",
-          "What can I study here",
-          "Available departments",
-          "Does college offer CSE",
-          "Is ECE available",
-          "What are the BTech branches",
-          "Courses provided by college",
-          "Which engineering streams are offered",
-          "Tell me about courses",
-          "Degree programs available",
-          "Courses list of college",
-          "Branches in BTech"
-        ],
-        "responses": [
-  "The college offers a variety of B.Tech programs including Computer Science (CSE), Electronics & Communication (ECE), Electrical Engineering (EE), Mechanical Engineering (ME), and more.",
-  "You can explore all available undergraduate programs and departments here: https://www.heritageit.edu/UndergraduateProgms.aspx"
-]
-      },
-      {
-        "tag": "contact",
-        "patterns": [
-          "College contact number",
-          "How to contact college",
-          "College phone number",
-          "Contact details",
-          "How can I reach college",
-          "Email address of college",
-          "College helpline number",
-          "How to call college",
-          "Contact information",
-          "College address",
-          "Where is college located",
-          "How to reach college",
-          "Location of college",
-          "College email id",
-          "Phone number of college",
-          "How to get in touch",
-          "College support contact",
-          "Contact office details",
-          "Help desk contact",
-          "Administration contact"
-          
-        ],
-        "responses": [
-  "You can contact the college through the official website: https://www.heritageit.edu/ or call the helpdesk at 9830201234 / (033) 6627 0623.",
-  "For further assistance, please reach out via phone at 9830201234 or visit the official website contact section."
-]
-      },
-       {
-        "tag": "fees",
-        "patterns": [ 
-  "What is the fee structure",
-  "Fee structure",
-  "Fee details",
-  "Fee information",
-  "How much is the college fee",
-  "Total fees for BTech",
-  "Semester fee",
-  "Yearly fee",
-  "Tuition fee",
-  "Admission fee",
-  "What is the total course fee",
-  "How much fees per year",
-  "Explain fee structure",
-  "Fees for engineering course",
-  "Cost of studying in this college",
-
-  "Fee details for CSE",
-  "Fees for AIML branch",
-  "Fee structure for Data Science",
-  "Fees for IoT course",
-  "Fees for ECE",
-  "Fee details for Biotechnology",
-  "Fees for Chemical Engineering",
-  "Is fee same for all branches",
-  "Branch wise fee structure"
-
-    ],
-        "responses": [
-  "You can view the detailed B.Tech fee structure here for all branches : https://www.heritageit.edu/PDF/BTech_2025_2026.pdf"
-]
-        
-      },
-      {
-        "tag": "lateral_fee",
-        "patterns":[
+      ]
+    },
+    {
+      "tag": "courses",
+      "scope": "global",
+      "patterns": [
+        "What courses are offered",
+        "Available branches",
+        "CSE course details",
+        "Which courses are available",
+        "Programs offered by college",
+        "List of courses",
+        "What branches are there",
+        "Engineering branches available",
+        "Courses in this college",
+        "What can I study here",
+        "Available departments",
+        "Does college offer CSE",
+        "Is ECE available",
+        "What are the BTech branches",
+        "Courses provided by college",
+        "Which engineering streams are offered",
+        "Tell me about courses",
+        "Degree programs available",
+        "Courses list of college",
+        "Branches in BTech"
+      ],
+      "responses": [
+        "The college offers 13 B.Tech programmes:\n• Applied Electronics & Instrumentation Engineering\n• Biotechnology\n• CSE (Artificial Intelligence & Machine Learning)\n• CSE (Data Science)\n• CSE (Internet of Things & Cyber Security including Blockchain Technology)\n• Chemical Engineering\n• Civil Engineering\n• Computer Science & Business Systems\n• Computer Science & Engineering\n• Electrical Engineering\n• Electronics & Communication Engineering\n• Information Technology\n• Mechanical Engineering",
+        "You can explore all undergraduate programmes here: https://www.heritageit.edu/UndergraduateProgms.aspx"
+      ]
+    },
+    {
+      "tag": "contact",
+      "scope": "global",
+      "patterns": [
+        "College contact number",
+        "How to contact college",
+        "College phone number",
+        "Contact details",
+        "How can I reach college",
+        "Email address of college",
+        "College helpline number",
+        "How to call college",
+        "Contact information",
+        "College address",
+        "Where is college located",
+        "How to reach college",
+        "Location of college",
+        "College email id",
+        "Phone number of college",
+        "How to get in touch",
+        "College support contact",
+        "Contact office details",
+        "Help desk contact",
+        "Administration contact"
+      ],
+      "responses": [
+        "You can contact the college through the official website: https://www.heritageit.edu/ or call the helpdesk at 9830201234 / (033) 6627 0623.",
+        "For further assistance, please reach out via phone at 9830201234 or visit the official website contact section."
+      ]
+    },
+    {
+      "tag": "fees",
+      "scope": "global",
+      "patterns": [
+        "What is the fee structure",
+        "Fee structure",
+        "Fee details",
+        "Fee information",
+        "How much is the college fee",
+        "Total fees for BTech",
+        "Semester fee",
+        "Yearly fee",
+        "Tuition fee",
+        "Admission fee",
+        "What is the total course fee",
+        "How much fees per year",
+        "Explain fee structure",
+        "Fees for engineering course",
+        "Cost of studying in this college",
+        "Fee details for CSE",
+        "Fees for AIML branch",
+        "Fee structure for Data Science",
+        "Fees for IoT course",
+        "Fees for ECE",
+        "Fee details for Biotechnology",
+        "Fees for Chemical Engineering",
+        "Is fee same for all branches",
+        "Branch wise fee structure"
+      ],
+      "responses": [
+        "You can view the detailed B.Tech fee structure here for all branches : https://www.heritageit.edu/PDF/BTech_2025_2026.pdf"
+      ]
+    },
+    {
+      "tag": "lateral_fee",
+      "scope": "global",
+      "patterns": [
         "Lateral entry fee structure",
         "Fees for lateral entry",
         "What is the fee for BTech lateral entry",
         "Fee for second year direct admission",
         "Lateral entry admission fees"
       ],
-      "responses":[
+      "responses": [
         "For lateral entry admissions, please refer to the fee details here: https://www.heritageit.edu/PDF/BriefInformationBTech2025_Lateral.pdf"
       ]
-      },
-      {
-        "tag": "class_routine",
-        "patterns": [
-          "Give me the class routine",
-          "What is the routine",
-          "Class routine",
-          "Show me class schedule",
-          "Class timings",
-          "Daily class routine",
-          "Weekly routine",
-          "Lecture schedule",
-          "When are my classes",
-          "College timetable",
-          "Class schedule for CSE"
-          ],
-        "responses": [
-  "The class routine and timetable for all departments are available on the official website. You can check it here: https://www.heritageit.edu/routines.aspx",
-  "Please visit the official routine page to view your class schedule: https://www.heritageit.edu/routines.aspx"
-]
-      },
-      {
-        "tag": "student_login",
-        "patterns": [
-          "How to login to students portal",
-          "Login to students portal",
-          "Students portal login",
-          "How to access students portal",
-          "Students portal access",
-          "Login student portal",
-          "How can I login to portal",
-          "Student login page",
-          "Access student dashboard",
-          "Open student portal"
-        ],
-        "responses": [
-  "You can access the student portal using the following link: https://theheritage.ac.in/LoginStudent.aspx",
-  "Click here to log in to the student dashboard: https://theheritage.ac.in/LoginStudent.aspx"
-]
-      },
-      
-        {
-            "tag": "notice",
-            "patterns": [
-              "College updates",
-              "Give me latest notice",
-              "what is the latest notice",
-              "What are the notices",
-              "What are the class notices",
-              "Notices",
-              "Notice information",
-              "Notice details",
-              "Notices for students",
-              "College notices",
-              "Latest notices",
-              "Recent notices",
-              "Notice for college",
-              "Show notices",
-              "Any new notice",
-              "Announcements"
-            ],
-            "responses": [
-  "You can check the latest notices and announcements on the official notice board here: https://www.heritageit.edu/Notice.aspx",
-  "All recent updates and notices are available here: https://www.heritageit.edu/Notice.aspx"
-]
-          },
-      {
-        "tag":"exam_routine",
-        "patterns": [
-          "Exam routine",
-          "Exam schedule",
-          "Exam dates",
-          "Exam timetable",
-          "When are exams",
-          "Final exam schedule",
-          "Semester exam routine",
-          "Exam calendar",
-          "Time table for exams",
-          "When is my exam",
-          "What is the exam routine"
-
+    },
+    {
+      "tag": "class_routine",
+      "scope": "branch_year",
+      "patterns": [
+        "Give me the class routine",
+        "What is the routine",
+        "Class routine",
+        "Show me class schedule",
+        "Class timings",
+        "Daily class routine",
+        "Weekly routine",
+        "Lecture schedule",
+        "When are my classes",
+        "College timetable",
+        "Class schedule for CSE",
+        "Routine for my branch",
+        "My class routine",
+        "Routine for 3rd year",
+        "Class routine for my year",
+        "Timetable for my branch",
+        "Show my timetable",
+        "Where is my routine",
+        "Give routine link",
+        "Period schedule",
+        "Lecture timings",
+        "Which classes today",
+        "Class routine pdf"
       ],
       "responses": [
-  "The examination timetable is published on the official website. You can access it here: https://www.heritageit.edu/NoticePDF/62389375Not270426.pdf",
-  "Please refer to the official exam schedule using this link: https://www.heritageit.edu/NoticePDF/62389375Not270426.pdf"
-]
+        "The class routine and timetable for all departments are available on the official website. You can check it here: https://www.heritageit.edu/routines.aspx",
+        "Please visit the official routine page to view your class schedule: https://www.heritageit.edu/routines.aspx"
+      ]
     },
     {
-        "tag":"anti_ragging",
-        "patterns": [
-  "What is the anti ragging policy",
-  "Anti ragging policy",
-  "Tell me about anti ragging rules",
-  "Is ragging allowed in college",
-  "What are the rules against ragging",
-  "Anti ragging guidelines",
-  "What happens if someone does ragging",
-  "Punishment for ragging",
-  "How does college prevent ragging",
-  "Is there anti ragging committee",
-  "Ragging rules in college",
-  "What are anti ragging laws",
-  "Is ragging strictly prohibited",
-  "What should I do if ragging happens",
-  "How to report ragging",
-  "Anti ragging measures in college",
-  "Does college have anti ragging policy",
-  "What are consequences of ragging",
-  "Is ragging banned",
-  "How safe is college from ragging"
-],
-"responses": [
-  "The college strictly follows anti-ragging regulations as per government norms. Ragging is strictly prohibited, and strict disciplinary action is taken against offenders.",
-  "You can review the official anti-ragging policy here: https://www.heritageit.edu/PDF/AntiRaggingWarning.pdf"
-]
+      "tag": "syllabus",
+      "scope": "branch_year",
+      "patterns": [
+        "Syllabus",
+        "Give me the syllabus",
+        "Show my syllabus",
+        "Syllabus for my branch",
+        "What is my syllabus",
+        "Course syllabus",
+        "Detailed syllabus",
+        "Syllabus pdf",
+        "Where can I find the syllabus",
+        "Download syllabus",
+        "Syllabus of my department",
+        "Branch syllabus",
+        "Curriculum",
+        "Show curriculum",
+        "My curriculum",
+        "Curriculum and syllabus",
+        "Course structure",
+        "Syllabus for 3rd year",
+        "3rd year syllabus",
+        "Second year syllabus",
+        "Syllabus for my year",
+        "Give syllabus link",
+        "Send me syllabus",
+        "Syllabus document"
+      ],
+      "responses": [
+        "📘 {branch_name} — Year {year} syllabus begins on page {page}.\n{syllabus_url}"
+      ]
     },
     {
-      "tag":"holiday_list",
-        "patterns":[
-          "Holiday List",
-          "Holiday List",
-          "Holiday",
-          "holiday routine",
-          "give me holiday list for this session",
-          "give me holiday calendar",
-          "college holidays",
-          "academic holiday list",
-          "official holiday calendar",
-          "semester holidays",
-          "holiday schedule"
-
-        ],
-       "responses": [
+      "tag": "subjects",
+      "scope": "branch_year",
+      "patterns": [
+        "What subjects do I have",
+        "Subject list",
+        "List of subjects",
+        "Which subjects are there",
+        "Subjects in my year",
+        "My subjects",
+        "What are my subjects",
+        "Subjects for 3rd year",
+        "Show subjects",
+        "Subject names",
+        "What will I study",
+        "Subjects this year",
+        "Core subjects",
+        "Which papers do I have",
+        "Give me subject list",
+        "Subjects of my branch",
+        "What am I studying this year",
+        "Tell me my subjects",
+        "Subject details",
+        "How many subjects do I have",
+        "Elective subjects",
+        "Papers this semester",
+        "Subjects in my semester"
+      ],
+      "responses": [
+        "📚 Year {year} subjects for {branch_name}:\n{subject_list}\n\n{elective_note}\n{syllabus_url}"
+      ]
+    },
+    {
+      "tag": "student_login",
+      "scope": "global",
+      "patterns": [
+        "How to login to students portal",
+        "Login to students portal",
+        "Students portal login",
+        "How to access students portal",
+        "Students portal access",
+        "Login student portal",
+        "How can I login to portal",
+        "Student login page",
+        "Access student dashboard",
+        "Open student portal"
+      ],
+      "responses": [
+        "You can access the student portal using the following link: https://theheritage.ac.in/LoginStudent.aspx",
+        "Click here to log in to the student dashboard: https://theheritage.ac.in/LoginStudent.aspx"
+      ]
+    },
+    {
+      "tag": "notice",
+      "scope": "global",
+      "patterns": [
+        "College updates",
+        "Give me latest notice",
+        "what is the latest notice",
+        "What are the notices",
+        "What are the class notices",
+        "Notices",
+        "Notice information",
+        "Notice details",
+        "Notices for students",
+        "College notices",
+        "Latest notices",
+        "Recent notices",
+        "Notice for college",
+        "Show notices",
+        "Any new notice",
+        "Announcements"
+      ],
+      "responses": [
+        "You can check the latest notices and announcements on the official notice board here: https://www.heritageit.edu/Notice.aspx",
+        "All recent updates and notices are available here: https://www.heritageit.edu/Notice.aspx"
+      ]
+    },
+    {
+      "tag": "exam_routine",
+      "scope": "conditional",
+      "patterns": [
+        "Exam routine",
+        "Exam schedule",
+        "Exam dates",
+        "Exam timetable",
+        "When are exams",
+        "Final exam schedule",
+        "Semester exam routine",
+        "Exam calendar",
+        "Time table for exams",
+        "When is my exam",
+        "What is the exam routine"
+      ],
+      "responses": [
+        "The examination timetable is published on the official website. You can access it here: https://www.heritageit.edu/NoticePDF/62389375Not270426.pdf",
+        "Please refer to the official exam schedule using this link: https://www.heritageit.edu/NoticePDF/62389375Not270426.pdf"
+      ]
+    },
+    {
+      "tag": "anti_ragging",
+      "scope": "global",
+      "patterns": [
+        "What is the anti ragging policy",
+        "Anti ragging policy",
+        "Tell me about anti ragging rules",
+        "Is ragging allowed in college",
+        "What are the rules against ragging",
+        "Anti ragging guidelines",
+        "What happens if someone does ragging",
+        "Punishment for ragging",
+        "How does college prevent ragging",
+        "Is there anti ragging committee",
+        "Ragging rules in college",
+        "What are anti ragging laws",
+        "Is ragging strictly prohibited",
+        "What should I do if ragging happens",
+        "How to report ragging",
+        "Anti ragging measures in college",
+        "Does college have anti ragging policy",
+        "What are consequences of ragging",
+        "Is ragging banned",
+        "How safe is college from ragging"
+      ],
+      "responses": [
+        "The college strictly follows anti-ragging regulations as per government norms. Ragging is strictly prohibited, and strict disciplinary action is taken against offenders.",
+        "You can review the official anti-ragging policy here: https://www.heritageit.edu/PDF/AntiRaggingWarning.pdf"
+      ]
+    },
+    {
+      "tag": "holiday_list",
+      "scope": "global",
+      "patterns": [
+        "Holiday List",
+        "Holiday",
+        "holiday routine",
+        "give me holiday list for this session",
+        "give me holiday calendar",
+        "college holidays",
+        "academic holiday list",
+        "official holiday calendar",
+        "semester holidays",
+        "holiday schedule"
+      ],
+      "responses": [
         "You can download the official holiday list here: https://www.heritageit.edu/PDF/HIT_HolidayList2026.pdf"
-        ]
-    },
-      {
-      
-        "tag": "academic_calendar",
-        "patterns": [
-          "Academic Calendar 2026",
-          "Academic calendar",
-          "College academic calendar",
-          "Academic schedule",
-          "Semester calendar",
-          "Session calendar",
-          "Academic planner",
-          "2026 academic calendar",
-          "College calendar",
-          "Academic events schedule",
-          "Semester dates",
-          "Important academic dates",
-          "College academic schedule",
-          "University calendar",
-          "Show academic calendar"
-        ],
-        "responses": [
-           "You can view the official Academic Calendar 2026 here: https://www.heritageit.edu/PDF/AcademicCalendar_2025-2026.pdf"
-        ]
-
+      ]
     },
     {
-        
-        "tag": "fallback",
-            "patterns": [
-              "asdfgh",
-              "random text",
-              "i dont understand"
-            ],
-            "responses": [
-  "I’m sorry, I couldn’t understand your query. Please try rephrasing your question or ask about admission, fees, courses, routine, notices, or login.",
-  "I’m not sure I understood that. You may ask about college admissions, fees, courses, schedules, or student services."
-]
-          }
-    
-
-    ]
-  }
+      "tag": "academic_calendar",
+      "scope": "global",
+      "patterns": [
+        "Academic Calendar",
+        "College academic calendar",
+        "Academic schedule",
+        "Semester calendar",
+        "Session calendar",
+        "Academic planner",
+        "College calendar",
+        "Academic events schedule",
+        "Semester dates",
+        "Important academic dates",
+        "College academic schedule",
+        "University calendar",
+        "Show academic calendar"
+      ],
+      "responses": [
+        "You can view the official Academic Calendar 2026 here: https://www.heritageit.edu/PDF/AcademicCalendar_2025-2026.pdf"
+      ]
+    },
+    {
+      "tag": "fallback",
+      "scope": "special",
+      "patterns": [
+        "asdfgh",
+        "random text",
+        "i dont understand"
+      ],
+      "responses": [
+        "I’m sorry, I couldn’t understand your query. Please try rephrasing your question or ask about admission, fees, courses, routine, notices, or login.",
+        "I’m not sure I understood that. You may ask about college admissions, fees, courses, schedules, or student services."
+      ]
+    }
+  ]
+}

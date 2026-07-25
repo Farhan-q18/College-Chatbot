@@ -1,0 +1,3995 @@
+{
+  "_meta": {
+    "source": "Official HIT(K) B.Tech curriculum & syllabus PDFs, self-hosted under static/syllabus/",
+    "extraction": "Core subjects parsed from the curriculum-structure tables. Elective options are recorded as slot names only - the PDFs present them as code blocks that do not parse reliably, so link to the page for the full option list.",
+    "deep_link_format": "{syllabus_pdf}#page={syllabus_page}",
+    "ambiguous_alias_note": "Codes flagged alias_needs_context collide with common English words; the resolver must require explicit context such as 'ME branch' rather than a loose substring match.",
+    "branch_count": 13
+  },
+  "departments": {
+    "CSE": {
+      "code": "CSE",
+      "name": "Computer Science & Engineering",
+      "short": "CSE",
+      "aliases": [
+        "cse",
+        "computer science",
+        "computer science and engineering",
+        "comp sci",
+        "computer sc"
+      ],
+      "alias_needs_context": false,
+      "syllabus_pdf": "/static/syllabus/CSE.pdf",
+      "syllabus_total_pages": 287,
+      "years": {
+        "1": {
+          "syllabus_page": 9,
+          "structure_pages": [
+            9,
+            10
+          ],
+          "core_subjects": [
+            {
+              "code": "PHY1001",
+              "name": "Physics-I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics-I"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronic Devices and Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics-I Lab"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronic Devices and Circuits Laboratory"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop / Manufacturing Practice"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics and Design"
+            },
+            {
+              "code": "CHM1001",
+              "name": "Chemistry-I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics-II"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry-I Lab"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Lab"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Lab"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Lab"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 11,
+          "structure_pages": [
+            11,
+            12
+          ],
+          "core_subjects": [
+            {
+              "code": "CSE2101",
+              "name": "Data Structures and Algorithms"
+            },
+            {
+              "code": "CSE2102",
+              "name": "Operating Systems"
+            },
+            {
+              "code": "ECE2002",
+              "name": "Digital Circuit Design"
+            },
+            {
+              "code": "MTH2102",
+              "name": "Probability and Statistics"
+            },
+            {
+              "code": "MTH2103",
+              "name": "Discrete Mathematics"
+            },
+            {
+              "code": "EVS2016",
+              "name": "Environmental Sciences (Mandatory)"
+            },
+            {
+              "code": "CSE2151",
+              "name": "Data Structures and Algorithms Lab"
+            },
+            {
+              "code": "CSE2152",
+              "name": "Operating Systems Lab"
+            },
+            {
+              "code": "ECE2052",
+              "name": "Digital Circuit Design Lab"
+            },
+            {
+              "code": "CSE2153",
+              "name": "Software Tools Lab"
+            },
+            {
+              "code": "CSE2201",
+              "name": "Design & Analysis of Algorithms"
+            },
+            {
+              "code": "CSE2202",
+              "name": "Computer Organization and Architecture"
+            },
+            {
+              "code": "CSE2203",
+              "name": "Object Oriented Programming"
+            },
+            {
+              "code": "MTH2201",
+              "name": "Algebraic Structures"
+            },
+            {
+              "code": "AEI2205",
+              "name": "Microprocessors and Microcontroller"
+            },
+            {
+              "code": "CSE2251",
+              "name": "Design & Analysis of Algorithms Lab"
+            },
+            {
+              "code": "CSE2252",
+              "name": "Computer Architecture Lab"
+            },
+            {
+              "code": "CSE2253",
+              "name": "Object Oriented Programming Lab"
+            },
+            {
+              "code": "AEI2255",
+              "name": "Microprocessors &Microcontroller Lab"
+            },
+            {
+              "code": "CSE2254",
+              "name": "Design Thinking and Idea Lab (CSE)"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 13,
+          "structure_pages": [
+            13,
+            14
+          ],
+          "core_subjects": [
+            {
+              "code": "CSE3101",
+              "name": "Database Management Systems"
+            },
+            {
+              "code": "CSE3002",
+              "name": "Formal Language & Automata Theory"
+            },
+            {
+              "code": "ECE3106",
+              "name": "Electronic Design Automation"
+            },
+            {
+              "code": "CSE3151",
+              "name": "Database Management Systems Lab"
+            },
+            {
+              "code": "ECE3156",
+              "name": "Electronic Design Automation Lab"
+            },
+            {
+              "code": "CSE3121",
+              "name": "Fundamentals of Operating Systems"
+            },
+            {
+              "code": "CSE3201",
+              "name": "Software Engineering"
+            },
+            {
+              "code": "CSE3202",
+              "name": "Computer Networks"
+            },
+            {
+              "code": "HUM3201",
+              "name": "Economics for Engineers"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-I",
+            "Professional Elective-II",
+            "Professional Elective-II Lab",
+            "Professional Elective-III"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 15,
+          "structure_pages": [
+            15,
+            17
+          ],
+          "core_subjects": [
+            {
+              "code": "INC3016",
+              "name": "Indian Constitution and Civil Society (Mandatory)"
+            },
+            {
+              "code": "CSE3251",
+              "name": "Software Engineering Lab"
+            },
+            {
+              "code": "CSE3252",
+              "name": "Computer Networks Lab"
+            },
+            {
+              "code": "CSE3293",
+              "name": "Term Paper and Seminar"
+            },
+            {
+              "code": "CSE3295",
+              "name": "Project-I"
+            },
+            {
+              "code": "CSE3221",
+              "name": "Fundamentals of RDBMS"
+            },
+            {
+              "code": "CSE3222",
+              "name": "Introduction to Cloud Computing"
+            },
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "CSE4191",
+              "name": "Industrial Training / Internship - - - - 2 2 CSE4195 Project-II"
+            },
+            {
+              "code": "CSE4121",
+              "name": "DevOps"
+            },
+            {
+              "code": "CSE4295",
+              "name": "Project-III"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-II",
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-III",
+            "Professional Elective-IV",
+            "Professional Elective-V"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "CSE_AIML": {
+      "code": "CSE_AIML",
+      "name": "CSE (Artificial Intelligence & Machine Learning)",
+      "short": "AIML",
+      "aliases": [
+        "aiml",
+        "ai ml",
+        "ai&ml",
+        "ai and ml",
+        "cse aiml",
+        "cse(aiml)",
+        "cse-aiml",
+        "artificial intelligence",
+        "artificial intelligence and machine learning"
+      ],
+      "alias_needs_context": false,
+      "syllabus_pdf": "/static/syllabus/CSE_AIML.pdf",
+      "syllabus_total_pages": 227,
+      "years": {
+        "1": {
+          "syllabus_page": 9,
+          "structure_pages": [
+            9,
+            10
+          ],
+          "core_subjects": [
+            {
+              "code": "PHY1001",
+              "name": "Physics-I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics-I"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronics Devices & Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics-I Lab"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronics Devices & Circuits Lab"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop / Manufacturing Practice"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics and Design"
+            },
+            {
+              "code": "CHM1001",
+              "name": "Chemistry-I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics-II"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry-I Lab"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Lab"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Lab"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Lab"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 11,
+          "structure_pages": [
+            11,
+            12
+          ],
+          "core_subjects": [
+            {
+              "code": "CSE2101",
+              "name": "Data Structures and Algorithms"
+            },
+            {
+              "code": "AML2101",
+              "name": "Data Mining"
+            },
+            {
+              "code": "AML2102",
+              "name": "Python Programming"
+            },
+            {
+              "code": "MTH2102",
+              "name": "Probability and Statistics"
+            },
+            {
+              "code": "MTH2103",
+              "name": "Discrete Mathematics"
+            },
+            {
+              "code": "CSE2151",
+              "name": "Data Structures and Algorithms Lab"
+            },
+            {
+              "code": "AML2151",
+              "name": "Data Mining Lab"
+            },
+            {
+              "code": "AML2152",
+              "name": "Python Programming Lab"
+            },
+            {
+              "code": "AML2155",
+              "name": "Design Thinking and Idea Lab (CSE (AI & ML))"
+            },
+            {
+              "code": "CSE2201",
+              "name": "Design & Analysis of Algorithms"
+            },
+            {
+              "code": "CSE2202",
+              "name": "Computer Organization and Architecture"
+            },
+            {
+              "code": "AML2201",
+              "name": "Introduction to Artificial Intelligence"
+            },
+            {
+              "code": "ECE2002",
+              "name": "Digital Circuit Design"
+            },
+            {
+              "code": "AEI2206",
+              "name": "Introduction to Smart Sensing Technology for AI"
+            },
+            {
+              "code": "EVS2016",
+              "name": "Environmental Sciences (Mandatory)"
+            },
+            {
+              "code": "CSE2251",
+              "name": "Design & Analysis of Algorithms Lab"
+            },
+            {
+              "code": "CSE2252",
+              "name": "Computer Architecture Lab"
+            },
+            {
+              "code": "AML2251",
+              "name": "AI Lab"
+            },
+            {
+              "code": "ECE2052",
+              "name": "Digital Circuit Design Lab"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 13,
+          "structure_pages": [
+            13,
+            14
+          ],
+          "core_subjects": [
+            {
+              "code": "CSE3101",
+              "name": "Database Management Systems"
+            },
+            {
+              "code": "AML3101",
+              "name": "Machine Learning"
+            },
+            {
+              "code": "AML3102",
+              "name": "Operating System Concepts"
+            },
+            {
+              "code": "CSE3151",
+              "name": "Database Management Systems Lab"
+            },
+            {
+              "code": "AML3151",
+              "name": "Machine Learning Lab"
+            },
+            {
+              "code": "AML3152",
+              "name": "Operating System Concepts Lab"
+            },
+            {
+              "code": "AML3201",
+              "name": "Automata Theory and Compiler Design"
+            },
+            {
+              "code": "AML3202",
+              "name": "Deep Learning"
+            },
+            {
+              "code": "HUM3201",
+              "name": "Economics for Engineers"
+            },
+            {
+              "code": "AML3252",
+              "name": "Deep Learning Lab"
+            },
+            {
+              "code": "AML3293",
+              "name": "Term Paper and Seminar"
+            },
+            {
+              "code": "AML3295",
+              "name": "Project-I"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-I",
+            "Professional Elective-II",
+            "Professional Elective-II Lab",
+            "Professional Elective-III",
+            "Professional Elective-III Lab"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 15,
+          "structure_pages": [
+            15,
+            16
+          ],
+          "core_subjects": [
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "AML4191",
+              "name": "Industrial Training / Internship - - - - 2 2 AML4195 Project-II"
+            },
+            {
+              "code": "AML4295",
+              "name": "Project-III"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-IV",
+            "Professional Elective-V"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "CSE_DS": {
+      "code": "CSE_DS",
+      "name": "CSE (Data Science)",
+      "short": "CSE (DS)",
+      "aliases": [
+        "data science",
+        "datascience",
+        "cse ds",
+        "cse(ds)",
+        "cse-ds"
+      ],
+      "alias_needs_context": false,
+      "syllabus_pdf": "/static/syllabus/CSE_DS.pdf",
+      "syllabus_total_pages": 214,
+      "years": {
+        "1": {
+          "syllabus_page": 9,
+          "structure_pages": [
+            9,
+            10
+          ],
+          "core_subjects": [
+            {
+              "code": "PHY1001",
+              "name": "Physics-I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics-I"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronics Devices & Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics I Lab"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronics Devices & Circuits Lab"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop / Manufacturing Practice"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics and Design"
+            },
+            {
+              "code": "CHM1001",
+              "name": "Chemistry I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics II"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry I Lab"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Lab"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Lab"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Lab"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 11,
+          "structure_pages": [
+            11,
+            12
+          ],
+          "core_subjects": [
+            {
+              "code": "CSE2101",
+              "name": "Data Structures and Algorithms"
+            },
+            {
+              "code": "MTH2103",
+              "name": "Discrete Mathematics"
+            },
+            {
+              "code": "DSC2101",
+              "name": "Python Programming"
+            },
+            {
+              "code": "ECE2002",
+              "name": "Digital Circuit Design"
+            },
+            {
+              "code": "EVS2016",
+              "name": "Environmental Sciences(Mandatory)"
+            },
+            {
+              "code": "MTH2102",
+              "name": "Probability and Statistical Methods"
+            },
+            {
+              "code": "CSE2151",
+              "name": "Data Structures and Algorithms Lab"
+            },
+            {
+              "code": "DSC2151",
+              "name": "Python Programming Lab"
+            },
+            {
+              "code": "ECE2052",
+              "name": "Digital Circuit Design Laboratory"
+            },
+            {
+              "code": "DSC2155",
+              "name": "Design Thinking and IDEA Lab"
+            },
+            {
+              "code": "CSE2201",
+              "name": "Design &Analysis of Algorithms"
+            },
+            {
+              "code": "CSE2202",
+              "name": "Computer Organization and Architecture"
+            },
+            {
+              "code": "DSC2201",
+              "name": "Introduction to R"
+            },
+            {
+              "code": "DSC2202",
+              "name": "Operating System with Linux"
+            },
+            {
+              "code": "MTH2203",
+              "name": "Operations Research"
+            },
+            {
+              "code": "AEI2206",
+              "name": "Introduction to Smart Sensing Technology for AI"
+            },
+            {
+              "code": "CSE2251",
+              "name": "Design & Analysis of Algorithms Lab"
+            },
+            {
+              "code": "CSE2252",
+              "name": "Computer Architecture Lab"
+            },
+            {
+              "code": "DSC2251",
+              "name": "R Programming Lab"
+            },
+            {
+              "code": "DSC2252",
+              "name": "Linux Lab"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 13,
+          "structure_pages": [
+            13,
+            15
+          ],
+          "core_subjects": [
+            {
+              "code": "DSC3102",
+              "name": "Introduction to Database Management Systems"
+            },
+            {
+              "code": "DSC3103",
+              "name": "Principles and Practice of Software Development"
+            },
+            {
+              "code": "DSC3101",
+              "name": "Introduction to Data Mining"
+            },
+            {
+              "code": "DSC3152",
+              "name": "Introduction to Database Management Systems Lab"
+            },
+            {
+              "code": "DSC3153",
+              "name": "Software Development Lab"
+            },
+            {
+              "code": "DSC3151",
+              "name": "Introduction to Data Mining Lab"
+            },
+            {
+              "code": "DSC3201",
+              "name": "Object Oriented Programming using Java"
+            },
+            {
+              "code": "DSC3202",
+              "name": "Machine Learning -Theory and Algorithms"
+            },
+            {
+              "code": "HUM3201",
+              "name": "Economics for Engineers"
+            },
+            {
+              "code": "DSC3251",
+              "name": "OOP Concepts Lab"
+            },
+            {
+              "code": "DSC3252",
+              "name": "Machine Learning Lab"
+            },
+            {
+              "code": "DSC3261",
+              "name": "Data Warehousing Lab CSE3265 Cloud Computing with AWS Lab Total Practical"
+            },
+            {
+              "code": "DSC3293",
+              "name": "Term Paper and Seminar"
+            },
+            {
+              "code": "DSC3295",
+              "name": "Project-I"
+            }
+          ],
+          "elective_slots": [
+            "Data Warehousing Cse3235 Cloud Computing 5 Open Elective-II",
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-I",
+            "Professional Elective-II",
+            "Professional Elective-II (Lab)",
+            "Professional Elective-III",
+            "Professional Elective-III Lab"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 16,
+          "structure_pages": [
+            16,
+            17
+          ],
+          "core_subjects": [
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "DSC4191",
+              "name": "Industrial Training/ Internship - - - - 2 2 DSC4195 Project-II"
+            },
+            {
+              "code": "DSC4295",
+              "name": "Project-III"
+            },
+            {
+              "code": "DSC4297",
+              "name": "Comprehensive Viva-voce - - - - 2 3 SKD4296 Skill Development"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-IV",
+            "Professional Elective-V"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "CSE_IOT": {
+      "code": "CSE_IOT",
+      "name": "CSE (Internet of Things & Cyber Security including Blockchain Technology)",
+      "short": "CSE (IoT)",
+      "aliases": [
+        "iot",
+        "internet of things",
+        "cse iot",
+        "cse(iot)",
+        "cyber security",
+        "cybersecurity",
+        "blockchain"
+      ],
+      "alias_needs_context": false,
+      "syllabus_pdf": "/static/syllabus/CSE_IOT.pdf",
+      "syllabus_total_pages": 222,
+      "years": {
+        "1": {
+          "syllabus_page": 10,
+          "structure_pages": [
+            10,
+            11
+          ],
+          "core_subjects": [
+            {
+              "code": "PHY1001",
+              "name": "Physics-I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics-I"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronics Devices & Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics-I Lab"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronics Devices & Circuits Lab"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop / Manufacturing Practice"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics and Design"
+            },
+            {
+              "code": "CHM1001",
+              "name": "Chemistry-I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics-II"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry-I Lab"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Lab"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Lab"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Lab"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 12,
+          "structure_pages": [
+            12,
+            13
+          ],
+          "core_subjects": [
+            {
+              "code": "IOT2101",
+              "name": "Data Structures and Advanced Algorithms"
+            },
+            {
+              "code": "IOT2102",
+              "name": "Computer Organization and Architecture"
+            },
+            {
+              "code": "IOT2103",
+              "name": "Computer Networks"
+            },
+            {
+              "code": "IOT2104",
+              "name": "Cybersecurity"
+            },
+            {
+              "code": "IOT2105",
+              "name": "Network Security and Cryptography"
+            },
+            {
+              "code": "IOT2151",
+              "name": "Data Structures and Advanced Algorithms Lab"
+            },
+            {
+              "code": "IOT2152",
+              "name": "Computer Architecture Lab"
+            },
+            {
+              "code": "IOT2153",
+              "name": "Computer Networks Lab"
+            },
+            {
+              "code": "IOT2154",
+              "name": "Cybersecurity Lab"
+            },
+            {
+              "code": "IOT2155",
+              "name": "Design Thinking and Idea Lab"
+            },
+            {
+              "code": "IOT2201",
+              "name": "Blockchain Technology"
+            },
+            {
+              "code": "IOT2202",
+              "name": "Software Engineering and DevOps"
+            },
+            {
+              "code": "IOT2203",
+              "name": "Object Oriented Programming with Java"
+            },
+            {
+              "code": "IOT2204",
+              "name": "IoT Architecture and Protocols"
+            },
+            {
+              "code": "ECE2002",
+              "name": "Digital Circuit Design"
+            },
+            {
+              "code": "EVS2016",
+              "name": "Environmental Sciences (Mandatory - non-credit)"
+            },
+            {
+              "code": "IOT2252",
+              "name": "Software Engineering and DevOps Lab"
+            },
+            {
+              "code": "IOT2253",
+              "name": "Object Oriented Programming with Java Lab"
+            },
+            {
+              "code": "IOT2254",
+              "name": "IoT Lab"
+            },
+            {
+              "code": "ECE2052",
+              "name": "Digital Circuit Design Laboratory"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 14,
+          "structure_pages": [
+            14,
+            15
+          ],
+          "core_subjects": [
+            {
+              "code": "IOT3101",
+              "name": "Relational Database Management System"
+            },
+            {
+              "code": "IOT3102",
+              "name": "Operating System Concepts"
+            },
+            {
+              "code": "IOT3103",
+              "name": "Quantum Cryptography"
+            },
+            {
+              "code": "IOT3151",
+              "name": "Relational Database Management System Lab"
+            },
+            {
+              "code": "IOT3152",
+              "name": "Operating System Concepts Lab"
+            },
+            {
+              "code": "IOT3153",
+              "name": "Quantum Cryptography Lab"
+            },
+            {
+              "code": "IOT3201",
+              "name": "Cloud Computing Technologies"
+            },
+            {
+              "code": "IOT3202",
+              "name": "Intrusion Detection & Prevention Systems"
+            },
+            {
+              "code": "HUM3201",
+              "name": "Economics for Engineers"
+            },
+            {
+              "code": "IOT3251",
+              "name": "Cloud Computing Technologies Lab"
+            },
+            {
+              "code": "IOT3252",
+              "name": "Intrusion Detection Lab"
+            },
+            {
+              "code": "IOT3253",
+              "name": "Smart Contracts Lab"
+            },
+            {
+              "code": "IOT3293",
+              "name": "Term Paper and Seminar /External Certification /ISO 27001, CEH, AZ500, AZ900 (MOOC)"
+            },
+            {
+              "code": "IOT3295",
+              "name": "Project-I"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-I",
+            "Professional Elective-II",
+            "Professional Elective-III",
+            "Professional Elective-III Lab"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 16,
+          "structure_pages": [
+            16,
+            17
+          ],
+          "core_subjects": [
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "IOT4191",
+              "name": "Industrial Training / Internship - - - - 2 2 IOT4195 Project-II"
+            },
+            {
+              "code": "IOT4295",
+              "name": "Project-III"
+            },
+            {
+              "code": "SKD4296",
+              "name": "Skill Development 1 3 IOT4297 Comprehensive Viva-voce - - - - 2 Total Sessional"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-IV",
+            "Professional Elective-V"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "CSBS": {
+      "code": "CSBS",
+      "name": "Computer Science & Business Systems",
+      "short": "CSBS",
+      "aliases": [
+        "csbs",
+        "business systems",
+        "computer science and business systems"
+      ],
+      "alias_needs_context": false,
+      "syllabus_pdf": "/static/syllabus/CSBS.pdf",
+      "syllabus_total_pages": 60,
+      "years": {
+        "1": {
+          "syllabus_page": 11,
+          "structure_pages": [
+            11,
+            12
+          ],
+          "core_subjects": [
+            {
+              "code": "PHY1001",
+              "name": "Physics-I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics-I"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronics Devices & Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "IKS1001",
+              "name": "Indian Knowledge System (SWAYAM/ NPTEL Platform)"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics-I Lab"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronics Devices & Circuits Lab"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop / Manufacturing Practice"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics and Design"
+            },
+            {
+              "code": "CHM1001",
+              "name": "Chemistry-I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics-II"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry-I Lab"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Lab"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Lab"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Lab"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 13,
+          "structure_pages": [
+            13,
+            14
+          ],
+          "core_subjects": [
+            {
+              "code": "CBS2101",
+              "name": "Data Structures and Applications"
+            },
+            {
+              "code": "CBS2102",
+              "name": "Information Theory and Coding"
+            },
+            {
+              "code": "CBS2103",
+              "name": "Fundamentals of Management"
+            },
+            {
+              "code": "MTH2103",
+              "name": "Discrete Mathematics"
+            },
+            {
+              "code": "ECE2002",
+              "name": "Digital Circuit Design"
+            },
+            {
+              "code": "EVS2016",
+              "name": "Environmental Sciences (Mandatory)"
+            },
+            {
+              "code": "CBS2151",
+              "name": "Data Structures and Applications Lab"
+            },
+            {
+              "code": "CBS2153",
+              "name": "Business Statistics Lab"
+            },
+            {
+              "code": "ECE2052",
+              "name": "Digital Circuit Design Lab"
+            },
+            {
+              "code": "CBS2155",
+              "name": "Design Thinking and Idea Lab"
+            },
+            {
+              "code": "CBS2201",
+              "name": "Design and Analysis of Algorithms"
+            },
+            {
+              "code": "CBS2202",
+              "name": "Computer Organization and Architecture"
+            },
+            {
+              "code": "CBS2203",
+              "name": "Operating System Concept"
+            },
+            {
+              "code": "CBS2204",
+              "name": "Object Oriented Programming"
+            },
+            {
+              "code": "CBS2205",
+              "name": "Managerial Economics"
+            },
+            {
+              "code": "MTH2205",
+              "name": "Statistics for Business System"
+            },
+            {
+              "code": "CBS2251",
+              "name": "Design & Analysis of Algorithms Lab"
+            },
+            {
+              "code": "CBS2252",
+              "name": "Computer Architecture Lab"
+            },
+            {
+              "code": "CBS2253",
+              "name": "Operating System Concept Lab"
+            },
+            {
+              "code": "CBS2254",
+              "name": "Object Oriented Programming Lab"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 15,
+          "structure_pages": [
+            15,
+            16
+          ],
+          "core_subjects": [
+            {
+              "code": "CBS3101",
+              "name": "DBMS"
+            },
+            {
+              "code": "CBS3102",
+              "name": "Computer Networks"
+            },
+            {
+              "code": "CBS3103",
+              "name": "Artificial Intelligence"
+            },
+            {
+              "code": "CBS3104",
+              "name": "Formal Language & Automata Theory"
+            },
+            {
+              "code": "CBS3151",
+              "name": "DBMS Lab"
+            },
+            {
+              "code": "CBS3152",
+              "name": "Network Administration Lab"
+            },
+            {
+              "code": "CBS3153",
+              "name": "Artificial Intelligence Lab"
+            },
+            {
+              "code": "CBS3201",
+              "name": "Software Engineering"
+            },
+            {
+              "code": "CBS3202",
+              "name": "Machine Learning"
+            },
+            {
+              "code": "CBS3203",
+              "name": "Strategic Management"
+            },
+            {
+              "code": "CBS3251",
+              "name": "Software Engineering Lab"
+            },
+            {
+              "code": "CBS3252",
+              "name": "Machine Learning Lab"
+            },
+            {
+              "code": "CBS3293",
+              "name": "Term Paper and Seminar"
+            },
+            {
+              "code": "CBS3295",
+              "name": "Mini Project"
+            }
+          ],
+          "elective_slots": [
+            "Business Analytics Digital Marketing Business Research 6 **** Open Elective-II **",
+            "Marketing Management Financial Management Operations Management 6 Open Elective-I",
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-I",
+            "Professional Elective-II",
+            "Professional Elective-III"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 17,
+          "structure_pages": [
+            17,
+            18
+          ],
+          "core_subjects": [
+            {
+              "code": "CBS4191",
+              "name": "Industrial Training / Internship - - - - 2 2 CBS4195 Project-I"
+            },
+            {
+              "code": "CBS4295",
+              "name": "Project-II"
+            },
+            {
+              "code": "CBS4297",
+              "name": "Comprehensive Viva-voce - - - - 2 3 SKD4296 Skill Development* - - - - 1 Total Sessional"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-IV",
+            "Professional Elective-V"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "IT": {
+      "code": "IT",
+      "name": "Information Technology",
+      "short": "IT",
+      "aliases": [
+        "information technology",
+        "info tech",
+        "infotech"
+      ],
+      "alias_needs_context": true,
+      "syllabus_pdf": "/static/syllabus/IT.pdf",
+      "syllabus_total_pages": 64,
+      "years": {
+        "1": {
+          "syllabus_page": 10,
+          "structure_pages": [
+            10,
+            11
+          ],
+          "core_subjects": [
+            {
+              "code": "PHY1001",
+              "name": "Physics-I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics-I"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronics Devices & Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "IKS1001",
+              "name": "Indian Knowledge System (SWAYAM Platform)"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics-I Lab"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronics Devices & Circuits Lab"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop / Manufacturing Practices"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics & Design"
+            },
+            {
+              "code": "CHM1001",
+              "name": "Chemistry-I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics-II"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry-I Lab"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Lab"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Laboratory"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Laboratory"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 12,
+          "structure_pages": [
+            12,
+            13
+          ],
+          "core_subjects": [
+            {
+              "code": "MTH2103",
+              "name": "Discrete Mathematics"
+            },
+            {
+              "code": "AEI2105",
+              "name": "Microprocessor & Microcontroller"
+            },
+            {
+              "code": "ECE2002",
+              "name": "Digital Circuit Design"
+            },
+            {
+              "code": "INF2101",
+              "name": "Fundamentals of Data Structure and Algorithms"
+            },
+            {
+              "code": "INF2102",
+              "name": "Computer Organization and Architecture"
+            },
+            {
+              "code": "EVS2016",
+              "name": "Environmental Sciences"
+            },
+            {
+              "code": "AEI2155",
+              "name": "Microprocessor & Microcontroller Lab"
+            },
+            {
+              "code": "ECE2052",
+              "name": "Digital Circuit Design Lab"
+            },
+            {
+              "code": "INF2151",
+              "name": "Fundamentals of Data Structure and Algorithms Laboratory"
+            },
+            {
+              "code": "INF2152",
+              "name": "Computer Organization and Architecture Laboratory"
+            },
+            {
+              "code": "MTH2201",
+              "name": "Algebraic Structures"
+            },
+            {
+              "code": "INF2201",
+              "name": "Object Oriented Programming"
+            },
+            {
+              "code": "INF2202",
+              "name": "Design and Analysis of Algorithms"
+            },
+            {
+              "code": "INF2203",
+              "name": "Database Management Systems"
+            },
+            {
+              "code": "INF2204",
+              "name": "Computer Networks"
+            },
+            {
+              "code": "INF2251",
+              "name": "Object Oriented Programming Laboratory"
+            },
+            {
+              "code": "INF2252",
+              "name": "Design and Analysis of Algorithms Laboratory"
+            },
+            {
+              "code": "INF2253",
+              "name": "Database Management Systems Laboratory"
+            },
+            {
+              "code": "INF2254",
+              "name": "Computer Networks Laboratory"
+            },
+            {
+              "code": "INF2255",
+              "name": "Idea and Design Thinking Laboratory (IT)"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 14,
+          "structure_pages": [
+            14,
+            15
+          ],
+          "core_subjects": [
+            {
+              "code": "INF3101",
+              "name": "Advanced Java and Web Technology"
+            },
+            {
+              "code": "INF3102",
+              "name": "Fundamentals of AIML"
+            },
+            {
+              "code": "INF3103",
+              "name": "Operating Systems"
+            },
+            {
+              "code": "INF3104",
+              "name": "Formal Language and Automata Theory"
+            },
+            {
+              "code": "INF3151",
+              "name": "Advanced Java and Web Technology Laboratory"
+            },
+            {
+              "code": "INF3152",
+              "name": "Machine Learning Laboratory"
+            },
+            {
+              "code": "INF3153",
+              "name": "Operating Systems Laboratory"
+            },
+            {
+              "code": "HUM3201",
+              "name": "Economics for Engineers"
+            },
+            {
+              "code": "INF3201",
+              "name": "Software Engineering"
+            },
+            {
+              "code": "INF3202",
+              "name": "Cryptography and Network Security"
+            },
+            {
+              "code": "INF3251",
+              "name": "Software Engineering Laboratory"
+            },
+            {
+              "code": "INF3252",
+              "name": "Industry Competence Laboratory"
+            },
+            {
+              "code": "INF3293",
+              "name": "Term Paper and Seminar"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-I",
+            "Professional Elective-II",
+            "Professional Elective-III"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 16,
+          "structure_pages": [
+            16,
+            18
+          ],
+          "core_subjects": [
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "INF4191",
+              "name": "Industrial Training / Internship - - - - 2 2 INF4195 Project-I"
+            },
+            {
+              "code": "INF4295",
+              "name": "Project-II"
+            },
+            {
+              "code": "INF3121",
+              "name": "Principles of Cryptography"
+            },
+            {
+              "code": "INF3221",
+              "name": "Fundamentals of Cloud Computing"
+            },
+            {
+              "code": "INF4126",
+              "name": "Programming in Python"
+            },
+            {
+              "code": "INF4127",
+              "name": "Programming in Java"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-IV"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "ECE": {
+      "code": "ECE",
+      "name": "Electronics & Communication Engineering",
+      "short": "ECE",
+      "aliases": [
+        "ece",
+        "electronics and communication",
+        "electronics & communication",
+        "e&c",
+        "electronics comm"
+      ],
+      "alias_needs_context": false,
+      "syllabus_pdf": "/static/syllabus/ECE.pdf",
+      "syllabus_total_pages": 222,
+      "years": {
+        "1": {
+          "syllabus_page": 6,
+          "structure_pages": [
+            6,
+            7
+          ],
+          "core_subjects": [
+            {
+              "code": "CHM1001",
+              "name": "Chemistry I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics I"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry I Laboratory"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Laboratory"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Laboratory"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Laboratory"
+            },
+            {
+              "code": "PHY1001",
+              "name": "Physics I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics II"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronic Devices and Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics I Laboratory"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronic Devices and Circuits Laboratory"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop/ Manufacturing Practices"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics & Design"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 8,
+          "structure_pages": [
+            8,
+            9
+          ],
+          "core_subjects": [
+            {
+              "code": "ECE2101",
+              "name": "Analog Circuits"
+            },
+            {
+              "code": "ECE2102",
+              "name": "Digital Systems Design"
+            },
+            {
+              "code": "ECE2103",
+              "name": "Signals and Systems"
+            },
+            {
+              "code": "ECE2104",
+              "name": "Network Theory"
+            },
+            {
+              "code": "MTH2101",
+              "name": "Introduction to Complex and Fourier Analysis"
+            },
+            {
+              "code": "CSE2004",
+              "name": "Data Structure and Basic Algorithms"
+            },
+            {
+              "code": "ECE2151",
+              "name": "Analog Circuits Laboratory"
+            },
+            {
+              "code": "ECE2152",
+              "name": "Digital Systems Design Laboratory"
+            },
+            {
+              "code": "ECE2156",
+              "name": "Signals and Networks Laboratory"
+            },
+            {
+              "code": "CSE2054",
+              "name": "Data Structure and Basic Algorithms Laboratory"
+            },
+            {
+              "code": "ECE2196",
+              "name": "Micro Project : Design Thinking & Idea Lab (ECE)"
+            },
+            {
+              "code": "ECE2201",
+              "name": "Introduction to Analog & Digital Communication"
+            },
+            {
+              "code": "ECE2202",
+              "name": "Control Systems"
+            },
+            {
+              "code": "ECE2203",
+              "name": "EM Theory & Transmission Lines"
+            },
+            {
+              "code": "ECE2204",
+              "name": "Digital Signal Processing"
+            },
+            {
+              "code": "ECE2205",
+              "name": "Electronic Devices"
+            },
+            {
+              "code": "MTH2202",
+              "name": "Advanced Numerical Methods"
+            },
+            {
+              "code": "ECE2251",
+              "name": "Introduction to Analog & Digital Communication Laboratory"
+            },
+            {
+              "code": "ECE2252",
+              "name": "Control Systems Laboratory"
+            },
+            {
+              "code": "ECE2253",
+              "name": "EM Theory & Transmission Lines Laboratory"
+            },
+            {
+              "code": "ECE2254",
+              "name": "Digital Signal Processing Laboratory"
+            },
+            {
+              "code": "MTH2252",
+              "name": "Advanced Numerical Methods Laboratory"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 10,
+          "structure_pages": [
+            10,
+            13
+          ],
+          "core_subjects": [
+            {
+              "code": "ECE3101",
+              "name": "Mobile Communication and Networks"
+            },
+            {
+              "code": "ECE3102",
+              "name": "Microwave Engineering"
+            },
+            {
+              "code": "ECE3103",
+              "name": "Processor Fundamentals and Microcontrollers"
+            },
+            {
+              "code": "ECE3104",
+              "name": "Microelectronic Devices and Analog VLSI design"
+            },
+            {
+              "code": "ECE3131",
+              "name": "Artificial Intelligence"
+            },
+            {
+              "code": "ECE3151",
+              "name": "Mobile Communication and Networks Laboratory"
+            },
+            {
+              "code": "ECE3152",
+              "name": "Microwave Engineering Laboratory"
+            },
+            {
+              "code": "ECE3153",
+              "name": "Processor Fundamentals and Microcontrollers Laboratory"
+            },
+            {
+              "code": "ECE3154",
+              "name": "Microelectronic Devices and Analog VLSI design Laboratory"
+            },
+            {
+              "code": "ECE3155",
+              "name": "Introduction to Machine Learning using Python Laboratory"
+            },
+            {
+              "code": "INC3016",
+              "name": "Indian Constitution and Civil Society"
+            },
+            {
+              "code": "ECE3201",
+              "name": "Digital VLSI Design"
+            },
+            {
+              "code": "CSE3208",
+              "name": "Object Oriented Programming Concept using JAVA"
+            },
+            {
+              "code": "HUM3201",
+              "name": "Economics for Engineers"
+            },
+            {
+              "code": "ECE3231",
+              "name": "Trends in Wireless Networks"
+            },
+            {
+              "code": "ECE3251",
+              "name": "Digital VLSI Design Laboratory"
+            },
+            {
+              "code": "CSE3258",
+              "name": "Object Oriented Programming Concept using JAVA Laboratory"
+            },
+            {
+              "code": "ECE3253",
+              "name": "Embedded System Laboratory"
+            },
+            {
+              "code": "EVS3016",
+              "name": "Environmental Sciences"
+            },
+            {
+              "code": "ECE3293",
+              "name": "Seminar"
+            },
+            {
+              "code": "ECE3294",
+              "name": "Mini Project: Fundamental System Design and Development Laboratory"
+            },
+            {
+              "code": "ECE3295",
+              "name": "Project Stage - I"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective Course-1",
+            "Open Elective Course-2",
+            "Program Elective Course-1",
+            "Program Elective Course-2",
+            "Program Elective Course-3"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 14,
+          "structure_pages": [
+            14,
+            16
+          ],
+          "core_subjects": [
+            {
+              "code": "ECE4131",
+              "name": "i) Introduction to MEMS"
+            },
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "ECE4191",
+              "name": "Industrial Training/Internship - - - - 2 2 Project ECE4195 Project Stage - II"
+            },
+            {
+              "code": "ECE4295",
+              "name": "Project Work III & Dissertation"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective Course-3",
+            "Open Elective Course-4",
+            "Program Elective Course-4"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "EE": {
+      "code": "EE",
+      "name": "Electrical Engineering",
+      "short": "EE",
+      "aliases": [
+        "electrical",
+        "electrical engineering"
+      ],
+      "alias_needs_context": true,
+      "syllabus_pdf": "/static/syllabus/EE.pdf",
+      "syllabus_total_pages": 163,
+      "years": {
+        "1": {
+          "syllabus_page": 9,
+          "structure_pages": [
+            9,
+            10
+          ],
+          "core_subjects": [
+            {
+              "code": "CHM1001",
+              "name": "Chemistry I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics I"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry I Laboratory"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Laboratory"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Laboratory"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Laboratory"
+            },
+            {
+              "code": "PHY1001",
+              "name": "Physics I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics II"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronic Devices and Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics I Laboratory"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronic Devices and Circuits Laboratory"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop/ Manufacturing Practices"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics & Design"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 11,
+          "structure_pages": [
+            11,
+            12
+          ],
+          "core_subjects": [
+            {
+              "code": "ELE2101",
+              "name": "Circuit Theory"
+            },
+            {
+              "code": "ELE2102",
+              "name": "Analog & Digital Electronics"
+            },
+            {
+              "code": "ELE2103",
+              "name": "Electrical & Electronic Measurements"
+            },
+            {
+              "code": "ELE2104",
+              "name": "Electromagnetic Field Theory"
+            },
+            {
+              "code": "MEC2106",
+              "name": "Mechanics for Engineers"
+            },
+            {
+              "code": "ELE2151",
+              "name": "Circuit Theory Laboratory"
+            },
+            {
+              "code": "ELE2152",
+              "name": "Analog & Digital Electronics Laboratory"
+            },
+            {
+              "code": "ELE2153",
+              "name": "Electrical & Electronic Measurements Laboratory"
+            },
+            {
+              "code": "ELE2154",
+              "name": "Idea Lab & Design Thinking"
+            },
+            {
+              "code": "MTH2001",
+              "name": "Mathematical Methods"
+            },
+            {
+              "code": "ELE2201",
+              "name": "Electrical Machines-I"
+            },
+            {
+              "code": "ELE2202",
+              "name": "Power System-I"
+            },
+            {
+              "code": "ELE2203",
+              "name": "Signals & Systems"
+            },
+            {
+              "code": "ELE2204",
+              "name": "Thermodynamics and Heat Power Engineering"
+            },
+            {
+              "code": "EVS2016",
+              "name": "Environmental Science"
+            },
+            {
+              "code": "ELE2251",
+              "name": "Electrical Machines-I Laboratory"
+            },
+            {
+              "code": "ELE2252",
+              "name": "Power System-I Laboratory"
+            },
+            {
+              "code": "ELE2253",
+              "name": "Signals & Systems Laboratory"
+            },
+            {
+              "code": "ELE2254",
+              "name": "Thermodynamics and Heat Power Engineering Lab"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 13,
+          "structure_pages": [
+            13,
+            14
+          ],
+          "core_subjects": [
+            {
+              "code": "ELE3101",
+              "name": "Electrical Machines-II"
+            },
+            {
+              "code": "ELE3102",
+              "name": "Power System-II"
+            },
+            {
+              "code": "ELE3103",
+              "name": "Linear Control System"
+            },
+            {
+              "code": "ELE3104",
+              "name": "Power Electronics"
+            },
+            {
+              "code": "ELE3131",
+              "name": "Illumination Engineering"
+            },
+            {
+              "code": "ELE3151",
+              "name": "Electrical Machines-II Laboratory"
+            },
+            {
+              "code": "ELE3152",
+              "name": "Power System-II Laboratory"
+            },
+            {
+              "code": "ELE3153",
+              "name": "Linear Control System Laboratory"
+            },
+            {
+              "code": "ELE3154",
+              "name": "Power Electronics Laboratory"
+            },
+            {
+              "code": "ELE3202",
+              "name": "Electric Drives"
+            },
+            {
+              "code": "ELE3203",
+              "name": "High Voltage Engineering"
+            },
+            {
+              "code": "HUM3201",
+              "name": "Economics for Engineers"
+            },
+            {
+              "code": "ELE3251",
+              "name": "Microprocessor & Microcontroller Laboratory"
+            },
+            {
+              "code": "ELE3252",
+              "name": "Electric Drives Laboratory"
+            },
+            {
+              "code": "ELE3260",
+              "name": "Electrical Machine Design"
+            },
+            {
+              "code": "ELE3293",
+              "name": "Term Paper and Seminar"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-I",
+            "Professional Elective-II",
+            "Professional Elective-II Digital Signal Processing Design Of Photovoltaic Systems"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 15,
+          "structure_pages": [
+            15,
+            16
+          ],
+          "core_subjects": [
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "ELE4191",
+              "name": "Industrial Training"
+            },
+            {
+              "code": "ELE4195",
+              "name": "Project Stage-I"
+            },
+            {
+              "code": "SKD4296",
+              "name": "Skill Development"
+            },
+            {
+              "code": "ELE4297",
+              "name": "Comprehensive Viva Voce"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-III",
+            "Professional Elective-III Advanced Power System Advanced Control System",
+            "Professional Elective-IV",
+            "Professional Elective-IV Transducers & Sensors Control Systems Design"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "AEIE": {
+      "code": "AEIE",
+      "name": "Applied Electronics & Instrumentation Engineering",
+      "short": "AEIE",
+      "aliases": [
+        "aeie",
+        "applied electronics",
+        "applied electronics and instrumentation",
+        "instrumentation"
+      ],
+      "alias_needs_context": false,
+      "syllabus_pdf": "/static/syllabus/AEIE.pdf",
+      "syllabus_total_pages": 189,
+      "years": {
+        "1": {
+          "syllabus_page": 9,
+          "structure_pages": [
+            9,
+            10
+          ],
+          "core_subjects": [
+            {
+              "code": "CHM1001",
+              "name": "Chemistry-I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics-I"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry-I Lab"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Lab"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Lab"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Lab"
+            },
+            {
+              "code": "PHY1001",
+              "name": "Physics-I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics-II"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronic Devices and Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics-I Lab"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronic Devices and Circuits Laboratory"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop / Manufacturing Practice"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics and Design"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 11,
+          "structure_pages": [
+            11,
+            12
+          ],
+          "core_subjects": [
+            {
+              "code": "PHY2102",
+              "name": "Physics II"
+            },
+            {
+              "code": "AEI2101",
+              "name": "Analog Electronics"
+            },
+            {
+              "code": "AEI2102",
+              "name": "Circuit Theory & Network Analysis"
+            },
+            {
+              "code": "AEI2103",
+              "name": "Electrical & Electronic Measurements"
+            },
+            {
+              "code": "AEI2104",
+              "name": "Sensors and Transducers"
+            },
+            {
+              "code": "AEI2150",
+              "name": "Design Thinking & Idea Lab Workshop"
+            },
+            {
+              "code": "AEI2151",
+              "name": "Analog Electronics Lab"
+            },
+            {
+              "code": "AEI2152",
+              "name": "Circuits & Networks Lab"
+            },
+            {
+              "code": "AEI2153",
+              "name": "Electrical & Electronic Measurements Lab"
+            },
+            {
+              "code": "AEI2154",
+              "name": "Sensors and Transducers Lab"
+            },
+            {
+              "code": "AEI2201",
+              "name": "Digital Electronics"
+            },
+            {
+              "code": "AEI2202",
+              "name": "Industrial Instrumentation"
+            },
+            {
+              "code": "AEI2203",
+              "name": "Control Systems"
+            },
+            {
+              "code": "AEI2204",
+              "name": "Power Electronics & Drives"
+            },
+            {
+              "code": "CSE2004",
+              "name": "Data Structure and Basic Algorithms"
+            },
+            {
+              "code": "EVS2016",
+              "name": "Environmental Sciences (Mandatory)"
+            },
+            {
+              "code": "AEI2251",
+              "name": "Digital Electronics Lab"
+            },
+            {
+              "code": "AEI2252",
+              "name": "Industrial Instrumentation Lab"
+            },
+            {
+              "code": "AEI2253",
+              "name": "Control Systems Lab"
+            },
+            {
+              "code": "AEI2254",
+              "name": "Power Electronics & Drives Lab"
+            },
+            {
+              "code": "CSE2054",
+              "name": "Data Structures and Basic Algorithms Lab"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 13,
+          "structure_pages": [
+            13,
+            14
+          ],
+          "core_subjects": [
+            {
+              "code": "AEI3101",
+              "name": "Process Control"
+            },
+            {
+              "code": "AEI3102",
+              "name": "Microprocessor & Microcontroller"
+            },
+            {
+              "code": "AEI3103",
+              "name": "Digital Signal Processing & Applications"
+            },
+            {
+              "code": "CSE3106",
+              "name": "Basics of RDBMS"
+            },
+            {
+              "code": "AEI3151",
+              "name": "Process Control Lab"
+            },
+            {
+              "code": "AEI3152",
+              "name": "Microprocessor & Microcontroller Lab"
+            },
+            {
+              "code": "CSE3156",
+              "name": "Basics of RDBMS Lab"
+            },
+            {
+              "code": "AEI3201",
+              "name": "Embedded Systems"
+            },
+            {
+              "code": "AEI3202",
+              "name": "IoT&IIoT"
+            },
+            {
+              "code": "AEI3203",
+              "name": "Communication Techniques"
+            },
+            {
+              "code": "HUM3201",
+              "name": "Economics for Engineers"
+            },
+            {
+              "code": "AEI3251",
+              "name": "Embedded Systems Lab"
+            },
+            {
+              "code": "AEI3252",
+              "name": "IoT&IIoT Lab"
+            },
+            {
+              "code": "AEI3293",
+              "name": "Term Paper and Seminar"
+            },
+            {
+              "code": "AEI3295",
+              "name": "Mini Project/ Electronic Design Workshop"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-I",
+            "Professional Elective-II",
+            "Professional Elective-II Lab"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 15,
+          "structure_pages": [
+            15,
+            16
+          ],
+          "core_subjects": [
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "AEI4151",
+              "name": "Sensor Data Computing Lab"
+            },
+            {
+              "code": "AEI4161",
+              "name": "Soft Computing Lab Digital Image Processing Lab Industrial Automation Lab Total Practical"
+            },
+            {
+              "code": "AEI4191",
+              "name": "Industrial Training Evaluation / Internship - - - - 2 2 AEI4195 Project-I"
+            },
+            {
+              "code": "AEI4295",
+              "name": "Project-II"
+            },
+            {
+              "code": "AEI3122",
+              "name": "Fundamentals of Sensors & Transducers"
+            },
+            {
+              "code": "AEI3123",
+              "name": "Optical Instrumentation"
+            },
+            {
+              "code": "AEI3222",
+              "name": "Instrumentation and Telemetry"
+            },
+            {
+              "code": "AEI3223",
+              "name": "Introduction to Embedded System"
+            },
+            {
+              "code": "AEI4121",
+              "name": "Medical Instrumentation"
+            },
+            {
+              "code": "AEI4122",
+              "name": "Linear Control Systems and Applications"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-III",
+            "Professional Elective-III Lab",
+            "Professional Elective-IV"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "ME": {
+      "code": "ME",
+      "name": "Mechanical Engineering",
+      "short": "ME",
+      "aliases": [
+        "mechanical",
+        "mechanical engineering"
+      ],
+      "alias_needs_context": true,
+      "syllabus_pdf": "/static/syllabus/ME.pdf",
+      "syllabus_total_pages": 208,
+      "years": {
+        "1": {
+          "syllabus_page": 9,
+          "structure_pages": [
+            9,
+            10
+          ],
+          "core_subjects": [
+            {
+              "code": "MTH1101",
+              "name": "Mathematics-I"
+            },
+            {
+              "code": "CHM1001",
+              "name": "Chemistry I"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry I Laboratory"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Laboratory"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Laboratory"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Laboratory"
+            },
+            {
+              "code": "PHY1001",
+              "name": "Physics I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics II"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronic Devices and Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "MEC1216",
+              "name": "Sports and Yoga"
+            },
+            {
+              "code": "IKS1001",
+              "name": "Indian Knowledge System (Online) - - - - 0 Total Theory"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics I Laboratory"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronic Devices and Circuits Laboratory"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop/ Manufacturing Practices"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics & Design"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 11,
+          "structure_pages": [
+            11,
+            12
+          ],
+          "core_subjects": [
+            {
+              "code": "PHY2101",
+              "name": "Physics - II"
+            },
+            {
+              "code": "MTH2001",
+              "name": "Mathematical Methods"
+            },
+            {
+              "code": "MEC2101",
+              "name": "Engineering Mechanics"
+            },
+            {
+              "code": "MEC2102",
+              "name": "Fluid Mechanics & Hydraulics"
+            },
+            {
+              "code": "MEC2103",
+              "name": "Engineering Thermodynamics"
+            },
+            {
+              "code": "EVS2016",
+              "name": "Environmental Science"
+            },
+            {
+              "code": "MEC2151",
+              "name": "Machine Drawing Lab"
+            },
+            {
+              "code": "MEC2152",
+              "name": "Workshop Practice-II"
+            },
+            {
+              "code": "MEC2153",
+              "name": "Design Thinking and Idea Lab(ME)"
+            },
+            {
+              "code": "MEC2201",
+              "name": "Mechanics of Deformable Bodies"
+            },
+            {
+              "code": "MEC2202",
+              "name": "Fluid Machinery"
+            },
+            {
+              "code": "MEC2203",
+              "name": "Engineering Materials"
+            },
+            {
+              "code": "MEC2204",
+              "name": "Manufacturing Processes"
+            },
+            {
+              "code": "MEC2205",
+              "name": "Kinematics & Dynamics of Machines"
+            },
+            {
+              "code": "MEC2206",
+              "name": "Measurement and Metrology"
+            },
+            {
+              "code": "MEC2251",
+              "name": "Material Testing Lab"
+            },
+            {
+              "code": "MEC2252",
+              "name": "Fluid Mechanics & Hydraulic Machines Lab"
+            },
+            {
+              "code": "MEC2253",
+              "name": "Measurement and Metrology Lab"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 13,
+          "structure_pages": [
+            13,
+            14
+          ],
+          "core_subjects": [
+            {
+              "code": "MEC3101",
+              "name": "Machine Elements & System Design"
+            },
+            {
+              "code": "MEC3102",
+              "name": "Heat Transfer"
+            },
+            {
+              "code": "MEC3103",
+              "name": "Mechatronics, Robotics & Control"
+            },
+            {
+              "code": "MEC3152",
+              "name": "Thermodynamics & Heat Transfer Lab"
+            },
+            {
+              "code": "MEC3153",
+              "name": "Mechatronics, Robotics & Control Lab"
+            },
+            {
+              "code": "MEC3155",
+              "name": "Dynamics of Machines Lab"
+            },
+            {
+              "code": "HUM3201",
+              "name": "Economics for Engineers"
+            },
+            {
+              "code": "MEC3201",
+              "name": "Computer Aided Design & Analysis"
+            },
+            {
+              "code": "MEC3202",
+              "name": "Manufacturing & Automation"
+            },
+            {
+              "code": "MEC3203",
+              "name": "IC Engine"
+            },
+            {
+              "code": "MEC3257",
+              "name": "Computer Aided Design & Analysis Lab"
+            },
+            {
+              "code": "MEC3293",
+              "name": "Seminar"
+            },
+            {
+              "code": "MEC3295",
+              "name": "Project-I"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-I",
+            "Professional Elective-I Lab",
+            "Professional Elective-II",
+            "Professional Elective-III",
+            "Professional Elective-III Lab"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 15,
+          "structure_pages": [
+            15,
+            17
+          ],
+          "core_subjects": [
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "MEC4151",
+              "name": "Manufacturing & Automation Lab"
+            },
+            {
+              "code": "MEC4191",
+              "name": "Industrial Training / Summer Internship - - - - 2 2 MEC4195 Project-II"
+            },
+            {
+              "code": "MEC4256",
+              "name": "Design of an Industrial Product"
+            },
+            {
+              "code": "MEC4295",
+              "name": "Project-III"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-IV"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "CE": {
+      "code": "CE",
+      "name": "Civil Engineering",
+      "short": "CE",
+      "aliases": [
+        "civil",
+        "civil engineering"
+      ],
+      "alias_needs_context": true,
+      "syllabus_pdf": "/static/syllabus/CE.pdf",
+      "syllabus_total_pages": 172,
+      "years": {
+        "1": {
+          "syllabus_page": 9,
+          "structure_pages": [
+            9,
+            10
+          ],
+          "core_subjects": [
+            {
+              "code": "CHM1001",
+              "name": "Chemistry I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics I"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry I Laboratory"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Laboratory"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Laboratory"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Laboratory"
+            },
+            {
+              "code": "PHY1001",
+              "name": "Physics I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics II"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronic s Devices & Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "IKS1001",
+              "name": "Indian Knowledge System - - - - 0 Total Theory"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics I Laboratory"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronic s Devices & Circuits Laboratory"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop/ Manufacturing Practices"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics & Design"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 11,
+          "structure_pages": [
+            11,
+            12
+          ],
+          "core_subjects": [
+            {
+              "code": "CIV2101",
+              "name": "Fundamentals of Strength of Materials"
+            },
+            {
+              "code": "CIV2102",
+              "name": "Fluid Mechanics"
+            },
+            {
+              "code": "CIV2103",
+              "name": "Construction Materials and Technology"
+            },
+            {
+              "code": "CIV2104",
+              "name": "Surveying"
+            },
+            {
+              "code": "CIV2105",
+              "name": "Design Thinking"
+            },
+            {
+              "code": "EVS2016",
+              "name": "Environmental Sciences"
+            },
+            {
+              "code": "CIV2151",
+              "name": "Strength of Materials Laboratory"
+            },
+            {
+              "code": "CIV2152",
+              "name": "Fluid Mechanics Laboratory"
+            },
+            {
+              "code": "CIV2156",
+              "name": "Engineering Drawing"
+            },
+            {
+              "code": "CIV2157",
+              "name": "CAD Laboratory"
+            },
+            {
+              "code": "CIV2158",
+              "name": "Idea Laboratory"
+            },
+            {
+              "code": "MTH2001",
+              "name": "Mathematical Methods"
+            },
+            {
+              "code": "CIV2201",
+              "name": "Structural Analysis - I"
+            },
+            {
+              "code": "CIV2202",
+              "name": "Soil Mechanics"
+            },
+            {
+              "code": "CIV2203",
+              "name": "Highway and Traffic Engineering"
+            },
+            {
+              "code": "CIV2204",
+              "name": "Concrete Technology"
+            },
+            {
+              "code": "CIV2205",
+              "name": "Environmental Engineering"
+            },
+            {
+              "code": "CIV2252",
+              "name": "Soil Mechanics Laboratory - I"
+            },
+            {
+              "code": "CIV2254",
+              "name": "Concrete Technology Laboratory"
+            },
+            {
+              "code": "CIV2256",
+              "name": "Surveying Laboratory"
+            },
+            {
+              "code": "CIV2257",
+              "name": "Quantity Survey & Estimation Laboratory"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 13,
+          "structure_pages": [
+            13,
+            14
+          ],
+          "core_subjects": [
+            {
+              "code": "CIV3101",
+              "name": "Structural Analysis - II"
+            },
+            {
+              "code": "CIV3102",
+              "name": "Design of RCC Structures"
+            },
+            {
+              "code": "CIV3103",
+              "name": "Foundation Engineering"
+            },
+            {
+              "code": "CSE3107",
+              "name": "Data Structure and RDBMS"
+            },
+            {
+              "code": "CIV3152",
+              "name": "RCC Design and Detailing Laboratory"
+            },
+            {
+              "code": "CIV3153",
+              "name": "Soil Mechanics Laboratory - II"
+            },
+            {
+              "code": "CIV3154",
+              "name": "Environmental Engineering Laboratory"
+            },
+            {
+              "code": "CSE3157",
+              "name": "RDBMS Laboratory"
+            },
+            {
+              "code": "CIV3201",
+              "name": "Design of Steel Structures"
+            },
+            {
+              "code": "CIV3202",
+              "name": "Water Resources Engineering"
+            },
+            {
+              "code": "HUM3201",
+              "name": "Economics for Engineers"
+            },
+            {
+              "code": "CIV3221",
+              "name": "An Introduction to Concrete Technology Project Planning and Management Total Theory"
+            },
+            {
+              "code": "CIV3251",
+              "name": "Industrial Structure Design and Detailing Laboratory"
+            },
+            {
+              "code": "CIV3254",
+              "name": "Computer-aided Structural Analysis and Design Laboratory"
+            },
+            {
+              "code": "CIV3255",
+              "name": "Highway Engineering Laboratory"
+            },
+            {
+              "code": "CIV3293",
+              "name": "Term Paper and Seminar"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-I",
+            "Professional Elective-II",
+            "Professional Elective-III"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 15,
+          "structure_pages": [
+            15,
+            16
+          ],
+          "core_subjects": [
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "CIV4101",
+              "name": "Project Planning and Management"
+            },
+            {
+              "code": "CIV4191",
+              "name": "Industrial Training / Internship - - - - 2 2 CIV4195 Project-I"
+            },
+            {
+              "code": "CIV4295",
+              "name": "Project-II"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-I",
+            "Open Elective-II",
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-IV",
+            "Professional Elective-V"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "CHE": {
+      "code": "CHE",
+      "name": "Chemical Engineering",
+      "short": "CHE",
+      "aliases": [
+        "chemical",
+        "chemical engineering"
+      ],
+      "alias_needs_context": true,
+      "syllabus_pdf": "/static/syllabus/CHE.pdf",
+      "syllabus_total_pages": 172,
+      "years": {
+        "1": {
+          "syllabus_page": 9,
+          "structure_pages": [
+            9,
+            10
+          ],
+          "core_subjects": [
+            {
+              "code": "CHM1001",
+              "name": "Chemistry I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics I"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry I Laboratory"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Laboratory"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Laboratory"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Laboratory"
+            },
+            {
+              "code": "PHY1001",
+              "name": "Physics I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics II"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronic Devices and Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics I Laboratory"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronic Devices and Circuits Laboratory"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop/ Manufacturing Practices"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics & Design"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 11,
+          "structure_pages": [
+            11,
+            12
+          ],
+          "core_subjects": [
+            {
+              "code": "CHE2101",
+              "name": "Particle & Fluid Particle Processing"
+            },
+            {
+              "code": "CHE2102",
+              "name": "Chemical Engineering Fluid Mechanics"
+            },
+            {
+              "code": "CHE2103",
+              "name": "Industrial Process Calculations"
+            },
+            {
+              "code": "CHE2104",
+              "name": "Introduction to Engineering Thermodynamics"
+            },
+            {
+              "code": "CHE2105",
+              "name": "Energy Engineering"
+            },
+            {
+              "code": "CHE2106",
+              "name": "Material Science"
+            },
+            {
+              "code": "CHE2151",
+              "name": "Fluid Mechanics (ChE) Laboratory"
+            },
+            {
+              "code": "CHE2152",
+              "name": "Particle & Fluid Particle Processing Laboratory"
+            },
+            {
+              "code": "CHE2153",
+              "name": "Instrumental methods of Analysis Laboratory"
+            },
+            {
+              "code": "CHE2201",
+              "name": "Process Heat Transfer"
+            },
+            {
+              "code": "CHE2202",
+              "name": "Chemical Process Technology"
+            },
+            {
+              "code": "CHE2203",
+              "name": "Chemical Engineering Thermodynamics"
+            },
+            {
+              "code": "CHE2204",
+              "name": "Chemical Reaction Engineering I"
+            },
+            {
+              "code": "CHE2205",
+              "name": "Transport Phenomena"
+            },
+            {
+              "code": "CHM2201",
+              "name": "Chemistry II"
+            },
+            {
+              "code": "EVS2016",
+              "name": "Environmental Science"
+            },
+            {
+              "code": "CHE2251",
+              "name": "Heat Transfer Laboratory"
+            },
+            {
+              "code": "CHE2252",
+              "name": "Programming Basics for Numerical Computation"
+            },
+            {
+              "code": "CHE2253",
+              "name": "Engineering Graphics & AUTOCAD Laboratory"
+            },
+            {
+              "code": "CHE2254",
+              "name": "Idea Lab & Design Thinking(CHE)"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "3": {
+          "syllabus_page": 13,
+          "structure_pages": [
+            13,
+            14
+          ],
+          "core_subjects": [
+            {
+              "code": "CHE3101",
+              "name": "Numerical Methods in Chemical Engineering"
+            },
+            {
+              "code": "CHE3103",
+              "name": "Mass Transfer I"
+            },
+            {
+              "code": "CHE3104",
+              "name": "Industrial Safety & Hazard Analysis"
+            },
+            {
+              "code": "CHE3105",
+              "name": "Chemical Reaction Engineering II"
+            },
+            {
+              "code": "CHE3122",
+              "name": "Plastic Waste Recycle and Management Total Theory"
+            },
+            {
+              "code": "CHE3151",
+              "name": "Numerical computation Laboratory"
+            },
+            {
+              "code": "CHE3152",
+              "name": "Chemical Reaction Engineering Laboratory"
+            },
+            {
+              "code": "CHE3153",
+              "name": "Energy Laboratory"
+            },
+            {
+              "code": "CHE3201",
+              "name": "Process Control &Instrumentation in Chemical Industries"
+            },
+            {
+              "code": "CHE3202",
+              "name": "Mass Transfer II"
+            },
+            {
+              "code": "CHE3222",
+              "name": "Energy Transition with Hydrogen 6 INCO3016 Indian Constitution & Civil Society"
+            },
+            {
+              "code": "CHE3251",
+              "name": "Mass Transfer Laboratory"
+            },
+            {
+              "code": "CHE3252",
+              "name": "Process Equipment Design & Drawing Laboratory"
+            },
+            {
+              "code": "CHE3291",
+              "name": "Term Paper & Technical Seminar"
+            },
+            {
+              "code": "CHE3295",
+              "name": "Project I"
+            }
+          ],
+          "elective_slots": [
+            "Nanotechnology 5 Che3221-Che3222 Open Elective II Che3221 Fuel Cell Technology",
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-I",
+            "Professional Elective-I Che3131 Petroleum Refinery Engineering",
+            "Professional Elective-II",
+            "Professional Elective-II Che3231 Bioprocess Engineering",
+            "Professional Elective-III"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 15,
+          "structure_pages": [
+            15,
+            17
+          ],
+          "core_subjects": [
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "CHE4151",
+              "name": "Process Control Laboratory"
+            },
+            {
+              "code": "CHE4152",
+              "name": "Design & Simulation Laboratory"
+            },
+            {
+              "code": "CHE4191",
+              "name": "Industrial Training"
+            },
+            {
+              "code": "CHE4195",
+              "name": "Project II"
+            },
+            {
+              "code": "CHE4295",
+              "name": "Project III"
+            },
+            {
+              "code": "CHE4297",
+              "name": "Grand Viva"
+            },
+            {
+              "code": "SKD4296",
+              "name": "Skill India Course* 1 Total Sessional"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-I",
+            "Open Elective-II",
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-IV",
+            "Professional Elective-IV Che4131 Novel Separation Processes",
+            "Professional Elective-V"
+          ],
+          "subjects_complete": false
+        }
+      }
+    },
+    "BT": {
+      "code": "BT",
+      "name": "Biotechnology",
+      "short": "BT",
+      "aliases": [
+        "biotechnology",
+        "biotech",
+        "bio technology",
+        "bio-tech"
+      ],
+      "alias_needs_context": true,
+      "syllabus_pdf": "/static/syllabus/BT.pdf",
+      "syllabus_total_pages": 186,
+      "years": {
+        "1": {
+          "syllabus_page": 9,
+          "structure_pages": [
+            9,
+            10
+          ],
+          "core_subjects": [
+            {
+              "code": "CHM1001",
+              "name": "Chemistry-I"
+            },
+            {
+              "code": "MTH1101",
+              "name": "Mathematics-I"
+            },
+            {
+              "code": "CSE1001",
+              "name": "Programming for Problem Solving"
+            },
+            {
+              "code": "ELE1001",
+              "name": "Basic Electrical Engineering"
+            },
+            {
+              "code": "HUM1001",
+              "name": "English for Technical Writing"
+            },
+            {
+              "code": "CHM1051",
+              "name": "Chemistry-I Lab"
+            },
+            {
+              "code": "CSE1051",
+              "name": "Programming for Problem Solving Lab"
+            },
+            {
+              "code": "ELE1051",
+              "name": "Basic Electrical Engineering Lab"
+            },
+            {
+              "code": "HUM1051",
+              "name": "English for Technical Writing Lab"
+            },
+            {
+              "code": "PHY1001",
+              "name": "Physics-I"
+            },
+            {
+              "code": "MTH1201",
+              "name": "Mathematics-II"
+            },
+            {
+              "code": "ECE1001",
+              "name": "Introduction to Electronics Devices & Circuits"
+            },
+            {
+              "code": "HUM1002",
+              "name": "Universal Human Values and Professional Ethics"
+            },
+            {
+              "code": "PHY1051",
+              "name": "Physics-I Lab"
+            },
+            {
+              "code": "ECE1051",
+              "name": "Introduction to Electronics Devices & Circuits Lab"
+            },
+            {
+              "code": "MEC1051",
+              "name": "Workshop / Manufacturing Practice"
+            },
+            {
+              "code": "MEC1052",
+              "name": "Engineering Graphics and Design"
+            }
+          ],
+          "elective_slots": [],
+          "subjects_complete": true
+        },
+        "2": {
+          "syllabus_page": 11,
+          "structure_pages": [
+            11,
+            12
+          ],
+          "core_subjects": [
+            {
+              "code": "EVS2016",
+              "name": "Environmental Sciences"
+            },
+            {
+              "code": "BTC2101",
+              "name": "Chemistry of Biomolecules"
+            },
+            {
+              "code": "BTC2102",
+              "name": "Thermodynamics & Kinetics"
+            },
+            {
+              "code": "BTC2103",
+              "name": "Biochemistry"
+            },
+            {
+              "code": "BTC2104",
+              "name": "Microbiology"
+            },
+            {
+              "code": "CSE2005",
+              "name": "Data Structure"
+            },
+            {
+              "code": "BTC2151",
+              "name": "Biomolecular Chemistry Lab"
+            },
+            {
+              "code": "BTC2153",
+              "name": "Biochemistry Lab"
+            },
+            {
+              "code": "BTC2154",
+              "name": "Microbiology Lab"
+            },
+            {
+              "code": "CSE2055",
+              "name": "Data Structure Lab"
+            },
+            {
+              "code": "BTC2155",
+              "name": "Design Thinking and IDEA Lab"
+            },
+            {
+              "code": "BTC2201",
+              "name": "Transfer Operation-I"
+            },
+            {
+              "code": "BTC2202",
+              "name": "Industrial Microbiology & Enzyme Technology"
+            },
+            {
+              "code": "BTC2203",
+              "name": "Molecular Biology"
+            },
+            {
+              "code": "BTC2231",
+              "name": "Bioethics & IPR Industrial Stoichiometry 5 CSE2207 RDBMS Concept and Computer Networking"
+            },
+            {
+              "code": "MTH2204",
+              "name": "Mathematical & Statistical Methods"
+            },
+            {
+              "code": "BTC2251",
+              "name": "Transfer Operation-I Lab"
+            },
+            {
+              "code": "BTC2252",
+              "name": "Enzyme Technology & Fermentation Technology Lab"
+            },
+            {
+              "code": "BTC2253",
+              "name": "Molecular Biology Lab"
+            },
+            {
+              "code": "CSE2257",
+              "name": "RDBMS Concept lab"
+            }
+          ],
+          "elective_slots": [
+            "Professional Elective-I"
+          ],
+          "subjects_complete": false
+        },
+        "3": {
+          "syllabus_page": 13,
+          "structure_pages": [
+            13,
+            14
+          ],
+          "core_subjects": [
+            {
+              "code": "INC3016",
+              "name": "Indian Constitution and Civil Society"
+            },
+            {
+              "code": "BTC3101",
+              "name": "Genetics"
+            },
+            {
+              "code": "BTC3102",
+              "name": "Bioinformatics"
+            },
+            {
+              "code": "BTC3103",
+              "name": "Recombinant DNA Technology"
+            },
+            {
+              "code": "BTC3104",
+              "name": "Transfer Operations-II"
+            },
+            {
+              "code": "BTC3151",
+              "name": "Genetics Lab"
+            },
+            {
+              "code": "BTC3152",
+              "name": "Bioinformatics Lab"
+            },
+            {
+              "code": "BTC3153",
+              "name": "Recombinant DNA Technology Lab"
+            },
+            {
+              "code": "BTC3154",
+              "name": "Transfer Operation-II lab"
+            },
+            {
+              "code": "HUM3201",
+              "name": "Economics for Engineers"
+            },
+            {
+              "code": "BTC3201",
+              "name": "Immunology"
+            },
+            {
+              "code": "BTC3202",
+              "name": "Bioseparation Technology"
+            },
+            {
+              "code": "BTC3203",
+              "name": "Plant Biotechnology"
+            },
+            {
+              "code": "BTC3221",
+              "name": "Animal Cell Culture & Animal Biotechnology Basics of Nanotechnology Total Theory"
+            },
+            {
+              "code": "BTC3251",
+              "name": "Immunology lab"
+            },
+            {
+              "code": "BTC3252",
+              "name": "Bioseparation Technology Lab"
+            },
+            {
+              "code": "BTC3253",
+              "name": "Plant Tissue Culture Lab"
+            },
+            {
+              "code": "BTC3293",
+              "name": "Term Paper and Seminar"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-I",
+            "Open Elective-II",
+            "Professional Elective-II",
+            "Professional Elective-II Lab",
+            "Professional Elective-III"
+          ],
+          "subjects_complete": false
+        },
+        "4": {
+          "syllabus_page": 15,
+          "structure_pages": [
+            15,
+            17
+          ],
+          "core_subjects": [
+            {
+              "code": "HUM4101",
+              "name": "Principles of Management"
+            },
+            {
+              "code": "BTC4101",
+              "name": "Bioreactor Design and Analysis"
+            },
+            {
+              "code": "BTC4141",
+              "name": "Renewable Energy Technology Tissue Engineering Metabolic Engineering Total Theory"
+            },
+            {
+              "code": "BTC4151",
+              "name": "Bioreactor Design lab"
+            },
+            {
+              "code": "BTC4191",
+              "name": "Industrial Training / Internship* 4 to 6 weeks 2 2 BTC4195 Project-I"
+            },
+            {
+              "code": "BTC4295",
+              "name": "Project-II"
+            },
+            {
+              "code": "SKD4296",
+              "name": "Skill Development - - - - 1 3 BTC4297 Comprehensive Viva-voce - - - - 2 Total Sessional"
+            },
+            {
+              "code": "BTC3223",
+              "name": "Introduction to Biology"
+            },
+            {
+              "code": "BTC3224",
+              "name": "Biopolymer"
+            },
+            {
+              "code": "BTC3225",
+              "name": "Computational Biology"
+            },
+            {
+              "code": "BTC4124",
+              "name": "Biology for Engineers"
+            },
+            {
+              "code": "BTC4125",
+              "name": "Biosensor"
+            },
+            {
+              "code": "BTC4126",
+              "name": "Bioenergy and other Non-conventional Energy"
+            }
+          ],
+          "elective_slots": [
+            "Open Elective-II",
+            "Open Elective-III",
+            "Open Elective-IV",
+            "Professional Elective-IV",
+            "Professional Elective-V"
+          ],
+          "subjects_complete": false
+        }
+      }
+    }
+  }
+}
