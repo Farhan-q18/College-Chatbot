@@ -703,7 +703,9 @@ function ready() {
         YEAR_LABELS[profile.year] + ", " + label + ".\n\n" +
         "I can help with:\n" +
         "📘 Syllabus\n📚 Subjects\n📅 Class routine\n📝 Exam routine\n" +
-        "💰 Fees\n📢 Notices\n🎓 Student portal\n🏖️ Holiday list\n\n" +
+        "👩‍🏫 Faculty & HOD\n🔧 Technical assistants\n" +
+        "💰 Fees\n📢 Notices\n🎓 Student portal\n" +
+        "🏖️ Holiday list\n🗓️ Academic calendar\n\n" +
         "What do you need?"
     );
 }
@@ -842,7 +844,8 @@ document.getElementById("msg").addEventListener("keydown", e => {
             addBot(
                 "👋 Welcome back, " + profile.name + "!\n" +
                 YEAR_LABELS[profile.year] + " · " + (b ? b.name : profile.branch) + "\n\n" +
-                "Ask me about syllabus, subjects, routine, fees, notices and more.\n" +
+                "Ask me about syllabus, subjects, routine, faculty, HOD, fees, " +
+                "notices, holidays and more.\n" +
                 "Tap the badge above to change your branch or year."
             );
         } else if (profile.name) {

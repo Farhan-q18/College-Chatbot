@@ -505,8 +505,8 @@
         "How to apply for a bonafide certificate"
       ],
       "responses": [
-        "I’m sorry, I couldn’t understand your query. Please try rephrasing your question or ask about admission, fees, courses, routine, notices, or login.",
-        "I’m not sure I understood that. You may ask about college admissions, fees, courses, schedules, or student services."
+        "Sorry, I could not understand that. You can ask me about syllabus, subjects, class routine, exam routine, faculty, HOD, technical assistants, fees, notices, holidays, the academic calendar or the student portal.",
+        "I am not sure I understood. Try asking about your syllabus, subjects, routine, faculty or HOD, fees, notices or the academic calendar."
       ]
     }
   ]
