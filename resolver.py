@@ -23,6 +23,13 @@ if os.path.exists(_EXAM_PATH):
 else:
     EXAM_SCHEDULE = {"windows": []}
 
+_FAC_PATH = os.path.join(BASE, "data", "faculty.json")
+if os.path.exists(_FAC_PATH):
+    with io.open(_FAC_PATH, encoding="utf-8") as fh:
+        FACULTY = json.load(fh)["departments"]
+else:
+    FACULTY = {}
+
 _CAL_PATH = os.path.join(BASE, "data", "academic_calendar.json")
 if os.path.exists(_CAL_PATH):
     with io.open(_CAL_PATH, encoding="utf-8") as fh:
@@ -131,6 +138,55 @@ def _subject_block(dept, year):
     return lines, note
 
 
+# Long staff lists are unreadable in a chat bubble; show this many, then say
+# how many more there are and point at the department page.
+STAFF_LIMIT = 12
+
+
+def _person_line(p):
+    bits = [p["name"]]
+    if p.get("designation"):
+        bits.append(p["designation"])
+    line = "• " + " — ".join(bits)
+    if p.get("email"):
+        line += "\n   " + p["email"]
+    return line
+
+
+def _staff_block(dept_code, key, label):
+    dept = FACULTY.get(dept_code)
+    if not dept:
+        return None
+    people = dept.get(key, [])
+    if not people:
+        return "No %s are listed for this department yet.\n%s" % (label, dept["source"])
+
+    shown = people[:STAFF_LIMIT]
+    lines = [_person_line(p) for p in shown]
+    head = "%s — %d %s" % (DEPARTMENTS[dept_code]["short"], len(people), label)
+    tail = ""
+    if len(people) > STAFF_LIMIT:
+        tail = "\n\n…and %d more. Full list: %s" % (
+            len(people) - STAFF_LIMIT, dept["source"])
+    return head + "\n" + "\n".join(lines) + tail
+
+
+def _resolve_hod(dept_code):
+    dept = FACULTY.get(dept_code)
+    short = DEPARTMENTS[dept_code]["short"]
+    if not dept:
+        return "I don't have staff details for %s yet." % short
+    for p in dept.get("faculty", []):
+        if p.get("hod"):
+            line = "\U0001F393 HOD of %s: %s" % (short, p["name"])
+            if p.get("designation"):
+                line += " (%s)" % p["designation"]
+            if p.get("email"):
+                line += "\n" + p["email"]
+            return line
+    return "The HOD isn't marked for %s. Full staff list: %s" % (short, dept["source"])
+
+
 def current_semester_in_year(today=None):
     """1 for the odd semester (absolute 1/3/5/7), 2 for the even one.
 
@@ -220,6 +276,18 @@ def resolve(tag, scope, responses, profile, message=""):
 
     if scope == "conditional":
         return _resolve_exam(responses), None
+
+    # Staff don't change with the year, so these only need a branch.
+    if scope == "branch":
+        if branch not in DEPARTMENTS:
+            return ("Which branch are you in? Pick it below and I'll look it up.",
+                    "branch")
+        if tag == "hod":
+            return _resolve_hod(branch), None
+        key, label = (("technical_assistants", "technical assistants")
+                      if tag == "technical_assistant" else ("faculty", "faculty"))
+        block = _staff_block(branch, key, label)
+        return (block or responses[0]), None
 
     if scope != "branch_year":
         return responses[0], None

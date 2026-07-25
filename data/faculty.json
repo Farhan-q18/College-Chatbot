@@ -1,0 +1,1858 @@
+{
+  "_meta": {
+    "source": "heritageit.edu department pages (Faculty and Technical Assistant tabs)",
+    "scraped_on": "2026-07-26",
+    "note": "Snapshot, not fetched live: the college site sits behind ASP.NET postbacks that need a session cookie and 500s intermittently, and emails are Cloudflare-obfuscated. Re-run the scraper to refresh.",
+    "known_quirk": "A few people have an email surname that differs from their displayed name (e.g. Chayan Banerjee / chayan.mukherjee). Verified against the live pages - that is the college data, not a parsing error.",
+    "branch_count": 13
+  },
+  "departments": {
+    "AEIE": {
+      "source": "https://www.heritageit.edu/AEIE.aspx",
+      "faculty": [
+        {
+          "name": "Prof (Dr) Madhurima Chattopadhyay",
+          "designation": "Technical Assistant",
+          "email": "madhurima.chattopadhyay@heritageit.edu",
+          "qualification": "PhD(Engg.) IISc, Bangalore,, M.Tech (Gold Medalist), CU, B.Tech (Hons.), JU",
+          "experience": "29 yrs",
+          "hod": true
+        },
+        {
+          "name": "Prof.(Dr.) Samik Chakraborty",
+          "designation": "Assistant Professor",
+          "email": "samik.chakraborty@heritageit.edu",
+          "qualification": "PhD(CU), M.Tech(CU), B.Tech(WBUT)",
+          "experience": "16 yrs"
+        },
+        {
+          "name": "Prof.(Dr.) Surajit Bagchi",
+          "designation": "Associate Professor",
+          "email": "surajit.bagchi@heritageit.edu",
+          "qualification": "PhD[IIT(ISM) Dhanbad], M.Tech. (CU), B.Tech. (CU)",
+          "experience": "38 yrs"
+        },
+        {
+          "name": "Prof.(Dr.) Arabinda kr Pal",
+          "designation": "Associate Professor",
+          "email": "arabindakumar.pal@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech(CU), B.Tech(CU)",
+          "experience": "33 yrs"
+        },
+        {
+          "name": "Prof. (Dr.) Santanu Ghorai",
+          "designation": "Professor",
+          "email": "santanu.ghorai@heritageit.edu",
+          "qualification": "PhD (IIT-KGP), M.E (JU), B.Tech (CU)",
+          "experience": "26 yrs"
+        },
+        {
+          "name": "Prof. Reshma Sengupta",
+          "designation": "Assistant Professor",
+          "email": "reshma.sengupta@heritageit.edu",
+          "qualification": "M.Tech.(CU), B.Tech (CU)",
+          "experience": "17 yrs"
+        },
+        {
+          "name": "Prof. Damayanti Ghosh",
+          "designation": "Assistant Professor",
+          "email": "damayanti.ghosh@heritageit.edu",
+          "qualification": "M.Tech(CU), B.Tech (WBUT)",
+          "experience": "16 yrs"
+        },
+        {
+          "name": "Prof. (Dr.) Soumik Das",
+          "designation": "Assistant Professor",
+          "email": "soumik.das@heritageit.edu",
+          "qualification": "PhD (JU), M.Tech (JU), B.Tech (Vidyasagar Univ.)",
+          "experience": "21 yrs"
+        },
+        {
+          "name": "Prof. Arindam Sarkar",
+          "designation": "Assistant Professor",
+          "email": "arindam.sarkar@heritageit.edu",
+          "qualification": "M.Tech(WBUT), B.Tech(WBUT)",
+          "experience": "18 yrs"
+        },
+        {
+          "name": "Prof. (Dr.) Samiul Alam",
+          "designation": "Assistant Professor",
+          "email": "samiul.alam@heritageit.edu",
+          "qualification": "PhD(CU), M.Tech (CU), B.Tech (WBUT)",
+          "experience": "20 yrs"
+        },
+        {
+          "name": "Prof.(Dr.) Pradip Saha",
+          "designation": "Assistant Professor",
+          "email": "pradip.saha@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech(WBUT), B.E.(JU)",
+          "experience": "21 yrs"
+        },
+        {
+          "name": "Prof. Indrajit Naskar",
+          "designation": "Assistant Professor",
+          "email": "indrajit.naskar@heritageit.edu",
+          "qualification": "PhD (MAKAUT)",
+          "experience": "25 yrs"
+        },
+        {
+          "name": "Prof.(Dr.) Anil Kumar Bag",
+          "designation": "Assistant Professor",
+          "email": "anilkumar.bag@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech(CU), B.Tech(CU), B.Sc.(PHY Hons.)(CU)",
+          "experience": "19 yrs"
+        },
+        {
+          "name": "Prof.(Dr.) Debjyoti Chowdhury",
+          "designation": "Assistant Professor",
+          "email": "debjyoti.chowdhury@heritageit.edu",
+          "qualification": "PhD(MAKAUT), M.Tech(WBUT), B.Tech(WBUT)",
+          "experience": "9 yrs"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Ms. Suparna Banerjee",
+          "designation": "Technical Assistant",
+          "email": "suparna.banerjee@heritageit.edu",
+          "qualification": "Diploma in ECE",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Sampa (Paul) Maity",
+          "designation": "Technical Assistant",
+          "email": "sampa.paul@heritageit.edu",
+          "qualification": "M.Tech",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Harapriya Panda",
+          "designation": "Technical Assistant",
+          "email": "harapriya.panda@heritageit.edu",
+          "qualification": "AMIE in ECE",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Sujoy Kumar Das",
+          "designation": "Technical Assistant",
+          "email": "sujoykumar.das@heritageit.edu",
+          "qualification": "MCA, B.Sc in Instrumentation",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Koushik Mazumder",
+          "designation": "Technical Assistant",
+          "email": "koushik.mazumder@heritageit.edu",
+          "qualification": "Diploma in Instrumentation Technology",
+          "experience": ""
+        }
+      ]
+    },
+    "BT": {
+      "source": "https://www.heritageit.edu/BT.aspx",
+      "faculty": [
+        {
+          "name": "Prof. (Dr.) Srabanti Basu",
+          "designation": "Professor",
+          "email": "srabanti.basu@heritageit.edu",
+          "qualification": "PhD (CU), M.Sc (CU), B.Sc (CU)",
+          "experience": "28 yrs",
+          "hod": true
+        },
+        {
+          "name": "Prof. (Dr.) Dipankar Chaudhuri",
+          "designation": "Professor",
+          "email": "dipankar.chaudhuri@heritageit.edu",
+          "qualification": "PhD (Univ. of Calif,Davis), M.Sc.(IIT -Kanpur), M.S.(State Univ Of New York), B.Sc. (CU)",
+          "experience": "47 yrs"
+        },
+        {
+          "name": "Prof. (Dr.) Nandan Kumar Jana",
+          "designation": "Associate Professor",
+          "email": "nandankumar.jana@heritageit.edu",
+          "qualification": "PhD (Bose Institute, CU), M.Sc (CU), B.Sc (CU)",
+          "experience": "29 yrs"
+        },
+        {
+          "name": "Prof. (Dr.) Tapan Kumar Ghosh",
+          "designation": "Associate Professor",
+          "email": "tapankumar.ghosh@heritageit.edu",
+          "qualification": "PhD (IIT-Kgp), M.Tech (IIT-Kgp), B.Tech (Kanpur)",
+          "experience": "30 yrs"
+        },
+        {
+          "name": "Prof. (Dr.) Soma Banerjee",
+          "designation": "Associate Professor",
+          "email": "soma.banerjee@heritageit.edu",
+          "qualification": "PhD (CU), M.Sc (CU), B.Sc (CU)",
+          "experience": "25 yrs"
+        },
+        {
+          "name": "Prof.(Dr.) Bhaswati Chakraborty",
+          "designation": "Assistant Professor",
+          "email": "bhaswati.chakraborty@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech(Anna Univ.), B.E(Bangalore Univ.)",
+          "experience": "18 yrs"
+        },
+        {
+          "name": "Prof.(Dr.) Sudipta Dey Bandyopadhyay",
+          "designation": "Assistant Professor",
+          "email": "sudipta.dey@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech (JU), B.Tech (Vidyasagar Univ.)",
+          "experience": "18 yrs"
+        },
+        {
+          "name": "Prof. (Dr.) Kakali Mukherjee",
+          "designation": "Assistant Professor",
+          "email": "kakali.mukherjee@heritageit.edu",
+          "qualification": "PhD (JU), M.Sc (CU), B.Sc (CU)",
+          "experience": "21 yrs"
+        },
+        {
+          "name": "Prof. (Dr.) Ruplekha Chatterjee",
+          "designation": "Assistant Professor",
+          "email": "ruplekha.chatterjee@heritageit.edu",
+          "qualification": "PhD (JU), M.Sc (CU), B.Sc (CU)",
+          "experience": "19 yrs"
+        },
+        {
+          "name": "Prof. Plaban Chaudhuri",
+          "designation": "Assistant Professor",
+          "email": "plaban.chaudhuri@heritageit.edu",
+          "qualification": "M.Tech (JUIT), B.Sc (Univ.Of West Indies)",
+          "experience": "11 yrs"
+        },
+        {
+          "name": "Prof. Sonali Hazra Das",
+          "designation": "Assistant Professor",
+          "email": "sonalihazra.das@heritageit.edu",
+          "qualification": "M.Tech (WBUT), B.Tech (WBUT)",
+          "experience": "11 yrs"
+        },
+        {
+          "name": "Prof.(Dr.) Debasmita Chatterjee",
+          "designation": "Assistant Professor",
+          "email": "debasmita.chatterjee@heritageit.edu",
+          "qualification": "Ph.D(J.U.), M.Sc.WBUT)",
+          "experience": "10 yrs"
+        },
+        {
+          "name": "Prof. (Dr.) Riddhi Goswami",
+          "designation": "Associate Professor",
+          "email": "riddhi.goswami@heritageit.edu",
+          "qualification": "PhD (Burdwan), M.Sc (BU), B.Sc (BU)",
+          "experience": "21 yrs"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Dr. Abhisek Mukherjee",
+          "designation": "Technical Assistant",
+          "email": "abhisek.mukherjee@heritageit.edu",
+          "qualification": "PhD, M.Sc, B.Sc",
+          "experience": ""
+        },
+        {
+          "name": "Ms. .Chandralekha Dasgupta",
+          "designation": "Technical Assistant",
+          "email": "chandralekha.dasgupta@heritageit.edu",
+          "qualification": "B.Tech, B.Sc",
+          "experience": ""
+        },
+        {
+          "name": "Dr. Subhasree Sengupta",
+          "designation": "Technical Assistant",
+          "email": "subhasree.sengupta@heritageit.edu",
+          "qualification": "PhD, M.Sc, B.Sc",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Sarmistha Mukherjee",
+          "designation": "Technical Assistant",
+          "email": "sarmistha.mukherjee@heritageit.edu",
+          "qualification": "M.Sc, B.Sc",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Chayan Banerjee",
+          "designation": "Technical Assistant",
+          "email": "chayan.mukherjee@heritageit.edu",
+          "qualification": "M.Sc, B.Sc",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Dipankar Manna",
+          "designation": "Technical Assistant",
+          "email": "dipankar.manna@heritageit.edu",
+          "qualification": "B.Sc",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Mummun De",
+          "designation": "Technical Assistant",
+          "email": "munmun.sen@heritageit.edu",
+          "qualification": "Diploma in Che.Engg",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Mainak Bhattacharjee",
+          "designation": "Technical Assistant",
+          "email": "mainak.bhattacharjee@heritageit.edu",
+          "qualification": "M.Sc, B.Sc",
+          "experience": ""
+        }
+      ]
+    },
+    "CE": {
+      "source": "https://www.heritageit.edu/CE.aspx",
+      "faculty": [
+        {
+          "name": "Prof. (Dr.) Sarmila Sahoo",
+          "designation": "Professor",
+          "email": "sarmila.sahoo@heritageit.edu",
+          "qualification": "Ph.D.(JU), M.C.E.(JU), B.E.(BESU)",
+          "experience": "17 Years",
+          "hod": true
+        },
+        {
+          "name": "Prof.(Dr.) Subha Sankar Chowdhury",
+          "designation": "Assistant Professor",
+          "email": "subhasankar.chowdhury@heritageit.edu",
+          "qualification": "PhD(IIT Kgp), ME(JU), BE (IIEST, Shibpur)",
+          "experience": "13.5 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Puja Basu Chaudhuri",
+          "designation": "Assistant Professor",
+          "email": "pujabasu.chaudhuri@heritageit.edu",
+          "qualification": "PhD(JU), M.E in Civil Engineering (JU), B. Tech (WBUT)",
+          "experience": "10.5 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Prithwish Saha",
+          "designation": "Assistant Professor",
+          "email": "prithwsih.saha@heritageit.edu",
+          "qualification": "PhD(JU), ME(JU), B.Tech(WBUT)",
+          "experience": "10 Years"
+        },
+        {
+          "name": "Prof. Rudra Prasad Roychowdhury",
+          "designation": "Assistant Professor",
+          "email": "rudraprasad.roychowdhury@heritageit.edu",
+          "qualification": "M.E.(IIEST)",
+          "experience": "13.1 Years"
+        },
+        {
+          "name": "Prof. Tushar Das",
+          "designation": "Assistant Professor",
+          "email": "tushar.das@heritageit.edu",
+          "qualification": "M.Tech (IIEST Shibpur), B.Tech (IIEST Shibpur)",
+          "experience": "6 Years"
+        },
+        {
+          "name": "Prof. Saurav Kar",
+          "designation": "Assistant Professor",
+          "email": "saurav.kar@heritageit.edu",
+          "qualification": "B.Tech-M.Tech(Dual Degree) (K.I.I.T University, Orissa)",
+          "experience": "6 Years"
+        },
+        {
+          "name": "Prof. (Dr.) Dona Chatterjee",
+          "designation": "Assistant Professor",
+          "email": "dona.chatterjee@heritageit.edu",
+          "qualification": "PhD(JU), MCE(JU), BCE(JU)",
+          "experience": "11 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Chandrima Bhadra",
+          "designation": "Assistant Professor",
+          "email": "chandrima.bhadra@heritageit.edu",
+          "qualification": "Ph.D(NIT,Durgapur), M.Tech(NIT Durgapur), B.Tech(WBUT)",
+          "experience": "9.3 Years"
+        },
+        {
+          "name": "Prof. Bedshruti Sen",
+          "designation": "Assistant Professor",
+          "email": "bedshruti.sen@heritageit.edu",
+          "qualification": "M.Tech, B.Tech",
+          "experience": "6 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Rajashree Lodh",
+          "designation": "Assistant Professor",
+          "email": "rajashree.lodh@heritageit.edu",
+          "qualification": "PhD (IIT Kgp), ME (BEDU Shibpur), BE (Tripura Institute of Tecnhology, Agartala)",
+          "experience": "5 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Somnath Mukherjee",
+          "designation": "Adjunct Professor",
+          "email": "somnath.mukherjee@heritageit.edu",
+          "qualification": "PhD (IIT KGP), M.Tech (IIT KGP), B.E. (IIEST)",
+          "experience": "41 Years"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Mr. Biswajit Paul",
+          "designation": "Technical Assistant",
+          "email": "biswajit.paul@heritageit.edu",
+          "qualification": "Diploma in CE- (WBSCTE), B.Sc (CU)",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Dipika Roy",
+          "designation": "Technical Assistant",
+          "email": "dipika.roy@heritageit.edu",
+          "qualification": "DIP. IN CE (WBSCTE)",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Bablu Panja",
+          "designation": "Technical Assistant",
+          "email": "bablu.panja@heritageit.edu",
+          "qualification": "DIP. IN CE (WBSCTE)",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Tapan Halder",
+          "designation": "Technical Assistant",
+          "email": "tapan.halder@heritageit.edu",
+          "qualification": "DIP. IN CE (WBSCTE)",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Ujjwal Kundu",
+          "designation": "Technical Assistant",
+          "email": "ujjwal.kundu@heritageit.edu",
+          "qualification": "DIP. IN CE (WBSCTE)",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Suryadeep Dasgupta",
+          "designation": "Technical Assistant",
+          "email": "suryadeep.dasgupta@heritageit.edu",
+          "qualification": "DIP. IN CE",
+          "experience": ""
+        }
+      ]
+    },
+    "CHE": {
+      "source": "https://www.heritageit.edu/ChemEngg.aspx",
+      "faculty": [
+        {
+          "name": "Prof. (Dr.) Sulagna Chatterjee",
+          "designation": "Professor",
+          "email": "sulagna.chatterjee@heritageit.edu",
+          "qualification": "PhD (Univ. Of Texas, Austin), MS ChE Engg (Colorado State Univ), BE.ChE Engg.(JU)",
+          "experience": "25 Years",
+          "hod": true
+        },
+        {
+          "name": "Prof.(Dr.) Abhuday Mallick",
+          "designation": "Assistant Professor",
+          "email": "abhyuday.mallick@heritageit.edu",
+          "qualification": "PhD(CU), M.Tech (CU), B.E. (JU)",
+          "experience": "12 Years"
+        },
+        {
+          "name": "Prof. (Dr.) Swami Vedajnananda",
+          "designation": "Professor",
+          "email": "swami.vedajnananda@heritageit.edu",
+          "qualification": "PhD (Engg.)(JU), FIPHE, LMIIChE",
+          "experience": "43 Years"
+        },
+        {
+          "name": "Prof. (Dr.) Sangita Bhattacharjee",
+          "designation": "Assistant Professor",
+          "email": "sangita.bhattacharjee@heritageit.edu",
+          "qualification": "Ph.D (Jadavpur Univ.), B.E.CHE (Jadavpur Univ.) , LMIICHE",
+          "experience": "29 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Pramita Sen",
+          "designation": "Assistant Professor",
+          "email": "pramita.sen@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech(IIT Kanpur), B.ChE(JU)",
+          "experience": "15 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Dwaipayan Sen",
+          "designation": "Assistant Professor",
+          "email": "dwaipayan.sen@heritageit.edu",
+          "qualification": "PhD(JU), M.ChE(JU), B.ChE(JU)",
+          "experience": "22.6 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Aparna Ray (Sarkar)",
+          "designation": "Assistant Professor",
+          "email": "aparnaray.sarkar@heritageit.edu",
+          "qualification": "Phd.(JU), M.Tech(NIT DGP)",
+          "experience": "13 Years"
+        },
+        {
+          "name": "Prof. (Dr.) Pinaki Bhattacharya",
+          "designation": "Emeritus Professor",
+          "email": "pinaki.bhattacharya@heritageit.edu",
+          "qualification": "PhD (JU), M.ChE (JU), B.Ch.E.(JU)",
+          "experience": "50 Years"
+        },
+        {
+          "name": "Prof. (Dr.) Diptendu Datta",
+          "designation": "Associate Professor",
+          "email": "diptendu.datta@heritageit.edu",
+          "qualification": "B.Ch.E (JU), M.Ch.E (JU), PhD. (Engg), LAMIIChE",
+          "experience": "18 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Avijit Ghosh",
+          "designation": "Assistant Professor",
+          "email": "avijit.ghosh@heritageit.edu",
+          "qualification": "PhD (IIT Guwahati), M.Tech (CU), B.Tech (WBUT)",
+          "experience": "15 Years"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Mr. Manjur Rahman",
+          "designation": "Technical Assistant",
+          "email": "manjur.rahman@heritageit.edu",
+          "qualification": "M.Tech(CU), B.Tech in Chemical Engg.",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Selina Begam",
+          "designation": "Technical Assistant",
+          "email": "selina.begam@heritageit.edu",
+          "qualification": "Diploma in Chemical Engineering.",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Subrata Mukherjee",
+          "designation": "Technical Assistant",
+          "email": "subrata.mukherjee@heritageit.edu",
+          "qualification": "M.Tech. in Mechanical Engineering from IIT (ISM, Dhanbad), Bachelor in Mechanical Engineering, JU",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Sudipta Shit",
+          "designation": "Technical Assistant",
+          "email": "sudipta.shit@heritageit.edu",
+          "qualification": "Diploma in Mechanical Engineering.",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Manasi Ghosh",
+          "designation": "Technical Assistant",
+          "email": "manasi.ghosh@heritageit.edu",
+          "qualification": "B.Tech in Chem. Engg.",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Anki Singha",
+          "designation": "Technical Assistant",
+          "email": "anki.singha@heritageit.edu",
+          "qualification": "B.Tech in Chem. Engg.",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Shyamasree Das",
+          "designation": "Technical Assistant",
+          "email": "shyamasree.das@heritageit.edu",
+          "qualification": "D.Ch.E.",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Saswati Bhattacharya",
+          "designation": "Technical Assistant",
+          "email": "saswati.bhattacharya@heritageit.edu",
+          "qualification": "D.Ch.E.",
+          "experience": ""
+        }
+      ]
+    },
+    "CSBS": {
+      "source": "https://www.heritageit.edu/CSBS.aspx",
+      "faculty": [
+        {
+          "name": "Prof.(Dr.) Sujit Kumar Barua",
+          "designation": "Professor",
+          "email": "sujitkumar.barua@heritageit.edu",
+          "qualification": "Ph.D, MBA & B.Tech",
+          "experience": "38 Years",
+          "hod": true
+        },
+        {
+          "name": "Prof. Joydev Hazra",
+          "designation": "Assistant Professor",
+          "email": "joydev.hazra@heritageit.edu",
+          "qualification": "M.E.(WBUT), B.E.(BU)",
+          "experience": "21 Years"
+        },
+        {
+          "name": "Prof. Subhra Pramanik",
+          "designation": "Assistant Professor",
+          "email": "subhra.pramanik@heritageit.edu",
+          "qualification": "M.Tech(CU), MCA(CU), B.Sc(CU)",
+          "experience": "22 Years"
+        },
+        {
+          "name": "Prof. Sajal Mitra",
+          "designation": "Assistant Professor",
+          "email": "sajal.mitra@heritageit.edu",
+          "qualification": "M.Tech, M.Sc-IT, B Level (DOEACC)",
+          "experience": "20 Years"
+        },
+        {
+          "name": "Prof. Santanu Roy",
+          "designation": "Assistant Professor",
+          "email": "santanu.roy@heritageit.edu",
+          "qualification": "MCA(MAKAUT), M.Tech(C.U.), B.Sc(C.U.)",
+          "experience": "11 Years"
+        },
+        {
+          "name": "Prof. Bappa Sarder",
+          "designation": "Assistant Professor",
+          "email": "bappa.sarder@heritageit.edu",
+          "qualification": "M.Tech(CU), B.E.(BESU)",
+          "experience": "11 Years"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Mr. Manas Bhattacharya",
+          "designation": "Technical Assistant",
+          "email": "manas.bhattacharya@heritageit.edu",
+          "qualification": "B.Sc, P.G. in Applied Comp. Sc., PGDCA",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Sudipta Banerjee",
+          "designation": "Technical Assistant",
+          "email": "sudipta.chakraborty@heritageit.edu",
+          "qualification": "M.Tech, MCA",
+          "experience": ""
+        }
+      ]
+    },
+    "CSE": {
+      "source": "https://www.heritageit.edu/CSE.aspx",
+      "faculty": [
+        {
+          "name": "Prof. (Dr.) Subhashis Majumder",
+          "designation": "Professor",
+          "email": "subhashis.majumder@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech(ISI), BE (JU)",
+          "experience": "26.5 Years",
+          "hod": true
+        },
+        {
+          "name": "Prof.(Dr.) Nilanjana G Basu",
+          "designation": "Assistant Professor",
+          "email": "nilanjanag.basu@heritageit.edu",
+          "qualification": "PhD(CU), MCSE(JU), B.Tech(WBUT)",
+          "experience": "14 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Debranjan Sarkar",
+          "designation": "Professor",
+          "email": "debranjan.sarkar@heritageit.edu",
+          "qualification": "PhD(JU), B.Tech(JU)",
+          "experience": "43 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Anup Kumar Sen",
+          "designation": "Professor",
+          "email": "anup.sen@heritageit.edu",
+          "qualification": "PhD(CU), M.Tech(CU), B.Tech(CU), B.Sc(Physics)(CU)",
+          "experience": "38 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Debasish Jana",
+          "designation": "Professor",
+          "email": "debasish.jana@heritageit.edu",
+          "qualification": "PhD(JU), MMATH(UW, Canada), BE(JU)",
+          "experience": "35 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Prosenjit Gupta",
+          "designation": "Professor",
+          "email": "prosenjit.gupta@heritageit.edu",
+          "qualification": "PhD(University of Minnesota, Minneapolis, USA), M.Tech(IIT-Kgp), B.Tech(IIT-Kgp)",
+          "experience": "35 Years"
+        },
+        {
+          "name": "Prof. Kamal Poddar",
+          "designation": "Associate Professor",
+          "email": "kamal.poddar@heritageit.edu",
+          "qualification": "M.Tech(CU), B.Tech(CU)",
+          "experience": "38 Years"
+        },
+        {
+          "name": "Prof. Shilpi Saha",
+          "designation": "Assistant Professor",
+          "email": "shilpi.saha@heritageit.edu",
+          "qualification": "M.Tech(JU), B.E.(BU)",
+          "experience": "14 Years"
+        },
+        {
+          "name": "Prof. Somenath Sengupta",
+          "designation": "Assistant Professor",
+          "email": "somenath.sengupta@heritageit.edu",
+          "qualification": "M.Tech(CU), MCA (CU), B.Sc.(CU)",
+          "experience": "29 Years"
+        },
+        {
+          "name": "Prof. Arindam Chatterjee",
+          "designation": "Assistant Professor",
+          "email": "arindam.chatterjee@heritageit.edu",
+          "qualification": "M.E.(JU), B.E.(JU)",
+          "experience": "23 Years"
+        },
+        {
+          "name": "Prof. (Dr.) Poulami Das",
+          "designation": "Associate Professor",
+          "email": "poulami.das@heritageit.edu",
+          "qualification": "PhD(CU), M.Tech(CU), B.Sc.(CU)",
+          "experience": "19 Years"
+        },
+        {
+          "name": "Prof. Sandip Samaddar",
+          "designation": "Assistant Professor",
+          "email": "sandip.samaddar@heritageit.edu",
+          "qualification": "M.Tech(WBUT), B.E.(BU)",
+          "experience": "17 Years"
+        },
+        {
+          "name": "Prof. Reshma Roychoudhuri (Mitra)",
+          "designation": "Assistant Professor",
+          "email": "reshma.roychoudhuri@heritageit.edu",
+          "qualification": "M.Tech(JU), B.Tech(WBUT)",
+          "experience": "16.5 Years"
+        },
+        {
+          "name": "Prof. Pratyusa Dash",
+          "designation": "Assistant Professor",
+          "email": "pratyusa.dash@heritageit.edu",
+          "qualification": "M.Tech(JU), B.E.(Utkal Univ.)",
+          "experience": "18 Years"
+        },
+        {
+          "name": "Prof. Susobhan Baidya",
+          "designation": "Assistant Professor",
+          "email": "susobhan.baidya@heritageit.edu",
+          "qualification": "M.Tech(CU), B.Tech(CU)",
+          "experience": "16 Years"
+        },
+        {
+          "name": "Prof. Smritikona Barai",
+          "designation": "Assistant Professor",
+          "email": "smritikona.barai@heritageit.edu",
+          "qualification": "M.E.(JU), B.Tech.(Kalyani Univ.)",
+          "experience": "11.5 Years"
+        },
+        {
+          "name": "Prof. Aritra Saha",
+          "designation": "Assistant Professor",
+          "email": "aritra.saha@heritageit.edu",
+          "qualification": "M.Tech, B.Tech",
+          "experience": "8.5 Years"
+        },
+        {
+          "name": "Prof. Somak Sen",
+          "designation": "Assistant Professor",
+          "email": "somak.sen@heritageit.edu",
+          "qualification": "MS (University of Florida, USA,), B.Tech (SMIT)",
+          "experience": "7 Years"
+        },
+        {
+          "name": "Prof. Jhalak Dutta",
+          "designation": "Assistant Professor",
+          "email": "jhalak.dutta@heritageit.edu",
+          "qualification": "M.Tech, MCA(WBUT)",
+          "experience": "4 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Diganta Sengupta",
+          "designation": "Associate Professor",
+          "email": "diganta.sengupta@heritageit.edu",
+          "qualification": "PhD (JU), M.Tech (JU), B.Tech(Univ. of Kalyani)",
+          "experience": "18.5 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Anurina Tarafdar",
+          "designation": "Assistant Professor",
+          "email": "anurina.tarafdar@heritageit.edu",
+          "qualification": "PhD(CU), M.Tech(CU), B.Tech(MAKAUT)",
+          "experience": "5 Years"
+        },
+        {
+          "name": "Prof. Sabyasachee Banerjee",
+          "designation": "Assistant Professor",
+          "email": "sabyasachi.banerjee@heritageit.edu",
+          "qualification": "M.E.(BESU), B.Tech(WBUT)",
+          "experience": "11 Years"
+        },
+        {
+          "name": "Prof. (Dr.) Dinabandhu Bhandari",
+          "designation": "Professor",
+          "email": "dinabandhu.bhandari@heritageit.edu",
+          "qualification": "PhD.(JU), M.Tech(ISI), B.Sc(CU)",
+          "experience": "31 Years"
+        },
+        {
+          "name": "Prof. Satabdi Barman",
+          "designation": "Assistant Professor",
+          "email": "satabdi.barman@heritageit.edu",
+          "qualification": "M.Tech(WBUT), B.Tech(VU)",
+          "experience": "16 Years"
+        },
+        {
+          "name": "Prof. Amitabha Acharya",
+          "designation": "Assistant Professor",
+          "email": "amitabha.acharya@heritageit.edu",
+          "qualification": "M.E.(JU)",
+          "experience": "12 Years"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Mr. Debasish Sarkar",
+          "designation": "Technical Assistant",
+          "email": "debasish.sarkar@heritageit.edu",
+          "qualification": "AMIE(CSE), A level (DOEACC), DME",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Deepsikha Chaudhury",
+          "designation": "Technical Assistant",
+          "email": "deepsikha.chaudhury@heritageit.edu",
+          "qualification": "M.Sc(IT), DOEACC ‘B’ Level",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Sanchayita Sarkar",
+          "designation": "Technical Assistant",
+          "email": "sanchayita.sarkar@heritageit.edu",
+          "qualification": "B.IT, A level (DOEACC). PGDCA",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Sudipta Chakraborty",
+          "designation": "Technical Assistant",
+          "email": "sudipta.chakraborty@heritageit.edu",
+          "qualification": "M.Sc-IT, A Level (DOEACC)",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Surajit Acharya",
+          "designation": "Technical Assistant",
+          "email": "surajit.acharya@heritageit.edu",
+          "qualification": "MCA (SMU), M.Tech",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Avijit Dutta",
+          "designation": "Technical Assistant",
+          "email": "avijit.dutta@heritageit.edu",
+          "qualification": "M.Sc",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Tarak Nath Bhowmick",
+          "designation": "Technical Assistant",
+          "email": "taraknath.bhowmick@heritageit.edu",
+          "qualification": "MCA, B.Sc (Hons)",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Abhijit Sinha",
+          "designation": "Technical Assistant",
+          "email": "abhijit.sinha@heritageit.edu",
+          "qualification": "B Level(DOEACC), M.Sc(CSE)",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Ankur Roy",
+          "designation": "Technical Assistant",
+          "email": "ankur.roy@heritageit.edu",
+          "qualification": "MCA, B.Sc",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Viswayani J Chowdhury",
+          "designation": "Technical Assistant",
+          "email": "viswayani.chowdhury@heritageit.edu",
+          "qualification": "MCA(HIT), B.Sc(UC)",
+          "experience": ""
+        },
+        {
+          "name": "Sujoy Kumar Dasgupta",
+          "designation": "Technical Assistant",
+          "email": "sujoykumar.dasgupta@heritageit.edu",
+          "qualification": "M.Tech(CSE) from WBUT",
+          "experience": ""
+        },
+        {
+          "name": "Anirban Manna",
+          "designation": "Technical Assistant",
+          "email": "anirban.manna@heritageit.edu",
+          "qualification": "MCA, B.Sc",
+          "experience": ""
+        }
+      ]
+    },
+    "CSE_AIML": {
+      "source": "https://www.heritageit.edu/CSE_AIML.aspx",
+      "faculty": [
+        {
+          "name": "Prof.(Dr) Sujay Saha",
+          "designation": "Associate Professor",
+          "email": "sujay.saha@heritageit.edu",
+          "qualification": "Ph.D(CU), M.Tech(CU), M.Sc.(CU), B.Sc.(CU)",
+          "experience": "17 Years",
+          "hod": true
+        },
+        {
+          "name": "Prof.(Dr.) Mohuya Byabartta (Kar)",
+          "designation": "Associate Professor",
+          "email": "mohuya.byabartta@heritageit.edu",
+          "qualification": "Phd(NIT DGP), M.Tech(NIT DGP), B.E.(Amravati Univ.)",
+          "experience": "30 Years"
+        },
+        {
+          "name": "Prof. (Dr.) Ritankar Mandal",
+          "designation": "Assistant Professor",
+          "email": "ritankar.mandal@heritageit.edu",
+          "qualification": "PhD, M.Tech, B.Tech",
+          "experience": "11 Years"
+        },
+        {
+          "name": "Prof. Debamita Kumar",
+          "designation": "Assistant Professor",
+          "email": "debamita.kumar@heritageit.edu",
+          "qualification": "M.Tech(IIEST), B.Tech(WBUT)",
+          "experience": "1 Years"
+        },
+        {
+          "name": "Prof. Maria Mitra",
+          "designation": "Assistant Professor",
+          "email": "maria.mitra@heritageit.edu",
+          "qualification": "M.Tech(MAKAUT)",
+          "experience": "1 Years"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Mr. Arunava Sengupta",
+          "designation": "Technical Assistant",
+          "email": "arunava.sengupta@heritageit.edu",
+          "qualification": "B.Tech(ECE)",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Shubhangini Dey",
+          "designation": "Technical Assistant",
+          "email": "shubhangini.dey@heritageit.edu",
+          "qualification": "ME(IT), B.Tech(IT)",
+          "experience": ""
+        }
+      ]
+    },
+    "CSE_DS": {
+      "source": "https://www.heritageit.edu/CSE_DSc.aspx",
+      "faculty": [
+        {
+          "name": "Prof. (Dr.) Subhajit Datta",
+          "designation": "Associate Professor",
+          "email": "subhajit.datta@heritageit.edu",
+          "qualification": "PhD(Florida State University,USA),M.S(Florida State University,USA),B.TECH (JU)",
+          "experience": "24 Years",
+          "hod": true
+        },
+        {
+          "name": "Prof.(Dr) Nilina Bera",
+          "designation": "Assistant Professor",
+          "email": "nilina.bera@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech(WBUT), B.E.(BU)",
+          "experience": "24 Years"
+        },
+        {
+          "name": "Prof. Arpita Talukdar",
+          "designation": "Assistant Professor",
+          "email": "arpita.talukdar@heritageit.edu",
+          "qualification": "M.Tech(WBUT), B.Tech(WBUT)",
+          "experience": "10.5 Years"
+        },
+        {
+          "name": "Prof. Deblina Chowdhury",
+          "designation": "Assistant Professor",
+          "email": "deblina.chowdhury@heritageit.edu",
+          "qualification": "M.Tech(WBUT), B.Tech(WBUT)",
+          "experience": "8 Years"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Mr. Srijit Talukdar",
+          "designation": "Technical Assistant",
+          "email": "srijit.talukdar@heritageit.edu",
+          "qualification": "MCA, B.Sc(Software Systems)",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Tithi Dutta",
+          "designation": "Technical Assistant",
+          "email": "tithi.dutta@heritageit.edu",
+          "qualification": "M.Sc(Computer Science, CU), B.Sc(Computer Science, Bethune College)",
+          "experience": ""
+        }
+      ]
+    },
+    "CSE_IOT": {
+      "source": "https://www.heritageit.edu/CSE_IoTCS.aspx",
+      "faculty": [
+        {
+          "name": "Prof.(Dr.) Raja Karmakar",
+          "designation": "Associate Professor",
+          "email": "raja.karmakar@heritageit.edu",
+          "qualification": "Postdoc (University of Quebec, Canada), Ph.D. (JU), M.E. (JU), B.Tech. (WBUT)",
+          "experience": "18 Years",
+          "hod": true
+        },
+        {
+          "name": "Prof. Sudeshna Goswami (Ghosh)",
+          "designation": "Assistant Professor",
+          "email": "sudeshna.ghosh@heritageit.edu",
+          "qualification": "M.Tech(CU), MCA (CU), B.Sc(CU)",
+          "experience": "17 Years"
+        },
+        {
+          "name": "Prof. Palash Dutta",
+          "designation": "Assistant Professor",
+          "email": "palash.dutta@heritageit.edu",
+          "qualification": "M.Tech(JU), B.Tech",
+          "experience": "16 Years"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Mr. Sidhartha Mojumdar",
+          "designation": "Technical Assistant",
+          "email": "sidhartha.mojumdar@heritageit.edu",
+          "qualification": "MCA (WBUT), B.Sc(Electronics-Honors)(BU)",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Aditi Chowdhury",
+          "designation": "Technical Assistant",
+          "email": "aditi.chowdhury@heritageit.edu",
+          "qualification": "MCA, B.Com",
+          "experience": ""
+        }
+      ]
+    },
+    "ECE": {
+      "source": "https://www.heritageit.edu/ECE.aspx",
+      "faculty": [
+        {
+          "name": "Prof.(Dr.) Shounak Dasgupta",
+          "designation": "Professor",
+          "email": "shounak.dasgupta@heritageit.edu",
+          "qualification": "Ph.D(JU), M.Tech(C.U.), B.Tech(C.U.), B.Sc(C.U.)",
+          "experience": "23 Years",
+          "hod": true
+        },
+        {
+          "name": "Prof.(Dr.) Soumyo Chatterjee",
+          "designation": "Assistant Professor",
+          "email": "soumyo.chatterjee@heritageit.edu",
+          "qualification": "B.Tech.(WBUT), M.Tech.(JU), PhD(JU)",
+          "experience": "19 Years"
+        },
+        {
+          "name": "Prof. (Dr.) Prabir Banerjee",
+          "designation": "Professor",
+          "email": "prabir.banerjee@heritageit.edu",
+          "qualification": "Ph.D (Engineering)",
+          "experience": "43 Years"
+        },
+        {
+          "name": "Prof. Krishanu Datta",
+          "designation": "Associate Professor",
+          "email": "krishanu.datta@heritageit.edu",
+          "qualification": "M.Tech (IIT,Kgp - Gold Medalist), B.E.(JU)",
+          "experience": "26 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Anindya Sen",
+          "designation": "Professor",
+          "email": "anindya.sen@heritageit.edu",
+          "qualification": "PhD(Univ. of Minnesota), ME(JU)",
+          "experience": "41 Years"
+        },
+        {
+          "name": "Prof.(Dr) Sayantani Datta",
+          "designation": "Assistant Professor",
+          "email": "sayantani.datta@heritageit.edu",
+          "qualification": "PhD",
+          "experience": "25 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Dulal Mondal",
+          "designation": "Assistant Professor",
+          "email": "dulal.mandal@heritageit.edu",
+          "qualification": "PhD(JU), M.E.(JU), B.E.(S.V. Regional College Of Engg. & Tech. Surat)",
+          "experience": "19 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Atanu Kundu",
+          "designation": "Associate Professor",
+          "email": "atanu.kundu@heritageit.edu",
+          "qualification": "P.hD",
+          "experience": "19 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Asima Adak",
+          "designation": "Assistant Professor",
+          "email": "asima.maity@heritageit.edu",
+          "qualification": "PhD",
+          "experience": "18 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Mousiki Kar",
+          "designation": "Associate Professor",
+          "email": "mousiki.kar@heritageit.edu",
+          "qualification": "PhD(JU), M.E.(JU), B.Tech(VU)",
+          "experience": "20 Years"
+        },
+        {
+          "name": "Prof. Subhrajit Chakraborty",
+          "designation": "Assistant Professor",
+          "email": "subhrajit.chakraborty@heritageit.edu",
+          "qualification": "M.Tech(JU), B.Tech(WBUT)",
+          "experience": "14 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Shib Sankar Bhowmick",
+          "designation": "Assistant Professor",
+          "email": "shibsankar.bhowmick@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech(WBUT), B.Tech(WBUT)",
+          "experience": "12 Years"
+        },
+        {
+          "name": "Prof. Rajib Ranjan Pal",
+          "designation": "Assistant Professor",
+          "email": "rajibranjan.pal@heritageit.edu",
+          "qualification": "M.Tech(CU), B.Tech(CU)",
+          "experience": "16 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Susovan Mandal",
+          "designation": "Assistant Professor",
+          "email": "susovan.mandal@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech(NIT DGP), B.Tech(WBUT)",
+          "experience": "13 Years"
+        },
+        {
+          "name": "Prof. Muhammed Sahanawaz",
+          "designation": "Assistant Professor",
+          "email": "md.shahnawaz@heritageit.edu",
+          "qualification": "ME(JU), B.Tech(Vidyasagar Univ.)",
+          "experience": "12 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Tapas Chakraborty",
+          "designation": "Assistant Professor",
+          "email": "tapas.chakraborty@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech(WBUT), B.E.(CU)",
+          "experience": "34.5 Years"
+        },
+        {
+          "name": "Prof. (Dr) Chandrima Roy",
+          "designation": "Assistant Professor",
+          "email": "chandrima.roy@heritageit.edu",
+          "qualification": "PhD",
+          "experience": "12 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Sabyasachi Chatterjee",
+          "designation": "Assistant Professor",
+          "email": "sabyasachi.chatterjee@heritageit.edu",
+          "qualification": "PhD",
+          "experience": "13 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Prativa Agarwalla",
+          "designation": "Assistant Professor",
+          "email": "prativa.agarwalla@heritageit.edu",
+          "qualification": "PhD(CU), M.Tech(CU), B.Tech(CU)",
+          "experience": "16 Years"
+        },
+        {
+          "name": "Prof. Debanjali Sadhu",
+          "designation": "Assistant Professor",
+          "email": "debanjali.sadhu@heritageit.edu",
+          "qualification": "M.Tech",
+          "experience": "13 Years"
+        },
+        {
+          "name": "Prof. Orijit Biswas",
+          "designation": "Assistant Professor",
+          "email": "orijit.biswas@heritageit.edu",
+          "qualification": "M.Tech(WBUT), B.Tech(Kalyani Univ.)",
+          "experience": "17 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Srabanti Pandit",
+          "designation": "Assistant Professor",
+          "email": "srabanti.pandit@heritageit.edu",
+          "qualification": "PhD(JU), M.Tech(CU), B.Tech(CU)",
+          "experience": "18 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Kasturi Mukherjee",
+          "designation": "Assistant Professor",
+          "email": "kasturi.mukherjee@heritageit.edu",
+          "qualification": "Ph. D.(Tech.)",
+          "experience": "11 Years"
+        },
+        {
+          "name": "Prof. Amrita Banerjee",
+          "designation": "Assistant Professor",
+          "email": "amrita.banerjee@heritageit.edu",
+          "qualification": "M.Tech(CU), B.Tech(CU)",
+          "experience": "9 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Tania Das",
+          "designation": "Assistant Professor",
+          "email": "tania.das@heritageit.edu",
+          "qualification": "PhD",
+          "experience": "11 Years"
+        },
+        {
+          "name": "Prof. Ananya Chattopadhyay",
+          "designation": "Assistant Professor",
+          "email": "ananya.chattopadhyay@heritageit.edu",
+          "qualification": "B.Tech.(WBUT), M.Tech.(NIT DGP), PhD(JU)(Persuing)",
+          "experience": "9 Years"
+        },
+        {
+          "name": "Prof. Pratima Shaw",
+          "designation": "Assistant Professor",
+          "email": "pratima.shaw@heritageit.edu",
+          "qualification": "M.Tech, B.Tech",
+          "experience": "7 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Anupa Chatterjee",
+          "designation": "Assistant Professor",
+          "email": "anupa.chatterjee@heritageit.edu",
+          "qualification": "PhD(IIEST,Shibpur), M.Tech,M,Sc,B.Sc",
+          "experience": "14 Years"
+        },
+        {
+          "name": "Prof. Debamita Roy",
+          "designation": "Assistant Professor",
+          "email": "debamita.roy@heritageit.edu",
+          "qualification": "M.Tech",
+          "experience": "9 Years"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Ms. Aditi Roy",
+          "designation": "Technical Assistant",
+          "email": "aditi.roy@heritageit.edu",
+          "qualification": "DETE",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Debjani Paul",
+          "designation": "Technical Assistant",
+          "email": "debjani.paul@heritageit.edu",
+          "qualification": "AMIE",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Madhabi Samanta",
+          "designation": "Technical Assistant",
+          "email": "madhabi.samanta@heritageit.edu",
+          "qualification": "DETE",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Prativa Mondal",
+          "designation": "Technical Assistant",
+          "email": "prativa.mondal@heritageit.edu",
+          "qualification": "DETE",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Pritam Kumar Sahu",
+          "designation": "Technical Assistant",
+          "email": "pritam.sahu@heritageit.edu",
+          "qualification": "DECE",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Rubi Paul",
+          "designation": "Technical Assistant",
+          "email": "rubi.paul@heritageit.edu",
+          "qualification": "DETE",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Simantani Mandal",
+          "designation": "Technical Assistant",
+          "email": "simantani.mandal@heritageit.edu",
+          "qualification": "DECE",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Sumana Chowdhury",
+          "designation": "Technical Assistant",
+          "email": "sumana.chowdhury@heritageit.edu",
+          "qualification": "DECE",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Tapas Kumar Maiti",
+          "designation": "Technical Assistant",
+          "email": "tapas.maiti@heritageit.edu",
+          "qualification": "B.Sc, DIE, MBA",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Zakir Rahman",
+          "designation": "Technical Assistant",
+          "email": "zakir.rahman@heritageit.edu",
+          "qualification": "DETE",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Mousumi Samanta",
+          "designation": "Technical Assistant",
+          "email": "mousumi.samanta@heritageit.edu",
+          "qualification": "DETE",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Arindam Das",
+          "designation": "Technical Assistant",
+          "email": "arindamdas@heritageit.edu",
+          "qualification": "AMIE(IEI), DETE",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Arijit Sen",
+          "designation": "Technical Assistant",
+          "email": "arijit.sen@heritageit.edu",
+          "qualification": "DETE",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Surajit Bera",
+          "designation": "Technical Assistant",
+          "email": "surajit.bera@heritageit.edu",
+          "qualification": "M.Tech. in VLSI and Microelectronics",
+          "experience": ""
+        }
+      ]
+    },
+    "EE": {
+      "source": "https://www.heritageit.edu/EE.aspx",
+      "faculty": [
+        {
+          "name": "Prof. (Dr.) Saibal Dutta",
+          "designation": "Associate Professor",
+          "email": "saibal.dutta@heritageit.edu",
+          "qualification": "PhD(JU), M.E.E(JU), BE(JU)",
+          "experience": "20 Years",
+          "hod": true
+        },
+        {
+          "name": "Prof. Sanjay Chandra Das",
+          "designation": "Assistant Professor",
+          "email": "sanjaychandra.das@heritageit.edu",
+          "qualification": "M.E.E.(JU), B.E.(BESU)",
+          "experience": "10 Years"
+        },
+        {
+          "name": "Prof. Amitava Hatial",
+          "designation": "Assistant Professor",
+          "email": "amitava.hatial@heritageit.edu",
+          "qualification": "M.E.E(JU), B.E.(JU)",
+          "experience": "19 Years"
+        },
+        {
+          "name": "Prof. Emily Datta",
+          "designation": "Assistant Professor",
+          "email": "emily.datta@heritageit.edu",
+          "qualification": "M.Tech(WBUT), B.Tech(WBUT)",
+          "experience": "15 Years"
+        },
+        {
+          "name": "Prof. Sudipta Mitra",
+          "designation": "Assistant Professor",
+          "email": "sudipta.mitra@heritageit.edu",
+          "qualification": "M.Tech(CU), B.Tech(WBUT)",
+          "experience": "14 Years"
+        },
+        {
+          "name": "Prof. Nabanita Chatterjee",
+          "designation": "Assistant Professor",
+          "email": "nabanita.chatterjee@heritageit.edu",
+          "qualification": "M.E.E.(JU), B.Tech(WBUT)",
+          "experience": "11 Years"
+        },
+        {
+          "name": "Prof. Sarmistha Sinha",
+          "designation": "Assistant Professor",
+          "email": "sarmistha.sinha@heritageit.edu",
+          "qualification": "M.Tech(CU), B.Tech(WBUT)",
+          "experience": "11 Years"
+        },
+        {
+          "name": "Prof. Bidisha Roy",
+          "designation": "Assistant Professor",
+          "email": "bidisha.roy@heritageit.edu",
+          "qualification": "M.E.E.(JU)",
+          "experience": "17.5 Years"
+        },
+        {
+          "name": "Prof. Jayita Sarkar",
+          "designation": "Assistant Professor",
+          "email": "jayita.sarkar@heritageit.edu",
+          "qualification": "M.E.E.(JU)",
+          "experience": "9.11 Years"
+        },
+        {
+          "name": "Prof. Reetwik Bhadra",
+          "designation": "Assistant Professor",
+          "email": "reetwik.bhadra@heritageit.edu",
+          "qualification": "M.Tech(VIT, Vellore)",
+          "experience": "12 Years"
+        },
+        {
+          "name": "Prof. Anirban Kolay",
+          "designation": "Assistant Professor",
+          "email": "anirban.kolay@heritageit.edu",
+          "qualification": "M.Tech(CU)",
+          "experience": "8 Years"
+        },
+        {
+          "name": "Prof. Suvobrata Sil",
+          "designation": "Assistant Professor",
+          "email": "suvobrata.sil@heritageit.edu",
+          "qualification": "M.Tech, B.Tech",
+          "experience": "9.5 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Nabamita Banerjee Roy",
+          "designation": "Associate Professor",
+          "email": "nabamita.banerjeeroy@heritageit.edu",
+          "qualification": "PhD(JU), M.E.E(JU), B.E.(Besu, Shibpur)",
+          "experience": "18 Years"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Ms. Asmita Saha",
+          "designation": "Technical Assistant",
+          "email": "asmita.saha@heritageit.edu",
+          "qualification": "Diploma in EE",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Biswajyoti Mukherjee",
+          "designation": "Technical Assistant",
+          "email": "biswajyoti.mukherjee@heritageit.edu",
+          "qualification": "A.M.I.E(IEI), DIPLOMA IN ELECTRICAL ENGG",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Santa Koley",
+          "designation": "Technical Assistant",
+          "email": "santa.koley@heritageit.edu",
+          "qualification": "DIPLOMA IN ELECTRICAL ENGG.",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Swaraj Bandhu Hari",
+          "designation": "Technical Assistant",
+          "email": "swarajbandhu.hari@heritageit.edu",
+          "qualification": "DIPLOMA in EE",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Tapasi Das Kundu",
+          "designation": "Technical Assistant",
+          "email": "tapasidas.kundu@heritageit.edu",
+          "qualification": "DIPLOMA IN EE",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Tuhin Haldar",
+          "designation": "Technical Assistant",
+          "email": "tuhin.halder@heritageit.edu",
+          "qualification": "B.E.E(J.U.)",
+          "experience": ""
+        }
+      ]
+    },
+    "IT": {
+      "source": "https://www.heritageit.edu/IT.aspx",
+      "faculty": [
+        {
+          "name": "Prof. (Dr.) Siuli Roy",
+          "designation": "Professor",
+          "email": "siuli.roy@heritageit.edu",
+          "qualification": "PhD(JU), MCA(JU), B.Sc(JU)",
+          "experience": "28 Years",
+          "hod": true
+        },
+        {
+          "name": "Prof.(Dr.) Debabrata Datta",
+          "designation": "Professor",
+          "email": "debabrata.datta@heritageit.edu",
+          "qualification": "PhD(Mumbai Univ.), M.Sc(CU), M.Phil(CU), B.Sc(Physics)(CU)",
+          "experience": "34 Years"
+        },
+        {
+          "name": "Prof. Deep Malya Mukhopadhyay",
+          "designation": "Assistant Professor",
+          "email": "deepmalya.mukhopadhyay@heritageit.edu",
+          "qualification": "M.E(WBUT), B.E.(Nagpur Univ.)",
+          "experience": "16 Years"
+        },
+        {
+          "name": "Prof. Satarupa Bagchi (Biswas)",
+          "designation": "Assistant Professor",
+          "email": "satarupa.biswas@heritageit.edu",
+          "qualification": "ME(JU)",
+          "experience": "18 Years"
+        },
+        {
+          "name": "Prof. Sandipan Dutta",
+          "designation": "Assistant Professor",
+          "email": "sandipan.dutta@heritageit.edu",
+          "qualification": "M.Tech(JU), B.Tech(WBUT)",
+          "experience": "15 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Rituparna Samaddar (Sinha)",
+          "designation": "Assistant Professor",
+          "email": "rituparna.sinha@heritageit.edu",
+          "qualification": "PhD.(CU) , M.Tech.(WBUT)",
+          "experience": "17 Years"
+        },
+        {
+          "name": "Prof. Sudipta Bhadra",
+          "designation": "Assistant Professor",
+          "email": "sudipta.bhadra@heritageit.edu",
+          "qualification": "M.Tech.(JU), B.Tech.(WBUT)",
+          "experience": "17 Years"
+        },
+        {
+          "name": "Prof. Uttam Kumar Dash",
+          "designation": "Assistant Professor",
+          "email": "uttamkumar.dash@heritageit.edu",
+          "qualification": "M.Tech(WBUT), B.Tech(BU)",
+          "experience": "16 Years"
+        },
+        {
+          "name": "Prof. Subhajit Rakshit",
+          "designation": "Assistant Professor",
+          "email": "subhajit.rakshit@heritageit.edu",
+          "qualification": "M.Tech",
+          "experience": "15 Years"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Ms. Sudipa Mondal",
+          "designation": "Technical Assistant",
+          "email": "sudipa.mondal@heritageit.edu",
+          "qualification": "DIP IN CE (WBSCTE)",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Amal Dutta",
+          "designation": "Technical Assistant",
+          "email": "amal.dutta@heritageit.edu",
+          "qualification": "‘O’ Level (DOEACC), RHCE",
+          "experience": ""
+        },
+        {
+          "name": "Ms. Chhanda Mandal",
+          "designation": "Technical Assistant",
+          "email": "chhanda.mandal@heritageit.edu",
+          "qualification": "B.Sc, DIT",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Shantanu Ghosh",
+          "designation": "Technical Assistant",
+          "email": "shantanu.ghosh@heritageit.edu",
+          "qualification": "MCA, B.Com(Hons)",
+          "experience": ""
+        },
+        {
+          "name": "Mr. Siddhartha Bose",
+          "designation": "Technical Assistant",
+          "email": "siddhartha.bose@heritageit.edu",
+          "qualification": "O & A Level (DOEACC), B.Com",
+          "experience": ""
+        }
+      ]
+    },
+    "ME": {
+      "source": "https://www.heritageit.edu/ME.aspx",
+      "faculty": [
+        {
+          "name": "Prof. (Dr.) Sukanta Sarkar",
+          "designation": "Professor",
+          "email": "sukanta.sarkar@heritageit.edu",
+          "qualification": "PhD(JU), ME(JU), BE(JU)",
+          "experience": "26.5 Years",
+          "hod": true
+        },
+        {
+          "name": "Prof.(Dr.) Arindam Mandal",
+          "designation": "Assistant Professor",
+          "email": "arindammandal@heritageit.edu",
+          "qualification": "PhD (JU), M.E.(JU), B.Tech(Jalpaiguri Govt. Engineering College)",
+          "experience": "6 Years"
+        },
+        {
+          "name": "Prof. (Dr.) Amal Kr. Ray",
+          "designation": "Associate Professor",
+          "email": "amalkumar.ray@heritageit.edu",
+          "qualification": "PhD(JU),MBA(IISWBM)(CU),BE-Mech(BESU),PG SQC(Dip.) MIIF,MIIW,MIMA, FIE, C.Engg (India)",
+          "experience": "46 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Arup Jyoti Bhowal",
+          "designation": "Associate Professor",
+          "email": "arupjyoti.bhowal@heritageit.edu",
+          "qualification": "PhD(IIEST, Shibpur), ME (BESU), B.Tech(Hons)(IIT-KGP), PGCIM",
+          "experience": "32 Years"
+        },
+        {
+          "name": "Prof. Amalendu Biswas",
+          "designation": "Assistant Professor",
+          "email": "amalendu.biswas@heritageit.edu",
+          "qualification": "PhD (Pursuing, JU), M.E.(CSVTU, Bhilai), B.E.(BIT - MESRA)",
+          "experience": "21 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Rajarshi Sengupta",
+          "designation": "Assistant Professor",
+          "email": "rajarshi.sengupta@heritageit.edu",
+          "qualification": "PhD(JU), M.M.E.(JU), B.M.E.(JU)",
+          "experience": "12 Years"
+        },
+        {
+          "name": "Prof. Ritwik Mandal",
+          "designation": "Assistant Professor",
+          "email": "ritwik.mandal@heritageit.edu",
+          "qualification": "PhD (Pursuing, JU), M.Tech(NIT-DGP), B.E.(Nagpur Univ.)",
+          "experience": "12 Years"
+        },
+        {
+          "name": "Prof.(Dr.) Sumanta Banerjee",
+          "designation": "Assistant Professor",
+          "email": "sumanta.banerjee@heritageit.edu",
+          "qualification": "PhD(JU), B.E.(BIT MESRA)",
+          "experience": "19 Years"
+        },
+        {
+          "name": "Prof. Sudip Kumar Halder",
+          "designation": "Assistant Professor",
+          "email": "sudipkumar.halder@heritageit.edu",
+          "qualification": "PhD (Pursuing, JU), ME(JU), B.Tech(Kalyani Government Engineering College)",
+          "experience": "8 Years"
+        },
+        {
+          "name": "Prof. Subham Kundu",
+          "designation": "Assistant Professor",
+          "email": "subham.kundu@heritageit.edu",
+          "qualification": "PhD (Pursuing / Registered), ME (IIEST SHIBPUR), B.Tech (WBUT)",
+          "experience": "11 Years"
+        },
+        {
+          "name": "Prof. Sukanta Saha",
+          "designation": "Assistant Professor",
+          "email": "sukanta.saha@heritageit.edu",
+          "qualification": "BME(JU), MME(JU)",
+          "experience": "16 Years"
+        },
+        {
+          "name": "Prof. Vishnu Kumar Singh",
+          "designation": "Assistant Professor",
+          "email": "vishnukumar.singh@heritageit.edu",
+          "qualification": "PhD (Pursuing, IIT Patna), ME (JU), B. Tech (WBUT)",
+          "experience": "7 Years"
+        },
+        {
+          "name": "Prof. Manik Barman",
+          "designation": "Assistant Professor",
+          "email": "manik.barman@heritageit.edu",
+          "qualification": "PhD (Pursuing, JU), M.Tech (Jalpaiguri Govt. Engg. College), B. Tech (Jalpaiguri Govt. Engg. College)",
+          "experience": "9 Years"
+        },
+        {
+          "name": "Prof. Anubhab Basu",
+          "designation": "Assistant Professor",
+          "email": "anubhab.basu@heritageit.edu",
+          "qualification": "M.Tech(WBUT), B.Tech(WBUT)",
+          "experience": "7 Years"
+        },
+        {
+          "name": "Prof. Rajat Dutta",
+          "designation": "Assistant Professor",
+          "email": "rajat.dutta@heritageit.edu",
+          "qualification": "PhD (Pursuing, JU), ME(JU), B. Tech (WBUT)",
+          "experience": "7 Years"
+        },
+        {
+          "name": "Prof. Debiprasad Banerjee",
+          "designation": "Assistant Professor",
+          "email": "debiprasad.banerjee@heritageit.edu",
+          "qualification": "PhD (IIEST, Shibpur), M.Tech (IIEST, Shibpur), B.Tech (JGEC)",
+          "experience": "7 Years"
+        },
+        {
+          "name": "Prof. Ranojit Banerjee",
+          "designation": "Assistant Professor",
+          "email": "ranojit.banerjee@heritageit.edu",
+          "qualification": "PhD (Submitted, MAKAUT), M.Tech (JU), B.Tech (WBUT)",
+          "experience": "10 Years"
+        },
+        {
+          "name": "Prof. Avik Ray",
+          "designation": "Assistant Professor",
+          "email": "avik.ray@heritageit.edu",
+          "qualification": "PhD (Pursuing, JU), M.Tech (IIEST, Shibpur), B.Tech(Kalyani Govt Engg College)",
+          "experience": "5 Years"
+        },
+        {
+          "name": "Prof. Ashoke Kumar Bandhopadhyay",
+          "designation": "Assistant Professor",
+          "email": "ashoke.kumarbandhopadhyay@heritageit.edu",
+          "qualification": "M.E.(J.U.)",
+          "experience": "0 Years"
+        }
+      ],
+      "technical_assistants": [
+        {
+          "name": "Mr. Arun Kumar De",
+          "designation": "Technical Assistant",
+          "email": "arunkumar.de@heritageit.edu",
+          "qualification": "D.M.E",
+          "experience": "13.6 Yrs"
+        },
+        {
+          "name": "Mr. Manoj Chatterjee",
+          "designation": "Technical Assistant",
+          "email": "manoj.chatterjee@heritageit.edu",
+          "qualification": "D.M.E",
+          "experience": "19.6 Yrs"
+        },
+        {
+          "name": "Ms. Moumita Koley",
+          "designation": "Technical Assistant",
+          "email": "moumita.koley@heritageit.edu",
+          "qualification": "D.M.E",
+          "experience": "13.6 Yrs"
+        },
+        {
+          "name": "Mr. Mrinmoy Mondal",
+          "designation": "Technical Assistant",
+          "email": "mrinmoy.mondal@heritageit.edu",
+          "qualification": "B.M.E (JU)",
+          "experience": "11 Yrs"
+        },
+        {
+          "name": "Mr. Rajib Khan",
+          "designation": "Technical Assistant",
+          "email": "rajib.khan@heritageit.edu",
+          "qualification": "B.M.E (JU)",
+          "experience": "12 Yrs"
+        },
+        {
+          "name": "Mr. Sudipta Goswami",
+          "designation": "Technical Assistant",
+          "email": "sudipta.goswami@heritageit.edu",
+          "qualification": "Dip. In Tools & Die Making",
+          "experience": "15.8 Yrs"
+        },
+        {
+          "name": "Mr. Sanat Chandra Basu",
+          "designation": "Technical Assistant",
+          "email": "sanatchandra.basu@heritageit.edu",
+          "qualification": "A.M.I.E",
+          "experience": "10.6 Yrs"
+        },
+        {
+          "name": "Mr. Anupam Biswas",
+          "designation": "Technical Assistant",
+          "email": "anupam.biswas@heritageit.edu",
+          "qualification": "D.M.E",
+          "experience": "14 Yrs"
+        },
+        {
+          "name": "Mr. Sudipta Datta",
+          "designation": "Technical Assistant",
+          "email": "sudipta.datta@heritageit.edu",
+          "qualification": "D.M.E",
+          "experience": "23.1 Yrs"
+        },
+        {
+          "name": "Mr. Subham Jana",
+          "designation": "Technical Assistant",
+          "email": "subham.jana@heritageit.edu",
+          "qualification": "Diploma in Mechanical Engineering",
+          "experience": "2.6 Yrs"
+        },
+        {
+          "name": "Mr. Shyam Chand De",
+          "designation": "Technical Assistant",
+          "email": "shyamchand.de@heritageit.edu",
+          "qualification": "B.M.E (JU)",
+          "experience": "9.6 Yrs"
+        },
+        {
+          "name": "Mr. Ritesh Roy",
+          "designation": "Technical Assistant",
+          "email": "ritesh.roy@heritageit.edu",
+          "qualification": "DME",
+          "experience": "9 Yrs"
+        },
+        {
+          "name": "Mr. Abhishek Das",
+          "designation": "Technical Assistant",
+          "email": "abhishekdas@heritageit.edu",
+          "qualification": "DME",
+          "experience": "10 Yrs"
+        },
+        {
+          "name": "Mr. Sayantan Rudra",
+          "designation": "Technical Assistant",
+          "email": "sayantan.rudra@heritageit.edu",
+          "qualification": "DME",
+          "experience": "5.7 Yrs"
+        },
+        {
+          "name": "Mr. Suprotim Chakraborty",
+          "designation": "Technical Assistant",
+          "email": "suprotim.chakraborty@heritageit.edu",
+          "qualification": "ITI in Fitting, Diploma in Tools & Die Making",
+          "experience": "11.6 Yrs"
+        }
+      ]
+    }
+  }
+}

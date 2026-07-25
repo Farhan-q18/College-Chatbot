@@ -92,6 +92,94 @@
       ]
     },
     {
+      "tag": "faculty",
+      "scope": "branch",
+      "patterns": [
+        "My faculty",
+        "Faculty",
+        "Faculty list",
+        "Who are my teachers",
+        "List of faculty",
+        "Faculty members",
+        "Teachers",
+        "My teachers",
+        "Who teaches me",
+        "Professors in my department",
+        "Department faculty",
+        "Show faculty",
+        "Faculty of my branch",
+        "Teaching staff",
+        "Who are the professors",
+        "Faculty details",
+        "Faculty contact",
+        "Faculty email",
+        "Email of faculty",
+        "Professor list",
+        "Give me faculty list",
+        "Tell me about my faculty",
+        "Faculty information",
+        "Staff list"
+      ],
+      "responses": [
+        "You can see the department faculty on the official page."
+      ]
+    },
+    {
+      "tag": "hod",
+      "scope": "branch",
+      "patterns": [
+        "Who is my HOD",
+        "HOD",
+        "Head of department",
+        "Who is the HOD",
+        "HOD name",
+        "HOD of my branch",
+        "Department head",
+        "Who is head of my department",
+        "HOD email",
+        "HOD contact",
+        "Tell me my HOD",
+        "Name of HOD",
+        "Who heads my department",
+        "HOD details",
+        "Head of the department name",
+        "Who is our HOD",
+        "My department head",
+        "HOD information"
+      ],
+      "responses": [
+        "You can find the head of department on the official page."
+      ]
+    },
+    {
+      "tag": "technical_assistant",
+      "scope": "branch",
+      "patterns": [
+        "Technical assistant",
+        "Technical assistants",
+        "TA list",
+        "Who are the technical assistants",
+        "Lab assistant",
+        "Lab assistants",
+        "Lab staff",
+        "Technical staff",
+        "Who runs the lab",
+        "Lab instructor",
+        "TA of my department",
+        "Technical assistant list",
+        "Technical assistant email",
+        "Show technical assistants",
+        "Lab technical staff",
+        "Who is the lab assistant",
+        "Technical assistant details",
+        "Support staff",
+        "Laboratory staff"
+      ],
+      "responses": [
+        "You can see the technical assistants on the official page."
+      ]
+    },
+    {
       "tag": "fees",
       "scope": "global",
       "patterns": [
