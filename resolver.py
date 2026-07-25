@@ -156,6 +156,14 @@ def _resolve_routine(dept, year):
     absolute = absolute_semester(year, sem)
 
     if not entry:
+        # "not yet released by the college" is different from "we haven't
+        # collected it" - only the second is worth sending a student to look for.
+        if CALENDAR.get("routine_status", {}).get(str(year)) == "not_published":
+            return (
+                "The Year %d routine hasn't been published by the college yet.\n"
+                "Once it's out it'll show up here, and on the official page: %s"
+                % (year, ROUTINE_FALLBACK)
+            )
         return (
             "I don't have the %s routine for Year %d, Semester %d (Sem %d overall) yet.\n"
             "You can check the official routine page: %s"

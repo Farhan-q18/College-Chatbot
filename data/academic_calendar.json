@@ -8,5 +8,16 @@
   ],
   "session": "2026-2027",
   "odd_semester": { "from": "07-01", "to": "12-31" },
-  "even_semester": { "from": "01-01", "to": "06-30" }
+  "even_semester": { "from": "01-01", "to": "06-30" },
+
+  "_routine_status_comment": [
+    "Years listed as not_published have no routine because the college has not",
+    "released one yet - distinct from a routine that exists but we have not",
+    "collected. Sending a student to the routines page for something that is not",
+    "there wastes their time, so the bot says so instead. Remove a year from",
+    "this list once its routine is published and the files are added."
+  ],
+  "routine_status": {
+    "1": "not_published"
+  }
 }
