@@ -4,7 +4,8 @@
     "extraction": "Core subjects parsed from the curriculum-structure tables. Elective options are recorded as slot names only - the PDFs present them as code blocks that do not parse reliably, so link to the page for the full option list.",
     "deep_link_format": "{syllabus_pdf}#page={syllabus_page}",
     "ambiguous_alias_note": "Codes flagged alias_needs_context collide with common English words; the resolver must require explicit context such as 'ME branch' rather than a loose substring match.",
-    "branch_count": 13
+    "branch_count": 13,
+    "routine_coverage": "Class routines are currently available for Year 2, Semester 1 only (session 2026-2027). Other year/semester combinations fall back to the official routines page. The PDFs are scans without a usable text layer, so they are served as documents rather than parsed into a schedule."
   },
   "departments": {
     "CSE": {
@@ -308,6 +309,17 @@
           ],
           "subjects_complete": false
         }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/CSE_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": true,
+            "scanned": true
+          }
+        }
       }
     },
     "CSE_AIML": {
@@ -589,6 +601,17 @@
             "Professional Elective-V"
           ],
           "subjects_complete": false
+        }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/CSE_AIML_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
         }
       }
     },
@@ -885,6 +908,17 @@
           ],
           "subjects_complete": false
         }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/CSE_DS_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
+        }
       }
     },
     "CSE_IOT": {
@@ -1180,6 +1214,17 @@
           ],
           "subjects_complete": false
         }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/CSE_IOT_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
+        }
       }
     },
     "CSBS": {
@@ -1471,6 +1516,17 @@
             "Professional Elective-V"
           ],
           "subjects_complete": false
+        }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/CSBS_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
         }
       }
     },
@@ -1772,6 +1828,17 @@
             "Professional Elective-IV"
           ],
           "subjects_complete": false
+        }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/IT_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
         }
       }
     },
@@ -2104,6 +2171,17 @@
           ],
           "subjects_complete": false
         }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/ECE_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": true,
+            "scanned": true
+          }
+        }
       }
     },
     "EE": {
@@ -2402,6 +2480,17 @@
             "Professional Elective-IV Transducers & Sensors Control Systems Design"
           ],
           "subjects_complete": false
+        }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/EE_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
         }
       }
     },
@@ -2731,6 +2820,17 @@
           ],
           "subjects_complete": false
         }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/AEIE_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
+        }
       }
     },
     "ME": {
@@ -3020,6 +3120,17 @@
             "Professional Elective-IV"
           ],
           "subjects_complete": false
+        }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/ME_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
         }
       }
     },
@@ -3327,6 +3438,17 @@
             "Professional Elective-V"
           ],
           "subjects_complete": false
+        }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/CE_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
         }
       }
     },
@@ -3642,6 +3764,17 @@
             "Professional Elective-V"
           ],
           "subjects_complete": false
+        }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/CHE_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
         }
       }
     },
@@ -3988,6 +4121,17 @@
             "Professional Elective-V"
           ],
           "subjects_complete": false
+        }
+      },
+      "routines": {
+        "2": {
+          "1": {
+            "pdf": "/static/routines/BT_Y2_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
         }
       }
     }

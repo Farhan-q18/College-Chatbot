@@ -1,0 +1,12 @@
+{
+  "_comment": [
+    "Decides which semester of a student's year is currently running, so the bot",
+    "can serve the right routine without being told. Within a year, semester 1 is",
+    "the odd absolute semester (1/3/5/7) and semester 2 is the even one (2/4/6/8).",
+    "Dates are MM-DD and both ends are inclusive. Adjust if Heritage's calendar",
+    "differs - e.g. if the odd semester starts mid-August, change odd.from."
+  ],
+  "session": "2026-2027",
+  "odd_semester": { "from": "07-01", "to": "12-31" },
+  "even_semester": { "from": "01-01", "to": "06-30" }
+}
