@@ -26,13 +26,21 @@ model.fit(X, labels)
 
 # Predict intent
 def predict_intent(user_input):
+    """Return (tag, confidence, margin).
+
+    `margin` is the gap to the runner-up class. With 15 intents the top
+    probability alone no longer separates real questions from off-topic ones -
+    both bottom out around 0.24 - but the margin does, so callers gate on both.
+    """
     X_test = vectorizer.transform([user_input])
-    probs = model.predict_proba(X_test)
-    
-    confidence = max(probs[0])
+    probs = model.predict_proba(X_test)[0]
+
+    order = sorted(probs, reverse=True)
+    confidence = order[0]
+    margin = order[0] - order[1] if len(order) > 1 else order[0]
     tag = model.predict(X_test)[0]
 
-    return tag, confidence
+    return tag, confidence, margin
 
 # Get response
 def get_response(tag):
@@ -45,5 +53,5 @@ def get_response(tag):
 if __name__ == "__main__":
     while True:
         msg = input("You: ")
-        tag, _ = predict_intent(msg)
+        tag, _, _ = predict_intent(msg)
         print("Bot:", get_response(tag))

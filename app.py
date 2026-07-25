@@ -1,7 +1,8 @@
-from flask import Flask, request, jsonify, render_template, send_file
+from flask import Flask, request, jsonify, render_template, send_from_directory
 from model import predict_intent, get_response
 from textblob import TextBlob
-from rapidfuzz import process
+from rapidfuzz import process, fuzz
+import resolver
 import json
 import os
 
@@ -9,12 +10,28 @@ import os
 with open("intents.json", "r", encoding="utf-8") as file:
     intents = json.load(file)
 
+INTENT_BY_TAG = {i["tag"]: i for i in intents["intents"]}
+
 # EXTRACT ALL PATTERNS
 all_patterns = []
 
 for intent in intents["intents"]:
     for pattern in intent["patterns"]:
         all_patterns.append(pattern.lower())
+
+# A reply needs both: enough probability on the winning intent, and enough of a
+# gap to the runner-up. With 15 intents the top probability alone overlaps
+# between real and off-topic questions (both bottom out near 0.24), so the
+# margin is what actually separates them.
+CONFIDENCE_THRESHOLD = 0.22
+MARGIN_THRESHOLD = 0.12
+
+# Fuzzy score needed before we rewrite a query as a training pattern. This is
+# deliberately high: at 70 an off-topic question like "where is the library"
+# was being rewritten to "what is the admission process for btech" and answered
+# confidently as an admission query.
+FUZZY_THRESHOLD = 88
+
 
 # TYPO CORRECTION FUNCTION
 def correct_sentence(sentence):
@@ -25,14 +42,39 @@ def correct_sentence(sentence):
     # FUZZY MATCHING
     match = process.extractOne(
         corrected.lower(),
-        all_patterns
+        all_patterns,
+        scorer=fuzz.token_sort_ratio,
     )
 
     # MATCH CONFIDENCE
-    if match and match[1] > 70:
+    if match and match[1] >= FUZZY_THRESHOLD:
         return match[0]
 
     return corrected
+
+
+def understood(confidence, margin):
+    return confidence >= CONFIDENCE_THRESHOLD and margin >= MARGIN_THRESHOLD
+
+
+def classify(message):
+    """Predict an intent, falling back to typo correction only when unsure.
+
+    Correction runs *after* a failed first attempt rather than on every message,
+    so a clearly understood question is never rewritten out from under itself.
+    """
+    tag, confidence, margin = predict_intent(message)
+    used = message
+
+    if not understood(confidence, margin):
+        corrected = correct_sentence(message)
+        if corrected.lower() != message.lower():
+            alt_tag, alt_confidence, alt_margin = predict_intent(corrected)
+            if alt_margin > margin:
+                tag, confidence, margin, used = alt_tag, alt_confidence, alt_margin, corrected
+
+    return tag, confidence, margin, used
+
 
 app = Flask(__name__)
 
@@ -44,46 +86,73 @@ def home():
 # 📄 PDF ROUTE
 @app.route("/get-fee-pdf")
 def get_fee_pdf():
-    return send_file(
-        "document_loaders/BTech_2025_2026.pdf",
+    return send_from_directory(
+        "document_loaders",
+        "BTech_2025_2026.pdf",
         as_attachment=True
     )
+
+# 🎓 BRANCH LIST (feeds the onboarding dropdown)
+@app.route("/branches")
+def branches():
+    return jsonify({"branches": resolver.branch_list()})
+
+# 🔎 PROFILE PARSER
+# Lets onboarding pre-fill from "I'm Farhan, 3rd year AIML" using the same
+# tested matcher the resolver uses, rather than a second copy of it in JS.
+@app.route("/parse-profile", methods=["POST"])
+def parse_profile_route():
+    payload = request.get_json(silent=True) or {}
+    text = payload.get("message")
+
+    if not isinstance(text, str):
+        return jsonify({"error": "A 'message' string is required."}), 400
+
+    return jsonify(resolver.parse_profile(text))
 
 # 💬 CHAT ROUTE
 @app.route("/chat", methods=["POST"])
 def chat():
 
-    # USER INPUT
-    user_input = request.json["message"]
+    payload = request.get_json(silent=True) or {}
+    user_input = payload.get("message")
 
-    # TYPO CORRECTION
-    user_input = correct_sentence(user_input)
+    if not isinstance(user_input, str) or not user_input.strip():
+        return jsonify({"error": "A non-empty 'message' is required."}), 400
 
-    print("Corrected Input:", user_input)
+    user_input = user_input.strip()
+
+    # {"branch": "CSE_AIML", "year": 3} - both optional
+    profile = payload.get("profile")
+    if not isinstance(profile, dict):
+        profile = {}
 
     # PREDICT INTENT
-    tag, confidence = predict_intent(user_input)
-
-    # DEBUG
-    print("User:", user_input)
-    print("Tag:", tag)
-    print("Confidence:", confidence)
+    tag, confidence, margin, used_input = classify(user_input)
 
     # LOW CONFIDENCE
-    if confidence < 0.3:
+    if not understood(confidence, margin):
+        return jsonify({
+            "response": get_response("fallback"),
+            "needs": None,
+        })
 
-        response = (
-            "Sorry, I didn't understand. "
-            "Try asking about admission, fees, "
-            "courses, routine, notices, login, etc."
-        )
+    # RESOLVE AGAINST THE STUDENT'S BRANCH AND YEAR
+    intent = INTENT_BY_TAG[tag]
 
-    # NORMAL RESPONSE
-    else:
+    response, needs = resolver.resolve(
+        tag,
+        intent.get("scope", "global"),
+        intent["responses"],
+        profile,
+        used_input,
+    )
 
-        response = get_response(tag)
-
-    return jsonify({"response": response})
+    return jsonify({
+        "response": response,
+        "needs": needs,
+        "intent": tag,
+    })
 
 # ▶ RUN APP
 if __name__ == "__main__":

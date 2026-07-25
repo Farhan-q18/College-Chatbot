@@ -132,7 +132,17 @@
         "Fees for lateral entry",
         "What is the fee for BTech lateral entry",
         "Fee for second year direct admission",
-        "Lateral entry admission fees"
+        "Lateral entry admission fees",
+        "Lateral entry fees",
+        "Lateral admission fee",
+        "Fee for lateral entry students",
+        "How much is lateral entry fee",
+        "Cost of lateral entry admission",
+        "Lateral entry BTech fees",
+        "Direct second year admission fee",
+        "Fees for diploma holders",
+        "Lateral entry fee details",
+        "What do lateral entry students pay"
       ],
       "responses": [
         "For lateral entry admissions, please refer to the fee details here: https://www.heritageit.edu/PDF/BriefInformationBTech2025_Lateral.pdf"
@@ -164,7 +174,13 @@
         "Period schedule",
         "Lecture timings",
         "Which classes today",
-        "Class routine pdf"
+        "Class routine pdf",
+        "When are my classes today",
+        "What are my classes",
+        "What classes do I have",
+        "Do I have class today",
+        "My schedule for today",
+        "Today's classes"
       ],
       "responses": [
         "The class routine and timetable for all departments are available on the official website. You can check it here: https://www.heritageit.edu/routines.aspx",
@@ -380,7 +396,25 @@
       "patterns": [
         "asdfgh",
         "random text",
-        "i dont understand"
+        "i dont understand",
+        "Where is the library",
+        "Is there a canteen",
+        "What is the wifi password",
+        "Who is the principal",
+        "How do I pay hostel dues",
+        "Hostel facilities",
+        "Can I get a locker",
+        "How to join football club",
+        "What time does the gym open",
+        "Weather today",
+        "Tell me a joke",
+        "Sports facilities in college",
+        "Bus route to college",
+        "Is there a medical room",
+        "Cafeteria timings",
+        "Placement statistics",
+        "Who is my class teacher",
+        "How to apply for a bonafide certificate"
       ],
       "responses": [
         "I’m sorry, I couldn’t understand your query. Please try rephrasing your question or ask about admission, fees, courses, routine, notices, or login.",

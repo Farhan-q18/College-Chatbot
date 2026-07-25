@@ -1,0 +1,10 @@
+{
+  "_comment": [
+    "Exam windows drive the `exam_routine` intent. While today's date falls inside",
+    "a window the bot hands out that window's routine_url; otherwise it says no exam",
+    "is running and points at the next one. Dates are ISO (YYYY-MM-DD), end inclusive.",
+    "Fill this in from the official exam notice - the list below is empty on purpose,",
+    "so the bot degrades to the notice board rather than announcing invented dates."
+  ],
+  "windows": []
+}

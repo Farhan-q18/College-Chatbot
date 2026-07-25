@@ -138,6 +138,7 @@
 
     .header-info {
         flex: 1;
+        min-width: 0;
     }
 
     .header-title {
@@ -174,6 +175,27 @@
         font-size: 12px;
         font-weight: 500;
     }
+
+    /* ── Profile pill (branch + year, click to change) ── */
+    .profile-pill {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.22);
+        border: 1px solid rgba(255,255,255,0.22);
+        color: #fff;
+        font-size: 11.5px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.2s, transform 0.15s;
+    }
+
+    .profile-pill.visible { display: flex; }
+    .profile-pill:hover   { background: rgba(0,0,0,0.34); transform: translateY(-1px); }
 
     /* ── Chat box ── */
     .chat-box {
@@ -238,6 +260,7 @@
         font-weight: 400;
         color: #e2e8f0;
         word-break: break-word;
+        white-space: pre-wrap;
     }
 
     /* User message */
@@ -279,6 +302,51 @@
         0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
         30%            { transform: translateY(-6px); opacity: 1; }
     }
+
+    /* ── Pickers (year chips / branch select) ── */
+    .picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .chip {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(99, 102, 241, 0.45);
+        background: rgba(99, 102, 241, 0.14);
+        color: #c7d2fe;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background 0.18s, transform 0.15s, color 0.18s;
+    }
+
+    .chip:hover {
+        background: rgba(99, 102, 241, 0.32);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .picker.done { opacity: 0.45; pointer-events: none; }
+
+    select.branch-select {
+        width: 100%;
+        margin-top: 10px;
+        padding: 11px 13px;
+        border-radius: 13px;
+        border: 1px solid rgba(99, 102, 241, 0.45);
+        background: #0f172a;
+        color: #e2e8f0;
+        font-size: 13.5px;
+        font-family: inherit;
+        cursor: pointer;
+        outline: none;
+    }
+
+    select.branch-select:focus { border-color: rgba(99, 102, 241, 0.9); }
 
     /* ── Input area ── */
     .input-area {
@@ -345,18 +413,24 @@
         transition: background 0.2s;
     }
 
-    .send-btn:hover {
+    .send-btn:hover:not(:disabled) {
         transform: scale(1.06) translateY(-1px);
         box-shadow: 0 8px 24px rgba(99, 102, 241, 0.55);
     }
 
-    .send-btn:hover::before {
+    .send-btn:hover:not(:disabled)::before {
         background: rgba(255,255,255,0.08);
     }
 
-    .send-btn:active {
+    .send-btn:active:not(:disabled) {
         transform: scale(0.94);
         box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    }
+
+    .send-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        box-shadow: none;
     }
 
     /* ── Links ── */
@@ -406,21 +480,14 @@
                 <span class="status-text">Online &amp; Ready</span>
             </div>
         </div>
+        <button class="profile-pill" id="profilePill" title="Change branch or year"></button>
     </div>
 
-    <div class="chat-box" id="chatBox">
-        <div class="message-row">
-            <div class="bot-icon">🤖</div>
-            <div class="message">
-                👋 Hi, I am your HITK Chatbot.<br><br>
-                Before we begin, may I know your name?
-            </div>
-        </div>
-    </div>
+    <div class="chat-box" id="chatBox"></div>
 
     <div class="input-area">
         <div class="input-wrapper">
-            <input type="text" id="msg" placeholder="Type your message...">
+            <input type="text" id="msg" placeholder="Type your message..." autocomplete="off">
         </div>
         <button onclick="send()" class="send-btn" id="sendBtn" aria-label="Send message">
             ➤
@@ -431,182 +498,362 @@
 
 <script>
 
-let userName = "";
+const STORE_KEY = "hitk_profile";
+const YEAR_LABELS = { 1: "1st Year", 2: "2nd Year", 3: "3rd Year", 4: "4th Year" };
 
-function addMessage(content, isUser) {
-    let chatBox = document.getElementById("chatBox");
-    let row = document.createElement("div");
+let profile = loadProfile();
+let stage = "name";          // name -> year -> branch -> ready
+let branchCache = null;
+let busy = false;
+
+/* ---------- storage ---------- */
+
+function loadProfile() {
+    try {
+        const raw = localStorage.getItem(STORE_KEY);
+        const p = raw ? JSON.parse(raw) : {};
+        return { name: p.name || "", branch: p.branch || null, year: p.year || null };
+    } catch (e) {
+        return { name: "", branch: null, year: null };
+    }
+}
+
+function saveProfile() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(profile)); } catch (e) {}
+    renderPill();
+}
+
+/* ---------- rendering ---------- */
+
+function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+    ));
+}
+
+// Escape first, then linkify — so bot text can never inject markup.
+function renderBotHtml(text) {
+    return escapeHtml(text).replace(
+        /(https?:\/\/[^\s<]+|\/static\/[^\s<]+)/g,
+        m => '<a href="' + m + '" target="_blank" rel="noopener">📄 Open</a>'
+    );
+}
+
+function addBot(text) {
+    return appendRow(false, row => {
+        const bubble = document.createElement("div");
+        bubble.className = "message";
+        bubble.innerHTML = renderBotHtml(text);
+        row.appendChild(bubble);
+        return bubble;
+    });
+}
+
+function addUser(text) {
+    return appendRow(true, row => {
+        const bubble = document.createElement("div");
+        bubble.className = "message";
+        bubble.textContent = text;          // never innerHTML for user input
+        row.appendChild(bubble);
+        return bubble;
+    });
+}
+
+function appendRow(isUser, build) {
+    const chatBox = document.getElementById("chatBox");
+    const row = document.createElement("div");
     row.className = "message-row" + (isUser ? " user-row" : "");
 
     if (!isUser) {
-        let icon = document.createElement("div");
+        const icon = document.createElement("div");
         icon.className = "bot-icon";
         icon.textContent = "🤖";
         row.appendChild(icon);
     }
 
-    let bubble = document.createElement("div");
-    bubble.className = "message";
-    bubble.innerHTML = content;
-    row.appendChild(bubble);
-
+    const bubble = build(row);
     chatBox.appendChild(row);
     chatBox.scrollTop = chatBox.scrollHeight;
     return bubble;
 }
 
 function addTypingIndicator() {
-    let chatBox = document.getElementById("chatBox");
-    let row = document.createElement("div");
+    const chatBox = document.getElementById("chatBox");
+    const row = document.createElement("div");
     row.className = "message-row";
     row.id = "typingRow";
 
-    let icon = document.createElement("div");
+    const icon = document.createElement("div");
     icon.className = "bot-icon";
     icon.textContent = "🤖";
     row.appendChild(icon);
 
-    let bubble = document.createElement("div");
+    const bubble = document.createElement("div");
     bubble.className = "message";
     bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
     row.appendChild(bubble);
 
     chatBox.appendChild(row);
     chatBox.scrollTop = chatBox.scrollHeight;
-    return bubble;
 }
 
 function removeTypingIndicator() {
-    let el = document.getElementById("typingRow");
+    const el = document.getElementById("typingRow");
     if (el) el.remove();
 }
 
-function send() {
+function renderPill() {
+    const pill = document.getElementById("profilePill");
+    if (profile.branch && profile.year) {
+        const b = (branchCache || []).find(x => x.code === profile.branch);
+        pill.textContent = YEAR_LABELS[profile.year] + " · " + (b ? b.short : profile.branch) + " ⌄";
+        pill.classList.add("visible");
+    } else {
+        pill.classList.remove("visible");
+    }
+}
 
-    let msgInput = document.getElementById("msg");
-    let msg = msgInput.value.trim();
+function setBusy(v) {
+    busy = v;
+    document.getElementById("sendBtn").disabled = v;
+}
 
-    if (!msg) return;
+/* ---------- onboarding ---------- */
 
-    addMessage(msg, true);
+function askYear() {
+    stage = "year";
+    const bubble = addBot("Which year are you in?");
+    const picker = document.createElement("div");
+    picker.className = "picker";
 
-    // INVALID NAMES
-    const invalidNames = ["hi", "hello", "hey", "yo"];
+    [1, 2, 3, 4].forEach(y => {
+        const chip = document.createElement("button");
+        chip.className = "chip";
+        chip.textContent = YEAR_LABELS[y];
+        chip.onclick = () => {
+            picker.classList.add("done");
+            addUser(YEAR_LABELS[y]);
+            profile.year = y;
+            saveProfile();
+            advance();
+        };
+        picker.appendChild(chip);
+    });
 
-    // NAME LOGIC
-    if (userName === "") {
+    bubble.appendChild(picker);
+}
 
-        let typingBubble = addTypingIndicator();
+function askBranch() {
+    stage = "branch";
+    const bubble = addBot("And which branch?");
 
-        setTimeout(() => {
+    fetchBranches().then(list => {
+        const sel = document.createElement("select");
+        sel.className = "branch-select";
 
-            removeTypingIndicator();
+        const ph = document.createElement("option");
+        ph.textContent = "— Select your branch —";
+        ph.value = "";
+        sel.appendChild(ph);
 
-            if (invalidNames.includes(msg.toLowerCase())) {
+        list.forEach(b => {
+            const opt = document.createElement("option");
+            opt.value = b.code;
+            opt.textContent = b.name;
+            sel.appendChild(opt);
+        });
 
-                addMessage(`
-                    😊 I didn't catch your name.<br>
-                    Please tell me your name to continue.
-                `, false);
+        sel.onchange = () => {
+            if (!sel.value) return;
+            const picked = list.find(b => b.code === sel.value);
+            sel.disabled = true;
+            addUser(picked.name);
+            profile.branch = sel.value;
+            saveProfile();
+            advance();
+        };
 
-            } else {
+        bubble.appendChild(sel);
+    }).catch(() => {
+        addBot("I couldn't load the branch list. Please refresh and try again.");
+    });
+}
 
-                let lowerMsg = msg.toLowerCase();
+function fetchBranches() {
+    if (branchCache) return Promise.resolve(branchCache);
+    return fetch("/branches")
+        .then(r => r.json())
+        .then(d => { branchCache = d.branches; return branchCache; });
+}
 
-                if (lowerMsg.includes("my name is")) {
-                    userName = msg.split("my name is")[1].trim();
-                }
-                else if (lowerMsg.includes("i am")) {
-                    userName = msg.split("i am")[1].trim();
-                }
-                else {
-                    userName = msg;
-                }
+function advance() {
+    if (!profile.year)   { askYear();   return; }
+    if (!profile.branch) { askBranch(); return; }
+    ready();
+}
 
-                // CLEAN NAME
-                userName = userName.replace(/[^a-zA-Z ]/g, "").trim();
+function ready() {
+    stage = "ready";
+    saveProfile();
+    const b = (branchCache || []).find(x => x.code === profile.branch);
+    const label = b ? b.name : profile.branch;
 
-                // CAPITALIZE
-                userName = userName.charAt(0).toUpperCase() + userName.slice(1);
+    addBot(
+        "All set" + (profile.name ? ", " + profile.name : "") + " — " +
+        YEAR_LABELS[profile.year] + ", " + label + ".\n\n" +
+        "I can help with:\n" +
+        "📘 Syllabus\n📚 Subjects\n📅 Class routine\n📝 Exam routine\n" +
+        "💰 Fees\n📢 Notices\n🎓 Student portal\n🏖️ Holiday list\n\n" +
+        "What do you need?"
+    );
+}
 
-                addMessage(`
-                    Nice to meet you, <b>${userName}</b> 👋<br><br>
+function extractName(text) {
+    let name = text;
+    const lower = text.toLowerCase();
 
-                    I can assist you with:<br><br>
+    if (lower.includes("my name is")) {
+        name = text.slice(lower.indexOf("my name is") + 10);
+    } else if (lower.includes("i am")) {
+        name = text.slice(lower.indexOf("i am") + 4);
+    } else if (lower.includes("i'm")) {
+        name = text.slice(lower.indexOf("i'm") + 3);
+    }
 
-                    📌 Admission<br>
-                    💰 Fees<br>
-                    📚 Courses<br>
-                    📅 Routine<br>
-                    📢 Notices<br>
-                    🎓 Student Portal<br>
-                    🏖️ Holiday List<br>
-                    🗓️ Academic Calendar 2026<br><br>
+    // strip the branch/year part of "Farhan from 3rd year AIML"
+    name = name.split(/\bfrom\b|,/i)[0];
+    name = name.replace(/\b\d(st|nd|rd|th)?\s*year\b/gi, "");
+    name = name.replace(/[^a-zA-Z ]/g, "").trim();
 
-                    How can I help you today?
-                `, false);
-            }
+    if (!name) return "";
+    return name.charAt(0).toUpperCase() + name.slice(1);
+}
 
-        }, 800);
+function handleName(text) {
+    const invalid = ["hi", "hello", "hey", "yo", "hii", "hlo"];
 
-        msgInput.value = "";
+    if (invalid.includes(text.toLowerCase().trim())) {
+        addBot("😊 I didn't catch your name. Please tell me your name to continue.");
         return;
     }
 
-    // BOT TYPING
-    addTypingIndicator();
+    profile.name = extractName(text) || "there";
 
-    // FETCH CHATBOT RESPONSE
-    fetch("/chat", {
-
+    // reuse the server's parser so "3rd year AIML" pre-fills the pickers
+    fetch("/parse-profile", {
         method: "POST",
-
-        headers: {
-            "Content-Type": "application/json"
-        },
-
-        body: JSON.stringify({
-            message: msg
-        })
-
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text })
     })
-
-    .then(res => res.json())
-
-    .then(data => {
-
-        removeTypingIndicator();
-
-        let response = data.response;
-
-        // LINK SUPPORT
-        if (response.includes("http")) {
-
-            response = response.replace(
-                /(https?:\/\/[^\s]+)/g,
-                '<a href="$1" target="_blank">📄 Open Link</a>'
-            );
-        }
-
-        // PERSONALIZED RESPONSE
-        addMessage(`
-            👤 <b>${userName}</b>,<br>
-            ${response}
-        `, false);
+    .then(r => r.json())
+    .then(d => {
+        if (d.branch) profile.branch = d.branch;
+        if (d.year)   profile.year   = d.year;
+        saveProfile();
+        addBot("Nice to meet you, " + profile.name + " 👋");
+        return fetchBranches().catch(() => null);
+    })
+    .then(() => advance())
+    .catch(() => {
+        addBot("Nice to meet you, " + profile.name + " 👋");
+        advance();
     });
-
-    msgInput.value = "";
 }
 
-// ENTER KEY SUPPORT
-document.getElementById("msg").addEventListener("keypress", function(e) {
+/* ---------- chat ---------- */
 
-    if (e.key === "Enter") {
-        send();
+function sendChat(text) {
+    addTypingIndicator();
+    setBusy(true);
+
+    fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            message: text,
+            profile: { branch: profile.branch, year: profile.year }
+        })
+    })
+    .then(res => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+    })
+    .then(data => {
+        removeTypingIndicator();
+        setBusy(false);
+        addBot(data.response);
+
+        // the resolver needs a slot we don't have yet
+        if (data.needs === "branch") askBranch();
+        else if (data.needs === "year") askYear();
+    })
+    .catch(() => {
+        removeTypingIndicator();
+        setBusy(false);
+        addBot("⚠️ I couldn't reach the server. Please check your connection and try again.");
+    });
+}
+
+function send() {
+    if (busy) return;
+
+    const input = document.getElementById("msg");
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = "";
+    addUser(text);
+
+    if (stage === "name") {
+        handleName(text);
+        return;
     }
+
+    // mid-onboarding the pickers are the way to answer
+    if (stage === "year" || stage === "branch") {
+        addBot("Please pick an option above so I can set up your profile.");
+        return;
+    }
+
+    sendChat(text);
+}
+
+/* ---------- boot ---------- */
+
+document.getElementById("profilePill").onclick = () => {
+    profile.branch = null;
+    profile.year = null;
+    saveProfile();
+    addBot("Sure — let's update your details.");
+    advance();
+};
+
+document.getElementById("msg").addEventListener("keydown", e => {
+    if (e.key === "Enter") send();
 });
 
-// AUTO FOCUS
+(function boot() {
+    fetchBranches().catch(() => null).then(() => {
+        renderPill();
+
+        if (profile.name && profile.branch && profile.year) {
+            stage = "ready";
+            const b = (branchCache || []).find(x => x.code === profile.branch);
+            addBot(
+                "👋 Welcome back, " + profile.name + "!\n" +
+                YEAR_LABELS[profile.year] + " · " + (b ? b.name : profile.branch) + "\n\n" +
+                "Ask me about syllabus, subjects, routine, fees, notices and more.\n" +
+                "Tap the badge above to change your branch or year."
+            );
+        } else if (profile.name) {
+            addBot("👋 Welcome back, " + profile.name + "!");
+            advance();
+        } else {
+            addBot("👋 Hi, I am your HITK Chatbot.\n\nBefore we begin, may I know your name?");
+        }
+    });
+})();
+
 document.getElementById("msg").focus();
 
 </script>
