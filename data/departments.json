@@ -5,7 +5,7 @@
     "deep_link_format": "{syllabus_pdf}#page={syllabus_page}",
     "ambiguous_alias_note": "Codes flagged alias_needs_context collide with common English words; the resolver must require explicit context such as 'ME branch' rather than a loose substring match.",
     "branch_count": 13,
-    "routine_coverage": "Class routines available for year(s) 2, 3, semester 1 (session 2026-2027). Other year/semester combinations fall back to the official routines page. The PDFs are scans without a usable text layer, so they are served as documents rather than parsed into a schedule."
+    "routine_coverage": "Class routines available for year(s) 2, 3, 4, semester 1 (session 2026-2027). Other year/semester combinations fall back to the official routines page. The PDFs are scans without a usable text layer, so they are served as documents rather than parsed into a schedule."
   },
   "departments": {
     "CSE": {
@@ -328,6 +328,15 @@
             "multi_section": true,
             "scanned": true
           }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/CSE_Y4_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": true,
+            "scanned": true
+          }
         }
       }
     },
@@ -625,6 +634,15 @@
         "3": {
           "1": {
             "pdf": "/static/routines/CSE_AIML_Y3_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/CSE_AIML_Y4_S1.pdf",
             "session": "2026-2027",
             "effective_from": "2026-07-20",
             "multi_section": false,
@@ -945,6 +963,15 @@
             "multi_section": false,
             "scanned": true
           }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/CSE_DS_Y4_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
         }
       }
     },
@@ -1260,6 +1287,15 @@
             "multi_section": false,
             "scanned": true
           }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/CSE_IOT_Y4_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
         }
       }
     },
@@ -1567,6 +1603,15 @@
         "3": {
           "1": {
             "pdf": "/static/routines/CSBS_Y3_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/CSBS_Y4_S1.pdf",
             "session": "2026-2027",
             "effective_from": "2026-07-20",
             "multi_section": false,
@@ -1888,6 +1933,15 @@
         "3": {
           "1": {
             "pdf": "/static/routines/IT_Y3_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/IT_Y4_S1.pdf",
             "session": "2026-2027",
             "effective_from": "2026-07-20",
             "multi_section": false,
@@ -2244,6 +2298,15 @@
             "multi_section": true,
             "scanned": true
           }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/ECE_Y4_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": true,
+            "scanned": true
+          }
         }
       }
     },
@@ -2558,6 +2621,15 @@
         "3": {
           "1": {
             "pdf": "/static/routines/EE_Y3_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/EE_Y4_S1.pdf",
             "session": "2026-2027",
             "effective_from": "2026-07-20",
             "multi_section": false,
@@ -2911,6 +2983,15 @@
             "multi_section": false,
             "scanned": true
           }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/AEIE_Y4_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
         }
       }
     },
@@ -3216,6 +3297,15 @@
         "3": {
           "1": {
             "pdf": "/static/routines/ME_Y3_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/ME_Y4_S1.pdf",
             "session": "2026-2027",
             "effective_from": "2026-07-20",
             "multi_section": false,
@@ -3543,6 +3633,15 @@
         "3": {
           "1": {
             "pdf": "/static/routines/CE_Y3_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/CE_Y4_S1.pdf",
             "session": "2026-2027",
             "effective_from": "2026-07-20",
             "multi_section": false,
@@ -3878,6 +3977,15 @@
         "3": {
           "1": {
             "pdf": "/static/routines/CHE_Y3_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/CHE_Y4_S1.pdf",
             "session": "2026-2027",
             "effective_from": "2026-07-20",
             "multi_section": false,
@@ -4244,6 +4352,15 @@
         "3": {
           "1": {
             "pdf": "/static/routines/BT_Y3_S1.pdf",
+            "session": "2026-2027",
+            "effective_from": "2026-07-20",
+            "multi_section": false,
+            "scanned": true
+          }
+        },
+        "4": {
+          "1": {
+            "pdf": "/static/routines/BT_Y4_S1.pdf",
             "session": "2026-2027",
             "effective_from": "2026-07-20",
             "multi_section": false,
