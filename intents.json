@@ -25,7 +25,15 @@
         "Can I apply now",
         "Admission information",
         "Btech admission",
-        "Admission in Btech"
+        "Admission in Btech",
+        "How to get in",
+        "Want to join",
+        "Admission last date",
+        "When can I apply",
+        "Joining process",
+        "How do I get admitted",
+        "Admission open or not",
+        "Apply online"
       ],
       "responses": [
         "For admission-related queries, please refer to the official brochure: https://www.heritageit.edu/PDF/BTech_2025_2026.pdf or contact the college at 9830201234 / (033) 6627 0623."
@@ -54,7 +62,14 @@
         "Tell me about courses",
         "Degree programs available",
         "Courses list of college",
-        "Branches in BTech"
+        "Branches in BTech",
+        "What branches",
+        "Which streams",
+        "List of departments",
+        "What can I study",
+        "Branch list",
+        "Available streams",
+        "Which departments are there"
       ],
       "responses": [
         "The college offers 13 B.Tech programmes:\n• Applied Electronics & Instrumentation Engineering\n• Biotechnology\n• CSE (Artificial Intelligence & Machine Learning)\n• CSE (Data Science)\n• CSE (Internet of Things & Cyber Security including Blockchain Technology)\n• Chemical Engineering\n• Civil Engineering\n• Computer Science & Business Systems\n• Computer Science & Engineering\n• Electrical Engineering\n• Electronics & Communication Engineering\n• Information Technology\n• Mechanical Engineering",
@@ -84,7 +99,14 @@
         "College support contact",
         "Contact office details",
         "Help desk contact",
-        "Administration contact"
+        "Administration contact",
+        "Phone number",
+        "How to call",
+        "College number",
+        "Reach out to college",
+        "Give contact",
+        "Office number",
+        "Whom to contact"
       ],
       "responses": [
         "You can contact the college through the official website: https://www.heritageit.edu/ or call the helpdesk at 9830201234 / (033) 6627 0623.",
@@ -118,7 +140,21 @@
         "Give me faculty list",
         "Tell me about my faculty",
         "Faculty information",
-        "Staff list"
+        "Staff list",
+        "Professors",
+        "Teacher list",
+        "Who teaches",
+        "Who teaches us",
+        "Teachers name",
+        "Professor names",
+        "Faculty contact number",
+        "Faculty mail id",
+        "Sir madam list",
+        "Our teachers",
+        "Faculty of my department",
+        "Give teacher details",
+        "Staff details",
+        "Which professors are there"
       ],
       "responses": [
         "You can see the department faculty on the official page."
@@ -145,7 +181,16 @@
         "Head of the department name",
         "Who is our HOD",
         "My department head",
-        "HOD information"
+        "HOD information",
+        "Head sir",
+        "HOD sir",
+        "Who is HOD sir",
+        "HOD mail id",
+        "HOD contact number",
+        "Head of dept",
+        "Our HOD",
+        "Department head name",
+        "Who is our head"
       ],
       "responses": [
         "You can find the head of department on the official page."
@@ -173,7 +218,16 @@
         "Who is the lab assistant",
         "Technical assistant details",
         "Support staff",
-        "Laboratory staff"
+        "Laboratory staff",
+        "Lab staff name",
+        "Lab assistant name",
+        "TA",
+        "Lab in charge",
+        "Who helps in lab",
+        "Lab technician",
+        "Lab attendant",
+        "Technical staff contact",
+        "TA email"
       ],
       "responses": [
         "You can see the technical assistants on the official page."
@@ -206,7 +260,19 @@
         "Fee details for Biotechnology",
         "Fees for Chemical Engineering",
         "Is fee same for all branches",
-        "Branch wise fee structure"
+        "Branch wise fee structure",
+        "Payment",
+        "How much do I pay",
+        "College cost",
+        "Fee amount",
+        "Tuition cost",
+        "How much money",
+        "Fee payment",
+        "How much to pay",
+        "Total cost of course",
+        "College fee amount",
+        "What is the course fee",
+        "Fee for the course"
       ],
       "responses": [
         "You can view the detailed B.Tech fee structure here for all branches : https://www.heritageit.edu/PDF/BTech_2025_2026.pdf"
@@ -230,7 +296,10 @@
         "Direct second year admission fee",
         "Fees for diploma holders",
         "Lateral entry fee details",
-        "What do lateral entry students pay"
+        "What do lateral entry students pay",
+        "Lateral fees",
+        "Lateral entry cost",
+        "Diploma lateral fees"
       ],
       "responses": [
         "For lateral entry admissions, please refer to the fee details here: https://www.heritageit.edu/PDF/BriefInformationBTech2025_Lateral.pdf"
@@ -268,7 +337,21 @@
         "What classes do I have",
         "Do I have class today",
         "My schedule for today",
-        "Today's classes"
+        "Today's classes",
+        "Time table",
+        "Time-table",
+        "My schedule",
+        "Daily schedule",
+        "Class schedule",
+        "What time is my class",
+        "Period routine",
+        "Lecture timing",
+        "Class chart",
+        "Tomorrow's classes",
+        "Routine of my branch",
+        "Show me the timetable",
+        "Class list today",
+        "At what time classes start"
       ],
       "responses": [
         "The class routine and timetable for all departments are available on the official website. You can check it here: https://www.heritageit.edu/routines.aspx",
@@ -302,7 +385,21 @@
         "Syllabus for my year",
         "Give syllabus link",
         "Send me syllabus",
-        "Syllabus document"
+        "Syllabus document",
+        "Course content",
+        "Course outline",
+        "Syllabus link",
+        "Share the syllabus",
+        "Send syllabus",
+        "Need syllabus",
+        "I want syllabus",
+        "What topics are there",
+        "Topics covered in my course",
+        "Syllabus of my semester",
+        "Detailed syllabus of my branch",
+        "Where to get syllabus",
+        "Study material list",
+        "Course plan"
       ],
       "responses": [
         "📘 {branch_name} — Year {year} syllabus begins on page {page}.\n{syllabus_url}"
@@ -334,7 +431,21 @@
         "How many subjects do I have",
         "Elective subjects",
         "Papers this semester",
-        "Subjects in my semester"
+        "Subjects in my semester",
+        "Papers",
+        "My papers",
+        "What do I study",
+        "What will I learn",
+        "How many papers do I have",
+        "Which subjects this semester",
+        "Subject names of my year",
+        "What am I studying",
+        "My courses",
+        "Courses this semester",
+        "What are we studying",
+        "Paper list",
+        "Subject wise list",
+        "Which papers this sem"
       ],
       "responses": [
         "📚 Year {year} subjects for {branch_name}:\n{subject_list}\n\n{elective_note}\n{syllabus_url}"
@@ -353,7 +464,15 @@
         "How can I login to portal",
         "Student login page",
         "Access student dashboard",
-        "Open student portal"
+        "Open student portal",
+        "Portal",
+        "Login",
+        "Student portal link",
+        "ERP login",
+        "Sign in",
+        "How to open portal",
+        "Portal link",
+        "Login link"
       ],
       "responses": [
         "You can access the student portal using the following link: https://theheritage.ac.in/LoginStudent.aspx",
@@ -379,7 +498,14 @@
         "Notice for college",
         "Show notices",
         "Any new notice",
-        "Announcements"
+        "Announcements",
+        "Any notice",
+        "New update",
+        "Latest update",
+        "Circular",
+        "Any announcement",
+        "Notice board",
+        "What's new"
       ],
       "responses": [
         "You can check the latest notices and announcements on the official notice board here: https://www.heritageit.edu/Notice.aspx",
@@ -400,7 +526,17 @@
         "Exam calendar",
         "Time table for exams",
         "When is my exam",
-        "What is the exam routine"
+        "What is the exam routine",
+        "Exam time table",
+        "Exam schedule pdf",
+        "Sem exam date",
+        "End sem dates",
+        "Mid sem dates",
+        "Examination schedule",
+        "Exam program",
+        "Exam date sheet",
+        "When do exams start",
+        "Test schedule"
       ],
       "responses": [
         "The examination timetable is published on the official website. You can access it here: https://www.heritageit.edu/NoticePDF/62389375Not270426.pdf",
@@ -430,7 +566,12 @@
         "Does college have anti ragging policy",
         "What are consequences of ragging",
         "Is ragging banned",
-        "How safe is college from ragging"
+        "How safe is college from ragging",
+        "Ragging",
+        "Ragging complaint",
+        "Report ragging",
+        "Ragging helpline",
+        "Is ragging there"
       ],
       "responses": [
         "The college strictly follows anti-ragging regulations as per government norms. Ragging is strictly prohibited, and strict disciplinary action is taken against offenders.",
@@ -450,7 +591,14 @@
         "academic holiday list",
         "official holiday calendar",
         "semester holidays",
-        "holiday schedule"
+        "holiday schedule",
+        "Holidays",
+        "When is the next holiday",
+        "Next holiday",
+        "Leave list",
+        "Vacation list",
+        "Puja holidays",
+        "Are there holidays"
       ],
       "responses": [
         "You can download the official holiday list here: https://www.heritageit.edu/PDF/HIT_HolidayList2026.pdf"
@@ -472,7 +620,13 @@
         "Important academic dates",
         "College academic schedule",
         "University calendar",
-        "Show academic calendar"
+        "Show academic calendar",
+        "Calendar",
+        "Important dates",
+        "When does semester start",
+        "When does session start",
+        "Semester start date",
+        "Academic dates"
       ],
       "responses": [
         "You can view the official Academic Calendar 2026 here: https://www.heritageit.edu/PDF/AcademicCalendar_2025-2026.pdf"
@@ -502,7 +656,19 @@
         "Cafeteria timings",
         "Placement statistics",
         "Who is my class teacher",
-        "How to apply for a bonafide certificate"
+        "How to apply for a bonafide certificate",
+        "How much does parking cost",
+        "Parking charges",
+        "Hostel rent",
+        "Canteen prices",
+        "Cost of hostel",
+        "Laundry charges",
+        "Where do I buy a lab coat",
+        "Lab coat",
+        "Where to buy lab manual",
+        "Lab record book",
+        "Where to buy books",
+        "Stationery shop"
       ],
       "responses": [
         "Sorry, I could not understand that. You can ask me about syllabus, subjects, class routine, exam routine, faculty, HOD, technical assistants, fees, notices, holidays, the academic calendar or the student portal.",
