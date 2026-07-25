@@ -159,8 +159,19 @@ if __name__ == "__main__":
 
     port = int(os.environ.get("PORT", 5000))
 
+    # Debug mode serves Werkzeug's interactive console on any unhandled error,
+    # which executes Python on this machine. Off unless explicitly asked for:
+    #   FLASK_DEBUG=1 python app.py
+    debug = os.environ.get("FLASK_DEBUG", "").lower() in ("1", "true", "yes")
+
+    # Bind to this machine only. Deployments set HOST=0.0.0.0 deliberately.
+    host = os.environ.get("HOST", "127.0.0.1")
+
+    if debug and host != "127.0.0.1":
+        print("WARNING: debug mode is reachable from the network on %s" % host)
+
     app.run(
-        host="0.0.0.0",
+        host=host,
         port=port,
-        debug=True
+        debug=debug
     )
