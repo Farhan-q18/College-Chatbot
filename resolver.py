@@ -30,6 +30,15 @@ if os.path.exists(_FAC_PATH):
 else:
     FACULTY = {}
 
+_HOL_PATH = os.path.join(BASE, "data", "holidays.json")
+if os.path.exists(_HOL_PATH):
+    with io.open(_HOL_PATH, encoding="utf-8") as fh:
+        _HOL_DOC = json.load(fh)
+    HOLIDAYS = _HOL_DOC["holidays"]
+    HOLIDAY_PDF = _HOL_DOC["_meta"]["source_pdf"]
+else:
+    HOLIDAYS, HOLIDAY_PDF = [], ""
+
 _CAL_PATH = os.path.join(BASE, "data", "academic_calendar.json")
 if os.path.exists(_CAL_PATH):
     with io.open(_CAL_PATH, encoding="utf-8") as fh:
@@ -187,6 +196,108 @@ def _resolve_hod(dept_code):
     return "The HOD isn't marked for %s. Full staff list: %s" % (short, dept["source"])
 
 
+MONTHS = {
+    "january": 1, "jan": 1, "february": 2, "feb": 2, "march": 3, "mar": 3,
+    "april": 4, "apr": 4, "may": 5, "june": 6, "jun": 6, "july": 7, "jul": 7,
+    "august": 8, "aug": 8, "september": 9, "sep": 9, "sept": 9,
+    "october": 10, "oct": 10, "november": 11, "nov": 11, "december": 12, "dec": 12,
+}
+
+
+def _fmt_holiday(h, today=None):
+    """'Durga Puja & Lakshmi Puja — 17–25 October (5 days off)'"""
+    start = date.fromisoformat(h["start"])
+    end = date.fromisoformat(h["end"])
+    month = start.strftime("%B")
+    when = ("%d %s" % (start.day, month) if start == end
+            else "%d–%d %s" % (start.day, end.day, month))
+    line = "• %s — %s" % (h["occasion"], when)
+    if h.get("days_off", 1) == 0:
+        line += " (a Saturday, so no class day lost)"
+    elif h.get("days_off", 1) > 1:
+        line += " (%d days)" % h["days_off"]
+    if today and start > today:
+        days = (start - today).days
+        line += "  — in %d day%s" % (days, "" if days == 1 else "s")
+    return line
+
+
+def _resolve_holidays(message, responses, today=None):
+    """One intent, several questions: the whole list, a given month, or what's next."""
+    today = today or date.today()
+    if not HOLIDAYS:
+        return responses[0]
+
+    text = _norm(message)
+    upcoming = [h for h in HOLIDAYS if date.fromisoformat(h["end"]) >= today]
+
+    def block(items, head, empty):
+        if not items:
+            return empty + "\n" + HOLIDAY_PDF
+        body = "\n".join(_fmt_holiday(h, today) for h in items)
+        return "%s\n%s\n\n%s" % (head, body, HOLIDAY_PDF)
+
+    # "next holiday" / "when is the next holiday"
+    if re.search(r"\bnext holiday\b|\bupcoming holiday\b|\bwhen is the next\b", text):
+        if not upcoming:
+            return "No holidays left in %d.\n%s" % (today.year, HOLIDAY_PDF)
+        return "\U0001F3D6 Next holiday\n%s\n\n%s" % (
+            _fmt_holiday(upcoming[0], today), HOLIDAY_PDF)
+
+    # "how many holidays"
+    if re.search(r"\bhow many\b|\btotal\b|\bnumber of\b", text):
+        total = _HOL_DOC["_meta"]["total_days"]
+        return ("There are %d holiday days in %d, across %d occasions. "
+                "%d occasion%s still to come.\n%s"
+                % (total, today.year, len(HOLIDAYS), len(upcoming),
+                   "" if len(upcoming) == 1 else "s", HOLIDAY_PDF))
+
+    # a named festival: "when is durga puja", "diwali holiday"
+    named = []
+    for h in HOLIDAYS:
+        words = [w for w in re.split(r"[^a-z]+", h["occasion"].lower())
+                 if len(w) > 3 and w not in ("birthday", "puja", "holiday", "list")]
+        if words and all(re.search(r"\b%s\b" % re.escape(w), text) for w in words[:2]):
+            named.append(h)
+    if not named:                       # looser: any distinctive single word
+        for h in HOLIDAYS:
+            for w in re.split(r"[^a-z]+", h["occasion"].lower()):
+                if len(w) > 4 and w not in ("birthday", "holiday", "shree", "panchami") \
+                        and re.search(r"\b%s\b" % re.escape(w), text):
+                    named.append(h)
+                    break
+    if named:
+        head = "\U0001F3D6 " + ("Holiday" if len(named) == 1 else "Holidays")
+        return block(named, head, "Not in the holiday list.")
+
+    # "holidays this month" / "next month" / "in October"
+    want_month = None
+    if re.search(r"\bthis month\b", text):
+        want_month = today.month
+    elif re.search(r"\bnext month\b", text):
+        want_month = today.month % 12 + 1
+    else:
+        for name, num in MONTHS.items():
+            if re.search(r"\b%s\b" % name, text):
+                want_month = num
+                break
+
+    if want_month:
+        label = date(today.year, want_month, 1).strftime("%B")
+        items = [h for h in HOLIDAYS
+                 if date.fromisoformat(h["start"]).month == want_month
+                 or date.fromisoformat(h["end"]).month == want_month]
+        return block(items, "\U0001F3D6 Holidays in %s %d" % (label, today.year),
+                     "No holidays in %s %d." % (label, today.year))
+
+    # default: what's left this year, which is more useful than the whole year
+    if upcoming:
+        return block(upcoming[:8],
+                     "\U0001F3D6 Remaining holidays in %d" % today.year,
+                     "No holidays left this year.")
+    return responses[0]
+
+
 def current_semester_in_year(today=None):
     """1 for the odd semester (absolute 1/3/5/7), 2 for the even one.
 
@@ -273,6 +384,9 @@ def resolve(tag, scope, responses, profile, message=""):
     inline = parse_profile(message)
     branch = inline["branch"] or profile.get("branch")
     year = inline["year"] or profile.get("year")
+
+    if tag == "holiday_list":
+        return _resolve_holidays(message, responses), None
 
     if scope == "conditional":
         return _resolve_exam(responses), None

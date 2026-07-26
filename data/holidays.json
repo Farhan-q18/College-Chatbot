@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "title": "List of Holidays for the Year 2026",
+    "institution": "Heritage Institute of Technology, Kolkata",
+    "source_pdf": "https://www.heritageit.edu/PDF/HIT_HolidayList2026.pdf",
+    "issued": "2025-12-30",
+    "total_days": 25,
+    "transcription_note": [
+      "The official PDF is a scan with no text layer, so these entries were read from",
+      "the rendered page rather than extracted. Every reply still links the official PDF",
+      "as the authority. If a date is disputed, check the PDF first.",
+      "Entries with days_off = 0 fall on a Saturday and cost no working day, which is",
+      "why the PDF prints '--' against them."
+    ],
+    "moon_sighting_note": "Dates for Eid-Ul-Fitr, Id-Ud-Zoha and Muharram may shift with the sighting of the moon; the college follows the Govt. of West Bengal order."
+  },
+  "holidays": [
+    { "occasion": "New Year's Day", "start": "2026-01-01", "end": "2026-01-01", "day": "Thursday", "days_off": 1 },
+    { "occasion": "Birthday of Swami Vivekananda", "start": "2026-01-12", "end": "2026-01-12", "day": "Monday", "days_off": 1 },
+    { "occasion": "Birthday of Netaji & Shree Panchami (Saraswati Puja)", "start": "2026-01-23", "end": "2026-01-23", "day": "Friday", "days_off": 1 },
+    { "occasion": "Republic Day", "start": "2026-01-26", "end": "2026-01-26", "day": "Monday", "days_off": 1 },
+
+    { "occasion": "Doljatra and Holi", "start": "2026-03-03", "end": "2026-03-04", "day": "Tuesday-Wednesday", "days_off": 2 },
+    { "occasion": "Eid-Ul-Fitr", "start": "2026-03-19", "end": "2026-03-19", "day": "Thursday", "days_off": 1, "moon_dependent": true },
+
+    { "occasion": "Good Friday", "start": "2026-04-03", "end": "2026-04-03", "day": "Friday", "days_off": 1 },
+    { "occasion": "Birthday of Dr. B.R. Ambedkar & Bengali New Year's Day (Nababarsha)", "start": "2026-04-14", "end": "2026-04-15", "day": "Tuesday-Wednesday", "days_off": 2 },
+
+    { "occasion": "May Day & Buddha Purnima", "start": "2026-05-01", "end": "2026-05-01", "day": "Friday", "days_off": 1 },
+    { "occasion": "Birthday of Rabindra Nath Tagore", "start": "2026-05-09", "end": "2026-05-09", "day": "Saturday", "days_off": 0 },
+    { "occasion": "Id-Ud-Zoha (Bakrid)", "start": "2026-05-27", "end": "2026-05-27", "day": "Wednesday", "days_off": 1, "moon_dependent": true },
+
+    { "occasion": "Muharram", "start": "2026-06-26", "end": "2026-06-26", "day": "Friday", "days_off": 1, "moon_dependent": true },
+
+    { "occasion": "Independence Day", "start": "2026-08-15", "end": "2026-08-15", "day": "Saturday", "days_off": 0 },
+
+    { "occasion": "Janmastami", "start": "2026-09-04", "end": "2026-09-04", "day": "Friday", "days_off": 1 },
+    { "occasion": "Biswakarma Puja", "start": "2026-09-17", "end": "2026-09-17", "day": "Thursday", "days_off": 1 },
+
+    { "occasion": "Birthday of Gandhiji", "start": "2026-10-02", "end": "2026-10-02", "day": "Friday", "days_off": 1 },
+    { "occasion": "Mahalaya", "start": "2026-10-10", "end": "2026-10-10", "day": "Saturday", "days_off": 0 },
+    { "occasion": "Durga Puja & Lakshmi Puja", "start": "2026-10-17", "end": "2026-10-25", "day": "Saturday-Sunday", "days_off": 5 },
+
+    { "occasion": "Kalipuja, Diwali, Pratipad & Bhratridwitiya", "start": "2026-11-08", "end": "2026-11-11", "day": "Sunday-Wednesday", "days_off": 3 },
+
+    { "occasion": "Christmas Day", "start": "2026-12-25", "end": "2026-12-25", "day": "Friday", "days_off": 1 }
+  ]
+}
