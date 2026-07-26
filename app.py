@@ -2,9 +2,11 @@ from flask import Flask, request, jsonify, render_template, send_from_directory
 from model import predict_intent, get_response
 from textblob import TextBlob
 from rapidfuzz import process, fuzz
+from datetime import datetime
 import resolver
 import json
 import os
+import sys
 
 # LOAD INTENTS
 with open("intents.json", "r", encoding="utf-8") as file:
@@ -55,6 +57,38 @@ def correct_sentence(sentence):
 
 def understood(confidence, margin):
     return confidence >= CONFIDENCE_THRESHOLD and margin >= MARGIN_THRESHOLD
+
+
+def log_decision(query, tag, confidence, margin, answered, corrected=None):
+    """One line per question, so the terminal shows why each answer was given.
+
+    Written defensively: a student can type an emoji, and printing that to a
+    Windows console raises UnicodeEncodeError, which would turn a working
+    answer into a 500. Anything unprintable is replaced rather than raised.
+    """
+    # Three outcomes, not two. A question can be confidently recognised as
+    # out-of-scope, which is a success for the classifier but still leaves the
+    # student without an answer - worth telling apart from "not sure".
+    if not answered:
+        verdict = "UNSURE      "
+    elif tag == "fallback":
+        verdict = "OUT-OF-SCOPE"
+    else:
+        verdict = "ANSWERED    "
+
+    line = '%s  %-34s -> %-20s conf=%.3f margin=%.3f  %s' % (
+        datetime.now().strftime("%H:%M:%S"),
+        '"%s"' % query[:32],
+        tag if answered else "-",
+        confidence, margin, verdict,
+    )
+    if corrected:
+        line += '  (read as "%s")' % corrected[:30]
+    try:
+        print(line, flush=True)
+    except UnicodeEncodeError:
+        enc = sys.stdout.encoding or "ascii"
+        print(line.encode(enc, "replace").decode(enc), flush=True)
 
 
 def classify(message):
@@ -129,13 +163,17 @@ def chat():
 
     # PREDICT INTENT
     tag, confidence, margin, used_input = classify(user_input)
+    corrected = used_input if used_input != user_input else None
 
     # LOW CONFIDENCE
     if not understood(confidence, margin):
+        log_decision(user_input, tag, confidence, margin, False, corrected)
         return jsonify({
             "response": get_response("fallback"),
             "needs": None,
         })
+
+    log_decision(user_input, tag, confidence, margin, True, corrected)
 
     # RESOLVE AGAINST THE STUDENT'S BRANCH AND YEAR
     intent = INTENT_BY_TAG[tag]
