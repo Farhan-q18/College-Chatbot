@@ -17,6 +17,8 @@ An intelligent chatbot built using **Natural Language Processing (NLP)** and **M
   * Class Routine
   * Exam Routine
   * Notices
+  * Faculty & HOD
+  * Technical Assistants
   * Student Login
   * Anti-Ragging Policy
   * Contact Information
