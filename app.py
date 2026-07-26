@@ -126,6 +126,18 @@ def get_fee_pdf():
         as_attachment=True
     )
 
+# ❤ HEALTH CHECK
+# Cheap enough to be pinged every few minutes by an uptime monitor to stop a
+# free host idling the service to sleep. Touches the loaded data but never the
+# classifier, so a ping costs almost nothing.
+@app.route("/health")
+def health():
+    return jsonify({
+        "status": "ok",
+        "intents": len(INTENT_BY_TAG),
+        "branches": len(resolver.DEPARTMENTS),
+    })
+
 # 🎓 BRANCH LIST (feeds the onboarding dropdown)
 @app.route("/branches")
 def branches():
