@@ -1,865 +1,697 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HITK CHATBOT</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F9FA" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<title>HITK Assistant</title>
 
 <style>
-    *, *::before, *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
+  /* ── Tokens ──────────────────────────────────────────────
+     Deep ink ground with an emerald primary and a warm amber
+     secondary. Neutrals are green-biased so they sit with the
+     accent instead of reading as flat grey. */
+  :root {
+    --bg:         #0A0E13;
+    --rail:       #0D1219;
+    --surface:    #141B24;
+    --surface-2:  #1A222D;
+    --line:       #212B37;
+    --line-soft:  #18202A;
+
+    --text:       #E9EFF4;
+    --text-2:     #9BABB9;
+    --text-3:     #6B7B8A;
+
+    --brand:      #22C58B;
+    --brand-2:    #14A9A0;
+    --brand-dim:  rgba(34,197,139,.12);
+    --brand-line: rgba(34,197,139,.32);
+    --warm:       #F0A952;
+    --warm-dim:   rgba(240,169,82,.13);
+
+    --r:    10px;
+    --r-lg: 16px;
+    --rail-w: 258px;
+
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg:        #F7F9FA;
+      --rail:      #FFFFFF;
+      --surface:   #FFFFFF;
+      --surface-2: #F1F5F7;
+      --line:      #E1E8EC;
+      --line-soft: #EDF2F5;
+
+      --text:      #101820;
+      --text-2:    #53646F;
+      --text-3:    #8394A1;
+
+      --brand:     #0E9B6C;
+      --brand-2:   #0B8F87;
+      --brand-dim: rgba(14,155,108,.09);
+      --brand-line:rgba(14,155,108,.28);
+      --warm:      #B87415;
+      --warm-dim:  rgba(184,116,21,.10);
     }
+  }
 
-    body {
-        font-family: 'Inter', 'Segoe UI', sans-serif;
-        background: #080c1a;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        overflow: hidden;
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    /* stop the whole page rubber-banding on iOS while the chat scrolls */
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .shell { display: flex; height: 100vh; height: 100dvh; }
+
+  /* ── Rail ───────────────────────────────────────────── */
+  .rail {
+    width: var(--rail-w);
+    flex-shrink: 0;
+    background: var(--rail);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 14px;
+    overflow-y: auto;
+  }
+
+  .brand { display: flex; align-items: center; gap: 11px; padding: 0 6px 16px; }
+  .brand .glyph {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: linear-gradient(140deg, var(--brand), var(--brand-2));
+    color: #04120C;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 13px; letter-spacing: .02em;
+    box-shadow: 0 4px 14px rgba(34,197,139,.28);
+  }
+  .brand b { display: block; font-size: 14.5px; font-weight: 650; letter-spacing: -.01em; }
+  .brand span { display: block; font-size: 11.5px; color: var(--text-3); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 12px 13px;
+    margin-bottom: 14px;
+  }
+  .card .k {
+    font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text-3); margin-bottom: 5px;
+  }
+  .card .who { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .card .sub { font-size: 12.5px; color: var(--brand); font-weight: 550; margin-top: 2px; }
+  .card button {
+    width: 100%; margin-top: 10px; padding: 7px;
+    font: inherit; font-size: 12.5px; font-weight: 550;
+    color: var(--text-2); background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 7px; cursor: pointer;
+    transition: color .15s, border-color .15s;
+  }
+  .card button:hover { color: var(--brand); border-color: var(--brand-line); }
+
+  .rail .k-head {
+    font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text-3); padding: 6px 8px 4px;
+  }
+
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav button {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 9px 10px;
+    font: inherit; font-size: 13.5px; text-align: left;
+    color: var(--text-2); background: none;
+    border: none; border-radius: 8px; cursor: pointer;
+    transition: background .14s, color .14s;
+  }
+  .nav button:hover { background: var(--surface-2); color: var(--text); }
+  .nav button .ic {
+    width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+    background: var(--brand-dim); color: var(--brand);
+    display: grid; place-items: center; font-size: 11px; font-weight: 700;
+  }
+
+  .rail-foot { margin-top: auto; padding: 12px 8px 0; border-top: 1px solid var(--line-soft); }
+  .rail-foot p { font-size: 11.5px; color: var(--text-3); line-height: 1.5; }
+
+  /* ── Main ───────────────────────────────────────────── */
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; }
+
+  /* soft ambient wash so the ground is not dead flat */
+  .main::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 340px;
+    background: radial-gradient(70% 100% at 50% 0%, var(--brand-dim), transparent 70%);
+    pointer-events: none;
+  }
+
+  .bar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 22px;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .burger {
+    display: none; padding: 6px 9px; font: inherit; font-size: 15px;
+    color: var(--text-2); background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; cursor: pointer;
+  }
+  .bar h1 { font-size: 14.5px; font-weight: 600; flex: 1; }
+  .live {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; color: var(--text-3);
+  }
+  .live i {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand); box-shadow: 0 0 0 3px var(--brand-dim);
+  }
+
+  .stream { flex: 1; overflow-y: auto; padding: 30px 22px 10px; position: relative; z-index: 1; }
+  .stream::-webkit-scrollbar { width: 11px; }
+  .stream::-webkit-scrollbar-thumb {
+    background: var(--line); border: 3px solid var(--bg); border-radius: 99px;
+  }
+
+  /* the readable column — wide app, narrow text */
+  .col { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+
+  .msg { display: flex; gap: 13px; animation: rise .28s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(7px); } }
+
+  .av {
+    width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 11px; font-weight: 700;
+  }
+  .msg.bot .av {
+    background: linear-gradient(140deg, var(--brand), var(--brand-2));
+    color: #04120C;
+  }
+  .msg.me .av { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--line); }
+
+  .body { flex: 1; min-width: 0; padding-top: 3px; }
+  .name { font-size: 12px; font-weight: 650; color: var(--text-3); margin-bottom: 5px; }
+  .text { font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  .msg.me { flex-direction: row-reverse; }
+  .msg.me .body { flex: 0 1 auto; max-width: 78%; }
+  .msg.me .name { text-align: right; }
+  .msg.me .text {
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 10px 14px; border-radius: var(--r) 3px var(--r) var(--r);
+  }
+
+  /* links inside answers */
+  .text a.doc {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-top: 10px; padding: 8px 14px;
+    background: var(--brand-dim); border: 1px solid var(--brand-line);
+    border-radius: 9px; color: var(--brand);
+    font-size: 13.5px; font-weight: 600; text-decoration: none;
+    transition: background .15s, transform .12s;
+  }
+  .text a.doc:hover { background: var(--brand-line); transform: translateY(-1px); }
+  .text a.mail { color: var(--brand); text-decoration: none; border-bottom: 1px solid var(--brand-line); }
+  .text a.mail:hover { border-bottom-color: var(--brand); }
+
+  .dots { display: inline-flex; gap: 5px; padding: 6px 0; }
+  .dots i {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--brand);
+    opacity: .3; animation: pulse 1.25s ease-in-out infinite;
+  }
+  .dots i:nth-child(2) { animation-delay: .16s; }
+  .dots i:nth-child(3) { animation-delay: .32s; }
+  @keyframes pulse { 0%,70%,100% { opacity:.25; transform: translateY(0) } 35% { opacity:1; transform: translateY(-3px) } }
+
+  /* pickers */
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+  .picks.done { opacity: .45; pointer-events: none; }
+  .pick {
+    font: inherit; font-size: 13.5px; font-weight: 550;
+    padding: 8px 15px; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 999px; cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .pick:hover { border-color: var(--brand-line); background: var(--brand-dim); color: var(--brand); }
+
+  select.pick { width: 100%; border-radius: 10px; margin-top: 13px; }
+  select.pick option { background: var(--surface); color: var(--text); }
+
+  /* ── Composer ───────────────────────────────────────── */
+  .foot { padding: 10px 22px 20px; flex-shrink: 0; position: relative; z-index: 1; }
+  .foot-col { max-width: 760px; margin: 0 auto; }
+
+  .tips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 10px; }
+  .tips::-webkit-scrollbar { height: 0; }
+  .tips button {
+    font: inherit; font-size: 12.5px; white-space: nowrap;
+    padding: 6px 13px; color: var(--text-2);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 999px; cursor: pointer;
+    transition: color .14s, border-color .14s;
+  }
+  .tips button:hover { color: var(--brand); border-color: var(--brand-line); }
+
+  .box {
+    display: flex; align-items: flex-end; gap: 9px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 8px 8px 8px 16px;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  .box:focus-within {
+    border-color: var(--brand-line);
+    box-shadow: 0 0 0 4px var(--brand-dim);
+  }
+  .box input {
+    flex: 1; padding: 9px 0; font: inherit;
+    /* 16px is the floor: iOS Safari zooms the page on focus below it */
+    font-size: 16px;
+    color: var(--text); background: none; border: none; outline: none;
+  }
+  .box input::placeholder { color: var(--text-3); }
+
+  .go {
+    width: 38px; height: 38px; flex-shrink: 0;
+    font: inherit; font-size: 15px; color: #04120C;
+    background: linear-gradient(140deg, var(--brand), var(--brand-2));
+    border: none; border-radius: 10px; cursor: pointer;
+    display: grid; place-items: center;
+    transition: opacity .15s, transform .12s;
+  }
+  .go:hover:not(:disabled) { transform: translateY(-1px); }
+  .go:disabled { opacity: .35; cursor: not-allowed; }
+
+  .hint { font-size: 11.5px; color: var(--text-3); text-align: center; padding-top: 9px; }
+
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+    .stream { scroll-behavior: auto; }
+  }
+
+  /* ── Phone ──────────────────────────────────────────────
+     Most students open this on a phone, so below 860px the rail
+     becomes a drawer and everything it held has a route that does
+     not require opening it: the topic strip above the composer
+     carries the full list, not a shortened one. */
+  @media (max-width: 860px) {
+    .burger { display: block; }
+    .rail {
+      position: fixed; inset: 0 auto 0 0; z-index: 30;
+      width: min(84vw, var(--rail-w));
+      transform: translateX(-100%); transition: transform .22s ease;
+      box-shadow: 0 0 40px rgba(0,0,0,.4);
+      padding-top: max(18px, env(safe-area-inset-top));
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
     }
-
-    /* ── Animated ambient background ── */
-    body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background:
-            radial-gradient(ellipse 80% 60% at 20% 10%, rgba(99, 102, 241, 0.25) 0%, transparent 60%),
-            radial-gradient(ellipse 60% 50% at 80% 90%, rgba(16, 185, 129, 0.18) 0%, transparent 60%),
-            radial-gradient(ellipse 50% 40% at 60% 40%, rgba(139, 92, 246, 0.12) 0%, transparent 60%);
-        animation: ambientShift 12s ease-in-out infinite alternate;
-        pointer-events: none;
-        z-index: 0;
+    .rail.open { transform: none; }
+    .veil {
+      position: fixed; inset: 0; z-index: 20;
+      background: rgba(0,0,0,.55); opacity: 0; pointer-events: none;
+      transition: opacity .22s;
     }
+    .veil.on { opacity: 1; pointer-events: auto; }
 
-    @keyframes ambientShift {
-        0%   { opacity: 0.8; transform: scale(1); }
-        50%  { opacity: 1;   transform: scale(1.05); }
-        100% { opacity: 0.8; transform: scale(1); }
+    .bar { padding: 11px 14px; padding-top: max(11px, env(safe-area-inset-top)); }
+    .bar h1 { font-size: 14px; }
+
+    .stream { padding: 18px 14px 6px; }
+    .col { gap: 22px; }
+
+    .foot {
+      padding: 8px 14px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
     }
+    .hint { display: none; }          /* reclaim vertical space */
 
-    /* ── Floating particles ── */
-    .particles {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-        overflow: hidden;
-    }
+    /* comfortable thumb targets */
+    .tips button { padding: 9px 15px; font-size: 13.5px; }
+    .pick { padding: 11px 17px; font-size: 14px; }
+    .go { width: 42px; height: 42px; }
+    .nav button { padding: 12px 10px; font-size: 14.5px; }
+    .card button { padding: 11px; font-size: 13.5px; }
 
-    .particle {
-        position: absolute;
-        border-radius: 50%;
-        background: rgba(99, 102, 241, 0.3);
-        animation: floatUp linear infinite;
-    }
+    /* long answers (faculty lists) need the room */
+    .msg.me .body { max-width: 88%; }
+    .av { width: 26px; height: 26px; font-size: 10px; }
+    .msg { gap: 10px; }
+  }
 
-    .particle:nth-child(1)  { width: 4px;  height: 4px;  left: 10%; animation-duration: 18s; animation-delay: 0s;   background: rgba(99,102,241,0.4); }
-    .particle:nth-child(2)  { width: 6px;  height: 6px;  left: 25%; animation-duration: 22s; animation-delay: 3s;   background: rgba(16,185,129,0.3); }
-    .particle:nth-child(3)  { width: 3px;  height: 3px;  left: 40%; animation-duration: 15s; animation-delay: 1s;   background: rgba(139,92,246,0.4); }
-    .particle:nth-child(4)  { width: 5px;  height: 5px;  left: 60%; animation-duration: 20s; animation-delay: 5s;   background: rgba(99,102,241,0.3); }
-    .particle:nth-child(5)  { width: 4px;  height: 4px;  left: 75%; animation-duration: 17s; animation-delay: 2s;   background: rgba(16,185,129,0.35); }
-    .particle:nth-child(6)  { width: 7px;  height: 7px;  left: 88%; animation-duration: 25s; animation-delay: 7s;   background: rgba(139,92,246,0.25); }
-
-    @keyframes floatUp {
-        0%   { transform: translateY(110vh) scale(0); opacity: 0; }
-        10%  { opacity: 1; }
-        90%  { opacity: 1; }
-        100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
-    }
-
-    /* ── Chat container (glassmorphism) ── */
-    .chat-container {
-        position: relative;
-        z-index: 1;
-        width: 440px;
-        height: 680px;
-        display: flex;
-        flex-direction: column;
-        border-radius: 28px;
-        overflow: hidden;
-        background: rgba(15, 23, 42, 0.72);
-        backdrop-filter: blur(28px) saturate(160%);
-        -webkit-backdrop-filter: blur(28px) saturate(160%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow:
-            0 0 0 1px rgba(99, 102, 241, 0.15),
-            0 32px 80px rgba(0, 0, 0, 0.6),
-            0 8px 32px rgba(99, 102, 241, 0.12),
-            inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        animation: containerReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    }
-
-    @keyframes containerReveal {
-        from { opacity: 0; transform: scale(0.92) translateY(20px); }
-        to   { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    /* ── Header ── */
-    .header {
-        position: relative;
-        background: linear-gradient(135deg, rgba(99, 102, 241, 0.9) 0%, rgba(139, 92, 246, 0.85) 50%, rgba(16, 185, 129, 0.7) 100%);
-        padding: 20px 22px 18px;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        flex-shrink: 0;
-    }
-
-    .header::after {
-        content: '';
-        position: absolute;
-        bottom: 0; left: 0; right: 0;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    }
-
-    .header-avatar {
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-        background: rgba(255,255,255,0.15);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 22px;
-        border: 1.5px solid rgba(255,255,255,0.25);
-        flex-shrink: 0;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    }
-
-    .header-info {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .header-title {
-        color: white;
-        font-size: 17px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        line-height: 1.2;
-    }
-
-    .header-status {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        margin-top: 3px;
-    }
-
-    .status-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #10b981;
-        box-shadow: 0 0 6px #10b981;
-        animation: pulse-dot 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse-dot {
-        0%, 100% { box-shadow: 0 0 4px #10b981; transform: scale(1); }
-        50%       { box-shadow: 0 0 10px #10b981; transform: scale(1.2); }
-    }
-
-    .status-text {
-        color: rgba(255,255,255,0.75);
-        font-size: 12px;
-        font-weight: 500;
-    }
-
-    /* ── Profile pill (branch + year, click to change) ── */
-    .profile-pill {
-        display: none;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 11px;
-        border-radius: 999px;
-        background: rgba(0, 0, 0, 0.22);
-        border: 1px solid rgba(255,255,255,0.22);
-        color: #fff;
-        font-size: 11.5px;
-        font-weight: 600;
-        font-family: inherit;
-        cursor: pointer;
-        flex-shrink: 0;
-        transition: background 0.2s, transform 0.15s;
-    }
-
-    .profile-pill.visible { display: flex; }
-    .profile-pill:hover   { background: rgba(0,0,0,0.34); transform: translateY(-1px); }
-
-    /* ── Chat box ── */
-    .chat-box {
-        flex: 1;
-        padding: 20px 18px;
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        scroll-behavior: smooth;
-    }
-
-    .chat-box::-webkit-scrollbar {
-        width: 4px;
-    }
-
-    .chat-box::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    .chat-box::-webkit-scrollbar-thumb {
-        background: rgba(99, 102, 241, 0.35);
-        border-radius: 99px;
-    }
-
-    /* ── Messages ── */
-    .message-row {
-        display: flex;
-        align-items: flex-end;
-        gap: 8px;
-        animation: msgSlideIn 0.35s cubic-bezier(0.34, 1.3, 0.64, 1) both;
-    }
-
-    .message-row.user-row {
-        flex-direction: row-reverse;
-    }
-
-    @keyframes msgSlideIn {
-        from { opacity: 0; transform: translateY(12px) scale(0.95); }
-        to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .bot-icon {
-        width: 30px;
-        height: 30px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, rgba(99,102,241,0.8), rgba(139,92,246,0.8));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 14px;
-        flex-shrink: 0;
-        border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .message {
-        max-width: 78%;
-        padding: 13px 16px;
-        border-radius: 20px;
-        line-height: 1.6;
-        font-size: 14.5px;
-        font-weight: 400;
-        color: #e2e8f0;
-        word-break: break-word;
-        white-space: pre-wrap;
-    }
-
-    /* User message */
-    .message-row.user-row .message {
-        background: linear-gradient(135deg, #6366f1, #7c3aed);
-        color: white;
-        border-bottom-right-radius: 6px;
-        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
-    }
-
-    /* Bot message */
-    .message-row:not(.user-row) .message {
-        background: rgba(30, 41, 59, 0.9);
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        border-bottom-left-radius: 6px;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    /* Typing indicator */
-    .typing-dots {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        padding: 14px 18px;
-    }
-
-    .typing-dots span {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: rgba(99, 102, 241, 0.7);
-        animation: typingBounce 1.2s ease-in-out infinite;
-    }
-
-    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
-    .typing-dots span:nth-child(3) { animation-delay: 0.30s; }
-
-    @keyframes typingBounce {
-        0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
-        30%            { transform: translateY(-6px); opacity: 1; }
-    }
-
-    /* ── Pickers (year chips / branch select) ── */
-    .picker {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 10px;
-    }
-
-    .chip {
-        padding: 8px 14px;
-        border-radius: 999px;
-        border: 1px solid rgba(99, 102, 241, 0.45);
-        background: rgba(99, 102, 241, 0.14);
-        color: #c7d2fe;
-        font-size: 13px;
-        font-weight: 600;
-        font-family: inherit;
-        cursor: pointer;
-        transition: background 0.18s, transform 0.15s, color 0.18s;
-    }
-
-    .chip:hover {
-        background: rgba(99, 102, 241, 0.32);
-        color: #fff;
-        transform: translateY(-1px);
-    }
-
-    .picker.done { opacity: 0.45; pointer-events: none; }
-
-    select.branch-select {
-        width: 100%;
-        margin-top: 10px;
-        padding: 11px 13px;
-        border-radius: 13px;
-        border: 1px solid rgba(99, 102, 241, 0.45);
-        background: #0f172a;
-        color: #e2e8f0;
-        font-size: 13.5px;
-        font-family: inherit;
-        cursor: pointer;
-        outline: none;
-    }
-
-    select.branch-select:focus { border-color: rgba(99, 102, 241, 0.9); }
-
-    /* ── Input area ── */
-    .input-area {
-        display: flex;
-        padding: 14px 16px;
-        align-items: center;
-        gap: 10px;
-        background: rgba(8, 12, 26, 0.6);
-        border-top: 1px solid rgba(255, 255, 255, 0.06);
-        flex-shrink: 0;
-    }
-
-    .input-wrapper {
-        flex: 1;
-        position: relative;
-    }
-
-    input {
-        width: 100%;
-        padding: 13px 18px;
-        border-radius: 16px;
-        border: 1.5px solid rgba(99, 102, 241, 0.2);
-        outline: none;
-        background: rgba(15, 23, 42, 0.8);
-        color: #e2e8f0;
-        font-size: 14.5px;
-        font-family: 'Inter', 'Segoe UI', sans-serif;
-        transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    input::placeholder {
-        color: rgba(148, 163, 184, 0.6);
-    }
-
-    input:focus {
-        border-color: rgba(99, 102, 241, 0.6);
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1), 0 2px 12px rgba(99, 102, 241, 0.08);
-    }
-
-    .send-btn {
-        width: 48px;
-        height: 48px;
-        flex-shrink: 0;
-        border: none;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #6366f1, #7c3aed);
-        color: white;
-        font-size: 18px;
-        cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 4px 16px rgba(99, 102, 241, 0.45);
-        position: relative;
-        overflow: hidden;
-    }
-
-    .send-btn::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: rgba(255,255,255,0);
-        transition: background 0.2s;
-    }
-
-    .send-btn:hover:not(:disabled) {
-        transform: scale(1.06) translateY(-1px);
-        box-shadow: 0 8px 24px rgba(99, 102, 241, 0.55);
-    }
-
-    .send-btn:hover:not(:disabled)::before {
-        background: rgba(255,255,255,0.08);
-    }
-
-    .send-btn:active:not(:disabled) {
-        transform: scale(0.94);
-        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
-    }
-
-    .send-btn:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
-        box-shadow: none;
-    }
-
-    /* ── Links ── */
-    a {
-        color: #818cf8;
-        text-decoration: none;
-        font-weight: 500;
-        border-bottom: 1px solid rgba(129, 140, 248, 0.3);
-        transition: color 0.2s, border-color 0.2s;
-    }
-
-    a:hover {
-        color: #a5b4fc;
-        border-bottom-color: rgba(165, 180, 252, 0.6);
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 480px) {
-        .chat-container {
-            width: 100vw;
-            height: 100dvh;
-            border-radius: 0;
-        }
-    }
+  @media (max-width: 380px) {
+    .text { font-size: 14.5px; }
+    .stream { padding-left: 11px; padding-right: 11px; }
+    .foot { padding-left: 11px; padding-right: 11px; }
+  }
 </style>
 </head>
 
 <body>
+<div class="shell">
 
-<div class="particles">
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-</div>
-
-<div class="chat-container">
-
-    <div class="header">
-        <div class="header-avatar">🎓</div>
-        <div class="header-info">
-            <div class="header-title">College Helpdesk Bot</div>
-            <div class="header-status">
-                <div class="status-dot"></div>
-                <span class="status-text">Online &amp; Ready</span>
-            </div>
-        </div>
-        <button class="profile-pill" id="profilePill" title="Change branch or year"></button>
+  <aside class="rail" id="rail">
+    <div class="brand">
+      <div class="glyph">HIT</div>
+      <div>
+        <b>HITK Assistant</b>
+        <span>Student Helpdesk</span>
+      </div>
     </div>
 
-    <div class="chat-box" id="chatBox"></div>
-
-    <div class="input-area">
-        <div class="input-wrapper">
-            <input type="text" id="msg" placeholder="Type your message..." autocomplete="off">
-        </div>
-        <button onclick="send()" class="send-btn" id="sendBtn" aria-label="Send message">
-            ➤
-        </button>
+    <div class="card" id="profileCard" style="display:none">
+      <div class="k">Signed in as</div>
+      <div class="who" id="cardName">&mdash;</div>
+      <div class="sub" id="cardMeta">&mdash;</div>
+      <button type="button" id="changeBtn">Change branch or year</button>
     </div>
+
+    <div class="k-head">Topics</div>
+    <nav class="nav" id="nav"></nav>
+
+    <div class="rail-foot">
+      <p>Answers come from official Heritage documents. Always check the linked PDF for anything critical.</p>
+    </div>
+  </aside>
+  <div class="veil" id="veil"></div>
+
+  <main class="main">
+    <header class="bar">
+      <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+      <h1>Student Helpdesk</h1>
+      <span class="live"><i></i> Online</span>
+    </header>
+
+    <div class="stream" id="stream"><div class="col" id="col"></div></div>
+
+    <div class="foot">
+      <div class="foot-col">
+        <div class="tips" id="tips"></div>
+        <form class="box" id="form" autocomplete="off">
+          <input id="entry" placeholder="Ask about syllabus, routine, faculty, holidays&hellip;" aria-label="Your question">
+          <button class="go" id="go" type="submit" aria-label="Send">&#10148;</button>
+        </form>
+        <p class="hint">Branch and year are stored on this device only.</p>
+      </div>
+    </div>
+  </main>
 
 </div>
 
 <script>
+const STORE = "hitk_profile";
+const YEARS = { 1: "1st Year", 2: "2nd Year", 3: "3rd Year", 4: "4th Year" };
+const TOPICS = [
+  ["SY", "Syllabus",        "My syllabus"],
+  ["SU", "Subjects",        "What subjects do I have"],
+  ["RT", "Class routine",   "Class routine"],
+  ["EX", "Exam routine",    "Exam routine"],
+  ["FC", "Faculty",         "My faculty"],
+  ["HD", "Head of dept",    "Who is my HOD"],
+  ["TA", "Lab staff",       "Technical assistants"],
+  ["HL", "Holidays",        "Next holiday"],
+  ["FE", "Fees",            "Fee structure"],
+  ["NT", "Notices",         "Latest notice"]
+];
+// The strip above the composer mirrors every rail topic, because on a phone
+// the rail is behind a drawer and nothing should be reachable only from there.
+const TIPS = TOPICS.map(t => [t[1], t[2]]);
 
-const STORE_KEY = "hitk_profile";
-const YEAR_LABELS = { 1: "1st Year", 2: "2nd Year", 3: "3rd Year", 4: "4th Year" };
-
-let profile = loadProfile();
-let stage = "name";          // name -> year -> branch -> ready
-let branchCache = null;
-let busy = false;
+let profile = load(), stage = "name", branches = null, busy = false;
 
 /* ---------- storage ---------- */
-
-function loadProfile() {
-    try {
-        const raw = localStorage.getItem(STORE_KEY);
-        const p = raw ? JSON.parse(raw) : {};
-        return { name: p.name || "", branch: p.branch || null, year: p.year || null };
-    } catch (e) {
-        return { name: "", branch: null, year: null };
-    }
+function load() {
+  try {
+    const p = JSON.parse(localStorage.getItem(STORE) || "{}");
+    return { name: p.name || "", branch: p.branch || null, year: p.year || null };
+  } catch (e) { return { name: "", branch: null, year: null }; }
+}
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(profile)); } catch (e) {}
+  paintCard();
+}
+function paintCard() {
+  const card = document.getElementById("profileCard");
+  if (profile.branch && profile.year) {
+    const b = (branches || []).find(x => x.code === profile.branch);
+    document.getElementById("cardName").textContent = profile.name || "Student";
+    document.getElementById("cardMeta").textContent =
+      YEARS[profile.year] + " · " + (b ? b.short : profile.branch);
+    card.style.display = "";
+  } else { card.style.display = "none"; }
 }
 
-function saveProfile() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(profile)); } catch (e) {}
-    renderPill();
+/* ---------- render ---------- */
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+// escape first, then linkify — bot text can never inject markup
+function fmt(t) {
+  return esc(t)
+    .replace(/(https?:\/\/[^\s<]+|\/static\/[^\s<]+)/g, u =>
+      '<a class="doc" href="' + u + '" target="_blank" rel="noopener">'
+      + (/\.pdf(#|$)/i.test(u) ? "Open document" : "Open link") + ' ↗</a>')
+    .replace(/([\w.+-]+@[\w.-]+\.\w+)/g, '<a class="mail" href="mailto:$1">$1</a>');
 }
 
-/* ---------- rendering ---------- */
+function msg(kind, build) {
+  const col = document.getElementById("col");
+  const row = document.createElement("div");
+  row.className = "msg " + kind;
 
-function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c => (
-        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
-    ));
+  const av = document.createElement("div");
+  av.className = "av";
+  av.textContent = kind === "bot"
+    ? "AI"
+    : (profile.name ? profile.name.trim().charAt(0).toUpperCase() : "S");
+  row.appendChild(av);
+
+  const body = document.createElement("div");
+  body.className = "body";
+  const nm = document.createElement("div");
+  nm.className = "name";
+  nm.textContent = kind === "bot" ? "Assistant" : (profile.name || "You");
+  const tx = document.createElement("div");
+  tx.className = "text";
+  build(tx);
+  body.appendChild(nm); body.appendChild(tx);
+  row.appendChild(body);
+
+  col.appendChild(row);
+  const s = document.getElementById("stream");
+  s.scrollTop = s.scrollHeight;
+  return tx;
 }
+const say  = t => msg("bot", n => { n.innerHTML = fmt(t); });
+const mine = t => msg("me",  n => { n.textContent = t; });
 
-// Escape first, then linkify — so bot text can never inject markup.
-function renderBotHtml(text) {
-    return escapeHtml(text).replace(
-        /(https?:\/\/[^\s<]+|\/static\/[^\s<]+)/g,
-        m => '<a href="' + m + '" target="_blank" rel="noopener">📄 Open</a>'
-    );
+function typing(on) {
+  const el = document.getElementById("typing");
+  if (!on) { if (el) el.closest(".msg").remove(); return; }
+  if (el) return;
+  msg("bot", n => { n.id = "typing"; n.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>'; });
 }
+function setBusy(v) { busy = v; document.getElementById("go").disabled = v; }
 
-function addBot(text) {
-    return appendRow(false, row => {
-        const bubble = document.createElement("div");
-        bubble.className = "message";
-        bubble.innerHTML = renderBotHtml(text);
-        row.appendChild(bubble);
-        return bubble;
-    });
+function paintNav() {
+  const nav = document.getElementById("nav");
+  nav.innerHTML = "";
+  TOPICS.forEach(([ic, label, q]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = '<span class="ic">' + ic + '</span>';
+    b.appendChild(document.createTextNode(label));
+    b.onclick = () => { closeRail(); if (stage === "ready") { mine(q); ask(q); } };
+    nav.appendChild(b);
+  });
 }
-
-function addUser(text) {
-    return appendRow(true, row => {
-        const bubble = document.createElement("div");
-        bubble.className = "message";
-        bubble.textContent = text;          // never innerHTML for user input
-        row.appendChild(bubble);
-        return bubble;
-    });
-}
-
-function appendRow(isUser, build) {
-    const chatBox = document.getElementById("chatBox");
-    const row = document.createElement("div");
-    row.className = "message-row" + (isUser ? " user-row" : "");
-
-    if (!isUser) {
-        const icon = document.createElement("div");
-        icon.className = "bot-icon";
-        icon.textContent = "🤖";
-        row.appendChild(icon);
-    }
-
-    const bubble = build(row);
-    chatBox.appendChild(row);
-    chatBox.scrollTop = chatBox.scrollHeight;
-    return bubble;
-}
-
-function addTypingIndicator() {
-    const chatBox = document.getElementById("chatBox");
-    const row = document.createElement("div");
-    row.className = "message-row";
-    row.id = "typingRow";
-
-    const icon = document.createElement("div");
-    icon.className = "bot-icon";
-    icon.textContent = "🤖";
-    row.appendChild(icon);
-
-    const bubble = document.createElement("div");
-    bubble.className = "message";
-    bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
-    row.appendChild(bubble);
-
-    chatBox.appendChild(row);
-    chatBox.scrollTop = chatBox.scrollHeight;
-}
-
-function removeTypingIndicator() {
-    const el = document.getElementById("typingRow");
-    if (el) el.remove();
-}
-
-function renderPill() {
-    const pill = document.getElementById("profilePill");
-    if (profile.branch && profile.year) {
-        const b = (branchCache || []).find(x => x.code === profile.branch);
-        pill.textContent = YEAR_LABELS[profile.year] + " · " + (b ? b.short : profile.branch) + " ⌄";
-        pill.classList.add("visible");
-    } else {
-        pill.classList.remove("visible");
-    }
-}
-
-function setBusy(v) {
-    busy = v;
-    document.getElementById("sendBtn").disabled = v;
+function paintTips(show) {
+  const bar = document.getElementById("tips");
+  bar.innerHTML = "";
+  if (!show) return;
+  TIPS.forEach(([label, q]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    b.onclick = () => { mine(q); ask(q); };
+    bar.appendChild(b);
+  });
 }
 
 /* ---------- onboarding ---------- */
-
 function askYear() {
-    stage = "year";
-    const bubble = addBot("Which year are you in?");
-    const picker = document.createElement("div");
-    picker.className = "picker";
-
-    [1, 2, 3, 4].forEach(y => {
-        const chip = document.createElement("button");
-        chip.className = "chip";
-        chip.textContent = YEAR_LABELS[y];
-        chip.onclick = () => {
-            picker.classList.add("done");
-            addUser(YEAR_LABELS[y]);
-            profile.year = y;
-            saveProfile();
-            advance();
-        };
-        picker.appendChild(chip);
-    });
-
-    bubble.appendChild(picker);
+  stage = "year";
+  const n = say("Which year are you in?");
+  const box = document.createElement("div");
+  box.className = "picks";
+  [1, 2, 3, 4].forEach(y => {
+    const c = document.createElement("button");
+    c.type = "button"; c.className = "pick"; c.textContent = YEARS[y];
+    c.onclick = () => { box.classList.add("done"); mine(YEARS[y]); profile.year = y; save(); next(); };
+    box.appendChild(c);
+  });
+  n.appendChild(box);
 }
 
 function askBranch() {
-    stage = "branch";
-    const bubble = addBot("And which branch?");
-
-    fetchBranches().then(list => {
-        const sel = document.createElement("select");
-        sel.className = "branch-select";
-
-        const ph = document.createElement("option");
-        ph.textContent = "— Select your branch —";
-        ph.value = "";
-        sel.appendChild(ph);
-
-        list.forEach(b => {
-            const opt = document.createElement("option");
-            opt.value = b.code;
-            opt.textContent = b.name;
-            sel.appendChild(opt);
-        });
-
-        sel.onchange = () => {
-            if (!sel.value) return;
-            const picked = list.find(b => b.code === sel.value);
-            sel.disabled = true;
-            addUser(picked.name);
-            profile.branch = sel.value;
-            saveProfile();
-            advance();
-        };
-
-        bubble.appendChild(sel);
-    }).catch(() => {
-        addBot("I couldn't load the branch list. Please refresh and try again.");
+  stage = "branch";
+  const n = say("And which branch?");
+  getBranches().then(list => {
+    const sel = document.createElement("select");
+    sel.className = "pick";
+    sel.innerHTML = '<option value="">Select your branch</option>';
+    list.forEach(b => {
+      const o = document.createElement("option");
+      o.value = b.code; o.textContent = b.name; sel.appendChild(o);
     });
+    sel.onchange = () => {
+      if (!sel.value) return;
+      sel.disabled = true;
+      mine(list.find(b => b.code === sel.value).name);
+      profile.branch = sel.value; save(); next();
+    };
+    n.appendChild(sel);
+  }).catch(() => say("I couldn't load the branch list. Please refresh and try again."));
 }
 
-function fetchBranches() {
-    if (branchCache) return Promise.resolve(branchCache);
-    return fetch("/branches")
-        .then(r => r.json())
-        .then(d => { branchCache = d.branches; return branchCache; });
+function getBranches() {
+  if (branches) return Promise.resolve(branches);
+  return fetch("/branches").then(r => r.json()).then(d => (branches = d.branches));
 }
 
-function advance() {
-    if (!profile.year)   { askYear();   return; }
-    if (!profile.branch) { askBranch(); return; }
-    ready();
+function next() {
+  if (!profile.year) return askYear();
+  if (!profile.branch) return askBranch();
+  ready();
 }
 
 function ready() {
-    stage = "ready";
-    saveProfile();
-    const b = (branchCache || []).find(x => x.code === profile.branch);
-    const label = b ? b.name : profile.branch;
-
-    addBot(
-        "All set" + (profile.name ? ", " + profile.name : "") + " — " +
-        YEAR_LABELS[profile.year] + ", " + label + ".\n\n" +
-        "I can help with:\n" +
-        "📘 Syllabus\n📚 Subjects\n📅 Class routine\n📝 Exam routine\n" +
-        "👩‍🏫 Faculty & HOD\n🔧 Technical assistants\n" +
-        "💰 Fees\n📢 Notices\n🎓 Student portal\n" +
-        "🏖️ Holiday list\n🗓️ Academic calendar\n\n" +
-        "What do you need?"
-    );
+  stage = "ready"; save();
+  const b = (branches || []).find(x => x.code === profile.branch);
+  say("All set" + (profile.name ? ", " + profile.name : "") + " — "
+    + YEARS[profile.year] + ", " + (b ? b.name : profile.branch) + "."
+    + "\n\nPick a topic from the left, or just ask.");
+  paintTips(true);
 }
 
-function extractName(text) {
-    let name = text;
-    const lower = text.toLowerCase();
-
-    if (lower.includes("my name is")) {
-        name = text.slice(lower.indexOf("my name is") + 10);
-    } else if (lower.includes("i am")) {
-        name = text.slice(lower.indexOf("i am") + 4);
-    } else if (lower.includes("i'm")) {
-        name = text.slice(lower.indexOf("i'm") + 3);
-    }
-
-    // strip the branch/year part of "Farhan from 3rd year AIML"
-    name = name.split(/\bfrom\b|,/i)[0];
-    name = name.replace(/\b\d(st|nd|rd|th)?\s*year\b/gi, "");
-    name = name.replace(/[^a-zA-Z ]/g, "").trim();
-
-    if (!name) return "";
-    return name.charAt(0).toUpperCase() + name.slice(1);
+function nameFrom(text) {
+  let n = text, low = text.toLowerCase();
+  if (low.includes("my name is")) n = text.slice(low.indexOf("my name is") + 10);
+  else if (low.includes("i am")) n = text.slice(low.indexOf("i am") + 4);
+  else if (low.includes("i'm")) n = text.slice(low.indexOf("i'm") + 3);
+  n = n.split(/\bfrom\b|,/i)[0].replace(/\b\d(st|nd|rd|th)?\s*year\b/gi, "");
+  n = n.replace(/[^a-zA-Z ]/g, "").trim();
+  return n ? n.charAt(0).toUpperCase() + n.slice(1) : "";
 }
 
 function handleName(text) {
-    const invalid = ["hi", "hello", "hey", "yo", "hii", "hlo"];
-
-    if (invalid.includes(text.toLowerCase().trim())) {
-        addBot("😊 I didn't catch your name. Please tell me your name to continue.");
-        return;
-    }
-
-    profile.name = extractName(text) || "there";
-
-    // reuse the server's parser so "3rd year AIML" pre-fills the pickers
-    fetch("/parse-profile", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text })
-    })
-    .then(r => r.json())
-    .then(d => {
-        if (d.branch) profile.branch = d.branch;
-        if (d.year)   profile.year   = d.year;
-        saveProfile();
-        addBot("Nice to meet you, " + profile.name + " 👋");
-        return fetchBranches().catch(() => null);
-    })
-    .then(() => advance())
-    .catch(() => {
-        addBot("Nice to meet you, " + profile.name + " 👋");
-        advance();
-    });
+  if (["hi","hello","hey","yo","hii","hlo"].includes(text.toLowerCase().trim())) {
+    say("I didn't catch your name — what should I call you?"); return;
+  }
+  profile.name = nameFrom(text) || "there";
+  fetch("/parse-profile", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: text })
+  })
+  .then(r => r.json())
+  .then(d => {
+    if (d.branch) profile.branch = d.branch;
+    if (d.year) profile.year = d.year;
+    save();
+    say("Good to meet you, " + profile.name + ".");
+    return getBranches().catch(() => null);
+  })
+  .then(() => next())
+  .catch(() => { say("Good to meet you, " + profile.name + "."); next(); });
 }
 
 /* ---------- chat ---------- */
-
-function sendChat(text) {
-    addTypingIndicator();
-    setBusy(true);
-
-    fetch("/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            message: text,
-            profile: { branch: profile.branch, year: profile.year }
-        })
-    })
-    .then(res => {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-    })
-    .then(data => {
-        removeTypingIndicator();
-        setBusy(false);
-        addBot(data.response);
-
-        // the resolver needs a slot we don't have yet
-        if (data.needs === "branch") askBranch();
-        else if (data.needs === "year") askYear();
-    })
-    .catch(() => {
-        removeTypingIndicator();
-        setBusy(false);
-        addBot("⚠️ I couldn't reach the server. Please check your connection and try again.");
-    });
+function ask(text) {
+  typing(true); setBusy(true);
+  fetch("/chat", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: text, profile: { branch: profile.branch, year: profile.year } })
+  })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => {
+    typing(false); setBusy(false);
+    say(d.response);
+    if (d.needs === "branch") askBranch();
+    else if (d.needs === "year") askYear();
+  })
+  .catch(() => {
+    typing(false); setBusy(false);
+    say("I couldn't reach the server. Check your connection and try again.");
+  });
 }
 
-function send() {
-    if (busy) return;
+function submit(e) {
+  if (e) e.preventDefault();
+  if (busy) return;
+  const input = document.getElementById("entry");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = ""; mine(text);
+  if (stage === "name") return handleName(text);
+  if (stage === "year" || stage === "branch")
+    return say("Please choose an option above so I can set up your profile.");
+  ask(text);
+}
 
-    const input = document.getElementById("msg");
-    const text = input.value.trim();
-    if (!text) return;
-
-    input.value = "";
-    addUser(text);
-
-    if (stage === "name") {
-        handleName(text);
-        return;
-    }
-
-    // mid-onboarding the pickers are the way to answer
-    if (stage === "year" || stage === "branch") {
-        addBot("Please pick an option above so I can set up your profile.");
-        return;
-    }
-
-    sendChat(text);
+/* ---------- rail (mobile) ---------- */
+function openRail() {
+  document.getElementById("rail").classList.add("open");
+  document.getElementById("veil").classList.add("on");
+}
+function closeRail() {
+  document.getElementById("rail").classList.remove("open");
+  document.getElementById("veil").classList.remove("on");
 }
 
 /* ---------- boot ---------- */
-
-document.getElementById("profilePill").onclick = () => {
-    profile.branch = null;
-    profile.year = null;
-    saveProfile();
-    addBot("Sure — let's update your details.");
-    advance();
+document.getElementById("form").addEventListener("submit", submit);
+document.getElementById("burger").onclick = openRail;
+document.getElementById("veil").onclick = closeRail;
+document.getElementById("changeBtn").onclick = () => {
+  closeRail();
+  profile.branch = null; profile.year = null; save();
+  paintTips(false);
+  say("Sure — let's update your details.");
+  next();
 };
 
-document.getElementById("msg").addEventListener("keydown", e => {
-    if (e.key === "Enter") send();
+paintNav();
+getBranches().catch(() => null).then(() => {
+  paintCard();
+  if (profile.name && profile.branch && profile.year) {
+    stage = "ready";
+    const b = (branches || []).find(x => x.code === profile.branch);
+    say("Welcome back, " + profile.name + " — " + YEARS[profile.year]
+      + ", " + (b ? b.name : profile.branch) + ".\n\nWhat do you need?");
+    paintTips(true);
+  } else if (profile.name) {
+    say("Welcome back, " + profile.name + "."); next();
+  } else {
+    say("Hello — I'm the Heritage student assistant.\n\nI can look up your syllabus, "
+      + "subjects, class and exam routines, faculty, holidays and more, for your own branch "
+      + "and year.\n\nTo start — what's your name?");
+  }
+  document.getElementById("entry").focus();
 });
-
-(function boot() {
-    fetchBranches().catch(() => null).then(() => {
-        renderPill();
-
-        if (profile.name && profile.branch && profile.year) {
-            stage = "ready";
-            const b = (branchCache || []).find(x => x.code === profile.branch);
-            addBot(
-                "👋 Welcome back, " + profile.name + "!\n" +
-                YEAR_LABELS[profile.year] + " · " + (b ? b.name : profile.branch) + "\n\n" +
-                "Ask me about syllabus, subjects, routine, faculty, HOD, fees, " +
-                "notices, holidays and more.\n" +
-                "Tap the badge above to change your branch or year."
-            );
-        } else if (profile.name) {
-            addBot("👋 Welcome back, " + profile.name + "!");
-            advance();
-        } else {
-            addBot("👋 Hi, I am your HITK Chatbot.\n\nBefore we begin, may I know your name?");
-        }
-    });
-})();
-
-document.getElementById("msg").focus();
-
 </script>
-
 </body>
 </html>
