@@ -1,24 +1,16 @@
+# Runtime dependencies for the chatbot itself.
+# The optional RAG experiment (rag.py) is NOT installed by this file - see
+# requirements-rag.txt. It pulls PyTorch via sentence-transformers, roughly
+# 2-3 GB, which exhausts the build limits on free hosting tiers.
+
 flask
 python-dotenv
+gunicorn
 
 # NLP / intent classification
 scikit-learn
-nltk
 numpy
-pandas
-joblib
 
 # typo correction + fuzzy pattern matching (imported by app.py)
 textblob
 rapidfuzz
-
-langchain
-langchain-core
-langchain-google-genai
-langchain-community
-langchain-text-splitters
-
-chromadb
-
-pypdf
-sentence-transformers

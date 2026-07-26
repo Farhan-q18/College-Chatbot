@@ -1,0 +1,17 @@
+# Optional: dependencies for rag.py, the PDF retrieval experiment.
+#
+# Kept out of requirements.txt because sentence-transformers installs PyTorch
+# (roughly 2-3 GB), which exceeds the build limits of free hosting tiers and is
+# not needed by the chatbot - nothing in app.py imports rag.py.
+#
+#   pip install -r requirements.txt -r requirements-rag.txt
+
+-r requirements.txt
+
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+chromadb
+pypdf
+sentence-transformers

@@ -1,0 +1,21 @@
+# Render blueprint. Committing this means the service can be recreated from the
+# repository rather than reconfigured by hand in the dashboard.
+#
+# gunicorn binds the port itself, so app.run() is never reached in production
+# and the safe 127.0.0.1 default in app.py does not apply here.
+#
+# One worker on purpose: the model is trained in memory at import, so each
+# worker would repeat that work and hold its own copy. One is plenty for a
+# helpdesk bot and fits a free instance.
+services:
+  - type: web
+    name: college-chatbot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: FLASK_DEBUG
+        value: "0"
