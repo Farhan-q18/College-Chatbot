@@ -251,6 +251,12 @@
 
   select.pick { width: 100%; border-radius: 10px; margin-top: 13px; }
   select.pick option { background: var(--surface); color: var(--text); }
+  .mar-form { display:grid; gap:10px; max-width:360px; margin-top:14px; white-space:normal; }
+  .mar-form label { display:grid; gap:4px; font-size:14px; }
+  .mar-form input, .mar-form select { width:100%; padding:10px; border:1px solid var(--line);
+    background:var(--surface); color:var(--text); border-radius:8px; font:inherit; }
+  .mar-bar { display:block; margin-top:8px; font-size:14px; }
+  .mar-bar progress { width:100%; display:block; accent-color:var(--brand); }
 
   /* ── Composer ───────────────────────────────────────── */
   .foot { padding: 10px 22px 20px; flex-shrink: 0; position: relative; z-index: 1; }
@@ -420,6 +426,9 @@ const TOPICS = [
   ["SU", "Subjects",        "What subjects do I have"],
   ["RT", "Class routine",   "Class routine"],
   ["EX", "Exam routine",    "Exam routine"],
+  ["PQ", "PYQ (Past papers)", "PYQ"],
+  ["CL", "Clubs",           "Clubs"],
+  ["MP", "MAR Points",      "MAR points"],
   ["FC", "Faculty",         "My faculty"],
   ["HD", "Head of dept",    "Who is my HOD"],
   ["TA", "Lab staff",       "Technical assistants"],
@@ -465,7 +474,8 @@ function fmt(t) {
   return esc(t)
     .replace(/(https?:\/\/[^\s<]+|\/static\/[^\s<]+)/g, u =>
       '<a class="doc" href="' + u + '" target="_blank" rel="noopener">'
-      + (/\.pdf(#|$)/i.test(u) ? "Open document" : "Open link") + ' ↗</a>')
+      + (u === "http://heritageit.dspaces.org/" ? "Heritage DSpace" :
+         /\.pdf(#|$)/i.test(u) ? "Open document" : "Open link") + ' ↗</a>')
     .replace(/([\w.+-]+@[\w.-]+\.\w+)/g, '<a class="mail" href="mailto:$1">$1</a>');
 }
 
@@ -600,7 +610,7 @@ function nameFrom(text) {
 
 function handleName(text) {
   if (["hi","hello","hey","yo","hii","hlo"].includes(text.toLowerCase().trim())) {
-    say("I didn't catch your name — what should I call you?"); return;
+    say("Hello! 😊 Welcome to Heritage! I'm your virtual campus assistant. May I know your name?"); return;
   }
   profile.name = nameFrom(text) || "there";
   fetch("/parse-profile", {
@@ -620,16 +630,70 @@ function handleName(text) {
 }
 
 /* ---------- chat ---------- */
-function ask(text) {
+function marCalculator(reply) {
+  const form = document.createElement("form");
+  form.className = "mar-form";
+  form.innerHTML = `
+    <label>Entry route<select name="route" required>
+      <option value="">Choose your entry route</option>
+      <option value="regular">Regular (100 points)</option>
+      <option value="lateral">Lateral (75 points)</option>
+    </select></label>
+    <label>Total points earned<input name="total" type="number" min="0" max="9999" required></label>
+    <label>Points earned this year (optional)<input name="year" type="number" min="0" max="9999"></label>
+    <button class="pick" type="submit">Calculate progress</button>`;
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (busy || stage !== "ready") return;
+    const fields = form.elements;
+    const total = fields.total.valueAsNumber;
+    const year = fields.year.value === "" ? null : fields.year.valueAsNumber;
+    const route = fields.route.value;
+    mine("MAR progress · " + route + " entry · " + total + " points");
+    ask("MAR calculator", {total, year, route});
+  };
+  reply.appendChild(form);
+}
+
+function ask(text, mar) {
   typing(true); setBusy(true);
   fetch("/chat", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message: text, profile: { branch: profile.branch, year: profile.year } })
+    body: JSON.stringify({ message: text, mar, profile: { branch: profile.branch, year: profile.year } })
   })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     typing(false); setBusy(false);
-    say(d.response);
+    const reply = say(d.response);
+    if (d.calculator) marCalculator(reply);
+    for (const bar of d.bars || []) {
+      const label = document.createElement("label");
+      label.className = "mar-bar";
+      label.textContent = bar.label + " entry · " + bar.earned + " / " + bar.target;
+      const progress = document.createElement("progress");
+      progress.max = bar.target;
+      progress.value = bar.earned;
+      label.appendChild(progress);
+      reply.appendChild(label);
+    }
+    if (d.options?.length) {
+      const choices = document.createElement("div");
+      choices.className = "picks";
+      for (const option of d.options) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "pick";
+        button.textContent = option;
+        button.onclick = () => {
+          if (busy || stage !== "ready") return;
+          mine(option);
+          ask(option);
+        };
+        choices.appendChild(button);
+      }
+      reply.appendChild(choices);
+    }
+    if (["clubs", "mar"].includes(d.intent)) reply.scrollIntoView({ block: "start" });
     if (d.needs === "branch") askBranch();
     else if (d.needs === "year") askYear();
   })

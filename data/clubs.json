@@ -1,0 +1,33 @@
+{
+  "Technical": [
+    ["EDIC", "Entrepreneurship Development and Incubation Cell", "entrepreneurship", "startups", "incubation"],
+    ["Flyers", "Aeronautics", "aviation"],
+    ["Geeks United", "Coding and technology", "coding", "programming"],
+    ["Robotics Club", "Robotics", "robots"],
+    ["Science Club", "Science"]
+  ],
+  "Cultural": [
+    ["Heritage Fashion Club (HFC)", "Fashion", "HFC"],
+    ["Ghungroo", "Dance", "dancing", "ghunghroo"],
+    ["Resonance", "Music and singing", "music", "singing", "reasonance"],
+    ["Pravasana", "Photography, filmmaking and painting", "photography", "film", "filmmaking", "painting"],
+    ["Anubhav", "Drama and theatre", "drama", "theatre", "theater", "acting"]
+  ],
+  "Literary and knowledge": [
+    ["Anahita", "Literature and creative writing", "literary", "literature", "writing"],
+    ["News Club", "News and journalism", "journalism"],
+    ["Atmadweep", "Quizzing", "quiz"],
+    ["Language Club", "Languages", "language"],
+    ["DebSoc", "Debating", "debate", "desoc"]
+  ],
+  "Sports and wellness": [
+    ["Gaming Club", "Gaming", "esports"],
+    ["Yoga Club", "Yoga"],
+    ["Sports Club", "Sports"]
+  ],
+  "Community": [
+    ["Alumni Relations", "Alumni networking", "alumni"],
+    ["NSS", "National Service Scheme", "social service", "volunteering"],
+    ["HEGA", "Environment", "environmental", "eco", "sustainability"]
+  ]
+}

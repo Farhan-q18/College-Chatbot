@@ -665,6 +665,97 @@
       ]
     },
     {
+      "tag": "pyq",
+      "scope": "global",
+      "patterns": [
+        "PYQ",
+        "PYQs",
+        "PYQ link",
+        "PYQ PDF",
+        "Show me PYQs",
+        "Where can I find PYQ",
+        "Download PYQs",
+        "CSE PYQ",
+        "Semester PYQs",
+        "Previous year question papers",
+        "Previous years question papers",
+        "Previous year questions",
+        "Previous year paper",
+        "Previous semester question papers",
+        "Last year's question paper",
+        "Past exam papers",
+        "Past exam paper",
+        "Download past exam papers",
+        "Past semester exam papers",
+        "Past question papers",
+        "Previous exam papers",
+        "Past papers",
+        "Old question papers",
+        "Question paper",
+        "Question papers",
+        "End sem question papers",
+        "Where can I download previous year question papers",
+        "Heritage DSpace library",
+        "DSpace",
+        "DSpace link",
+        "DSpace login",
+        "DSpace password",
+        "HITK DSpace"
+      ],
+      "responses": [
+        "Find previous years' question papers (PYQs) in the Heritage DSpace library:\nhttp://heritageit.dspaces.org/"
+      ]
+    },
+    {
+      "tag": "mar",
+      "scope": "global",
+      "patterns": [
+        "MAR points",
+        "What is MAR",
+        "Mandatory Additional Requirements",
+        "MAR requirements",
+        "How many activity points do I need",
+        "MAR calculator",
+        "How to earn MAR points",
+        "MAR points for lateral entry",
+        "MAR online courses",
+        "NPTEL activity points",
+        "Sports activity points",
+        "MAR points for cultural activities",
+        "MAR guidelines"
+      ],
+      "responses": [
+        "MAR means Mandatory Additional Requirements. Open MAR Points for the activity list and progress calculator."
+      ]
+    },
+    {
+      "tag": "clubs",
+      "scope": "global",
+      "patterns": [
+        "Clubs",
+        "How many clubs are there",
+        "Show all clubs",
+        "Student clubs at Heritage",
+        "Club information",
+        "What clubs can I join",
+        "Student societies",
+        "Student organizations",
+        "Extracurricular activities",
+        "What extracurricular activities are there",
+        "Co curricular activities",
+        "Campus activities",
+        "Dance club",
+        "Music club",
+        "Coding club",
+        "Debating society",
+        "Technical clubs",
+        "Cultural clubs"
+      ],
+      "responses": [
+        "Ask about a club by name or select View all clubs to browse the directory."
+      ]
+    },
+    {
       "tag": "fallback",
       "scope": "special",
       "patterns": [
@@ -678,7 +769,6 @@
         "How do I pay hostel dues",
         "Hostel facilities",
         "Can I get a locker",
-        "How to join football club",
         "What time does the gym open",
         "Weather today",
         "Tell me a joke",

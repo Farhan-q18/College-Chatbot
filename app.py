@@ -1,9 +1,12 @@
 from flask import Flask, request, jsonify, render_template, send_from_directory
+from dotenv import dotenv_values
 from model import predict_intent, get_response
 from textblob import TextBlob
 from rapidfuzz import process, fuzz
 from datetime import datetime
 import resolver
+import clubs
+import mar
 import json
 import os
 import sys
@@ -13,6 +16,10 @@ with open("intents.json", "r", encoding="utf-8") as file:
     intents = json.load(file)
 
 INTENT_BY_TAG = {i["tag"]: i for i in intents["intents"]}
+
+_local = dotenv_values(".env", interpolate=False)
+DSPACE_EMAIL = os.getenv("DSPACE_EMAIL", _local.get("DSPACE_EMAIL"))
+DSPACE_PASSWORD = os.getenv("DSPACE_PASSWORD", _local.get("DSPACE_PASSWORD"))
 
 # EXTRACT ALL PATTERNS
 all_patterns = []
@@ -168,6 +175,26 @@ def chat():
 
     user_input = user_input.strip()
 
+    if user_input == "MAR calculator" and "mar" in payload:
+        values = payload["mar"]
+        if not isinstance(values, dict):
+            return jsonify(error="Invalid calculator input"), 400
+        total, year, route = values.get("total"), values.get("year"), values.get("route")
+        if (route not in ("regular", "lateral") or type(total) is not int or not 0 <= total <= 9999
+                or (year is not None and (type(year) is not int or not 0 <= year <= 9999))):
+            return jsonify(mar.result(mar.CALC, calculator=True))
+        return jsonify(mar.progress(total, route, year))
+
+    mar_reply = mar.answer(user_input)
+    if mar_reply:
+        return jsonify(mar_reply)
+
+    # Match club names before spell correction can rewrite them.
+    club_reply = clubs.directory(user_input)
+    if club_reply:
+        response, options = club_reply
+        return jsonify(response=response, options=options, needs=None, intent="clubs")
+
     # {"branch": "CSE_AIML", "year": 3} - both optional
     profile = payload.get("profile")
     if not isinstance(profile, dict):
@@ -187,6 +214,13 @@ def chat():
 
     log_decision(user_input, tag, confidence, margin, True, corrected)
 
+    if tag == "mar":
+        return jsonify(mar.answer(user_input, predicted=True) or mar.result(mar.INTRO, mar.MENU))
+
+    if tag == "clubs":
+        response, options = clubs.directory(user_input, predicted=True)
+        return jsonify(response=response, options=options, needs=None, intent=tag)
+
     # RESOLVE AGAINST THE STUDENT'S BRANCH AND YEAR
     intent = INTENT_BY_TAG[tag]
 
@@ -197,6 +231,12 @@ def chat():
         profile,
         used_input,
     )
+
+    if tag == "pyq":
+        if DSPACE_EMAIL and DSPACE_PASSWORD:
+            response += f"\n\nTo log in, use this email: {DSPACE_EMAIL}\nPassword: {DSPACE_PASSWORD}"
+        else:
+            response += "\n\nIf you need login details, please contact the college library."
 
     return jsonify({
         "response": response,
