@@ -1,7 +1,7 @@
 import unittest
 
 from app import app
-from clubs import CLUBS, GROUPS
+from clubs import CLUBS, GROUPS, PROFILES
 
 
 class ClubTests(unittest.TestCase):
@@ -32,6 +32,27 @@ class ClubTests(unittest.TestCase):
                             ("I like singing", "Resonance"), ("environment club", "HEGA"),
                             ("coding club", "Geeks United"), ("HFC", "Heritage Fashion Club")]:
             self.assertIn(name, self.ask(query)["response"])
+
+    def test_profiles_and_category_buttons(self):
+        self.assertEqual(set(PROFILES["clubs"]), {club[0] for club in CLUBS})
+        for group, members in GROUPS.items():
+            buttons = self.ask(group + " clubs")["options"]
+            for name, *_ in members:
+                with self.subTest(name=name):
+                    self.assertIn(name, buttons)
+                    reply = self.ask(name)["response"]
+                    self.assertIn("Category: " + group, reply)
+                    self.assertIn(PROFILES["clubs"][name]["overview"], reply)
+                    self.assertIn(PROFILES["year"], reply)
+                    self.assertIn(PROFILES["source"], reply)
+                    self.assertIn("How to join", reply)
+                    self.assertNotIn("forms.gle", reply)
+                    self.assertTrue(PROFILES["clubs"][name]["coordinators"])
+
+    def test_coordinators(self):
+        self.assertIn("Amrita Banerjee", self.ask("How do I join Ghungroo?")["response"])
+        self.assertIn("Dwaipayan Sen", self.ask("HEGA coordinator")["response"])
+        self.assertIn("Madhumita Chanda", self.ask("Who is in charge of DebSoc?")["response"])
 
     def test_other_topics(self):
         for query, intent in [("Computer science syllabus", "syllabus"), ("PYQ", "pyq"),

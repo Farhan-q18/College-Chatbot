@@ -593,8 +593,7 @@ function ready() {
   stage = "ready"; save();
   const b = (branches || []).find(x => x.code === profile.branch);
   say("All set" + (profile.name ? ", " + profile.name : "") + " — "
-    + YEARS[profile.year] + ", " + (b ? b.name : profile.branch) + "."
-    + "\n\nPick a topic from the left, or just ask.");
+    + YEARS[profile.year] + ", " + (b ? b.name : profile.branch) + ".");
   paintTips(true);
 }
 
